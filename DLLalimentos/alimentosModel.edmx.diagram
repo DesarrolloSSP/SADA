@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="354f669af2624bd297d7a975025666eb" Name="Diagram1" ZoomLevel="63">
+        <EntityTypeShape EntityType="alimentacionModel.cat_gramaje" Width="1.5" PointX="0.5" PointY="11.5" IsExpanded="true" FillColor="RoyalBlue" />
+        <EntityTypeShape EntityType="alimentacionModel.cat_licitacion" Width="1.5" PointX="4.125" PointY="11" IsExpanded="true" FillColor="Red" />
+        <EntityTypeShape EntityType="alimentacionModel.catalogo" Width="1.5" PointX="24.625" PointY="22.375" IsExpanded="true" FillColor="RoyalBlue" />
+        <EntityTypeShape EntityType="alimentacionModel.delegaciones" Width="1.5" PointX="16.625" PointY="5.875" IsExpanded="true" FillColor="RoyalBlue" />
+        <EntityTypeShape EntityType="alimentacionModel.localidad" Width="1.5" PointX="19" PointY="9.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="alimentacionModel.medida" Width="1.5" PointX="6.625" PointY="13.25" IsExpanded="true" FillColor="RoyalBlue" />
+        <EntityTypeShape EntityType="alimentacionModel.municipio" Width="1.5" PointX="21.75" PointY="9.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="alimentacionModel.requisicion_almacen" Width="1.875" PointX="7.125" PointY="23.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="alimentacionModel.solicitud_art_detail" Width="1.75" PointX="2" PointY="5.125" IsExpanded="true" FillColor="Gray" />
+        <EntityTypeShape EntityType="alimentacionModel.solicitud_articulos" Width="1.625" PointX="12" PointY="4.25" IsExpanded="true" FillColor="64, 64, 64" />
+        <EntityTypeShape EntityType="alimentacionModel.status" Width="1.5" PointX="9.5" PointY="3.625" IsExpanded="true" FillColor="RoyalBlue" />
+        <EntityTypeShape EntityType="alimentacionModel.tipo_cat" Width="1.5" PointX="10.875" PointY="22.75" IsExpanded="true" FillColor="RoyalBlue" />
+        <EntityTypeShape EntityType="alimentacionModel.tipo_pedido" Width="1.5" PointX="14.5" PointY="3.75" IsExpanded="true" FillColor="RoyalBlue" />
+        <EntityTypeShape EntityType="alimentacionModel.tipocatalogo" Width="1.5" PointX="24.5" PointY="19.625" IsExpanded="true" FillColor="RoyalBlue" />
+        <AssociationConnector Association="alimentacionModel.FK_cat_licitacion_cat_gramaje" ManuallyRouted="false" />
+        <AssociationConnector Association="alimentacionModel.FK_solicitud_art_details_cat_gramaje" ManuallyRouted="false" />
+        <AssociationConnector Association="alimentacionModel.FK_cat_licitacion_medida" ManuallyRouted="false" />
+        <AssociationConnector Association="alimentacionModel.FK_cat_licitacion_tipo_cat" ManuallyRouted="false" />
+        <AssociationConnector Association="alimentacionModel.FK_requisicion_almacen_cat_licitacion" ManuallyRouted="false" />
+        <AssociationConnector Association="alimentacionModel.FK_solicitud_art_details_cat_licitacion" ManuallyRouted="false" />
+        <AssociationConnector Association="alimentacionModel.FK_catalogo_tipocatalogo" ManuallyRouted="false" />
+        <AssociationConnector Association="alimentacionModel.FK_localidad_municipio" ManuallyRouted="false" />
+        <AssociationConnector Association="alimentacionModel.FK_solicitud_art_details_solicitud_articulos" ManuallyRouted="false" />
+        <AssociationConnector Association="alimentacionModel.FK_solicitud_articulos_status" ManuallyRouted="false" />
+        <AssociationConnector Association="alimentacionModel.FK_solicitud_articulos_tipo_pedido" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="alimentacionModel.movimientos" PointX="24.375" PointY="26.25" Width="2" FillColor="Green" />
+        <AssociationConnector Association="alimentacionModel.FK_movimientos_cat_licitacion" />
+        <AssociationConnector Association="alimentacionModel.FK_movimientos_estadoproducto" />
+        <AssociationConnector Association="alimentacionModel.FK_solicitud_articulos_delegaciones" />
+        <EntityTypeShape EntityType="alimentacionModel.cat_personas" Width="1.5" PointX="21.75" PointY="15.25" FillColor="RoyalBlue" />
+        <EntityTypeShape EntityType="alimentacionModel.inventario" Width="1.5" PointX="16.375" PointY="24.125" FillColor="128, 64, 0" />
+        <AssociationConnector Association="alimentacionModel.FK_inventario_cat_licitacion" />
+        <AssociationConnector Association="alimentacionModel.FK_inventario_delegaciones" ></AssociationConnector>
+        <AssociationConnector Association="alimentacionModel.FK_inventario_tipo_cat" />
+        <AssociationConnector Association="alimentacionModel.FK_requisicion_almacen_inventario" />
+        <EntityTypeShape EntityType="alimentacionModel.seguimientosolicitud" Width="1.875" PointX="11.875" PointY="0.5" />
+        <EntityTypeShape EntityType="alimentacionModel.sysdiagrams" Width="1.5" PointX="5.9882893888225261" PointY="10.822673698338994" />
+        <AssociationConnector Association="alimentacionModel.FK_seguimientosolicitud_solicitud_articulos1" />
+        <EntityTypeShape EntityType="alimentacionModel.LotedeMovimientos" Width="1.75" PointX="21.625" PointY="21.25" FillColor="Green" />
+        <AssociationConnector Association="alimentacionModel.FK_LotedeMovimientos_cat_personas" />
+        <AssociationConnector Association="alimentacionModel.FK_LotedeMovimientos_cat_personas1" />
+        <AssociationConnector Association="alimentacionModel.FK_LotedeMovimientos_cat_personas2" />
+        <AssociationConnector Association="alimentacionModel.FK_LotedeMovimientos_catalogo" />
+        <AssociationConnector Association="alimentacionModel.FK_LotedeMovimientos_catalogo1" />
+        <AssociationConnector Association="alimentacionModel.FK_LotedeMovimientos_delegaciones" />
+        <AssociationConnector Association="alimentacionModel.FK_LotedeMovimientos_solicitud_articulos" />
+        <AssociationConnector Association="alimentacionModel.FK_movimientos_LotedeMovimientos" />
+        <AssociationConnector Association="alimentacionModel.FK_LotedeMovimientos_solicitud_articulos1" />
+        <EntityTypeShape EntityType="alimentacionModel.tipo_delegacion" Width="1.5" PointX="19.125" PointY="6.5" FillColor="RoyalBlue" />
+        <AssociationConnector Association="alimentacionModel.FK_delegaciones_zonas_comandancias1" />
+        <AssociationConnector Association="alimentacionModel.FK_delegaciones_localidad" />
+        <EntityTypeShape EntityType="alimentacionModel.delegaciones_personas" Width="2.125" PointX="19" PointY="14.625" />
+        <AssociationConnector Association="alimentacionModel.FK_delegaciones_personas_cat_personas" />
+        <AssociationConnector Association="alimentacionModel.FK_delegaciones_personas_delegaciones" />
+        <EntityTypeShape EntityType="alimentacionModel.tipo_seguimiento" Width="1.875" PointX="9.25" PointY="0.75" />
+        <AssociationConnector Association="alimentacionModel.FK_seguimientosolicitud_tipo_seguimiento" />
+        <AssociationConnector Association="alimentacionModel.FK_seguimientosolicitud_status" />
+        <EntityTypeShape EntityType="alimentacionModel.seguimientocatalogo" Width="2" PointX="6.625" PointY="0.5" />
+        <AssociationConnector Association="alimentacionModel.FK_seguimientocatalogo_tipo_seguimiento" />
+        <EntityTypeShape EntityType="alimentacionModel.tipo_relacionDelgPers" Width="1.875" PointX="21.75" PointY="12.75" />
+        <AssociationConnector Association="alimentacionModel.FK_delegaciones_personas_tipo_relacionDelgPers" />
+        <EntityTypeShape EntityType="alimentacionModel.guardias" Width="1.5" PointX="24.375" PointY="15.75" />
+        <AssociationConnector Association="alimentacionModel.FK_guardias_cat_personas" />
+        <EntityTypeShape EntityType="alimentacionModel.cat_proveedores" Width="1.75" PointX="14.375" PointY="17.375" />
+        <AssociationConnector Association="alimentacionModel.FK_cat_licitacion_cat_proveedores" />
+        <AssociationConnector Association="alimentacionModel.FK_cat_proveedores_cat_personas" />
+        <AssociationConnector Association="alimentacionModel.FK_cat_proveedores_localidad" />
+        <EntityTypeShape EntityType="alimentacionModel.cat_menu" Width="1.5" PointX="6.5" PointY="7.25" />
+        <EntityTypeShape EntityType="alimentacionModel.menu_articulos" Width="1.5" PointX="4.125" PointY="7.25" />
+        <AssociationConnector Association="alimentacionModel.FK_menu_articulos_cat_licitacion" />
+        <AssociationConnector Association="alimentacionModel.FK_menu_articulos_cat_menu" />
+        <AssociationConnector Association="alimentacionModel.FK_solicitud_articulos_cat_menu" />
+        <AssociationConnector Association="alimentacionModel.FK_solicitud_articulos_cat_proveedores" />
+        <EntityTypeShape EntityType="alimentacionModel.cat_almacen" Width="1.5" PointX="19.125" PointY="4.125" />
+        <AssociationConnector Association="alimentacionModel.FK_delegaciones_cat_almacen" />
+        <EntityTypeShape EntityType="alimentacionModel.remision" Width="1.5" PointX="0.5" PointY="19.75" />
+        <EntityTypeShape EntityType="alimentacionModel.remision_art_details" Width="1.875" PointX="0.5" PointY="15.375" />
+        <AssociationConnector Association="alimentacionModel.FK_remision_art_details_remision" />
+        <AssociationConnector Association="alimentacionModel.FK_remision_art_details_solicitud_art_details" />
+        <AssociationConnector Association="alimentacionModel.FK_solicitud_art_details_cat_proveedores" />
+        <EntityTypeShape EntityType="alimentacionModel.cat_Dependencia" Width="1.75" PointX="16.5" PointY="1.5" />
+        <EntityTypeShape EntityType="alimentacionModel.cat_Funcion" Width="1.5" PointX="20.75" PointY="0.5" />
+        <EntityTypeShape EntityType="alimentacionModel.cat_Organizacion" Width="1.75" PointX="18.625" PointY="0.5" />
+        <EntityTypeShape EntityType="alimentacionModel.cat_Programa" Width="1.5" PointX="22.875" PointY="0.5" />
+        <AssociationConnector Association="alimentacionModel.FK_cat_Dependencia_cat_Funcion" />
+        <AssociationConnector Association="alimentacionModel.FK_cat_Dependencia_cat_Organizacion" />
+        <AssociationConnector Association="alimentacionModel.FK_cat_Dependencia_cat_Programa" />
+        <AssociationConnector Association="alimentacionModel.FK_delegaciones_cat_Dependencia" />
+        <AssociationConnector Association="alimentacionModel.FK_remision_art_details_cat_licitacion" />
+        <EntityTypeShape EntityType="alimentacionModel.cat_acuerdo" Width="1.5" PointX="9.25" PointY="7" />
+        <AssociationConnector Association="alimentacionModel.FK_cat_licitacion_cat_acuerdo" />
+        <AssociationConnector Association="alimentacionModel.FK_cat_menu_cat_acuerdo" />
+        <AssociationConnector Association="alimentacionModel.FK_solicitud_articulos_cat_acuerdo" />
+        <EntityTypeShape EntityType="alimentacionModel.vw_TotalesPorTipoCategoria" Width="1.5" PointX="0.75" PointY="0.75" />
+        <EntityTypeShape EntityType="alimentacionModel.vw_TotalesPorTipoDestino" Width="1.5" PointX="2.75" PointY="0.75" />
+        <EntityTypeShape EntityType="alimentacionModel.delegaciones_opciones" Width="1.5" PointX="18.875" PointY="18.625" />
+        <AssociationConnector Association="alimentacionModel.FK_delegaciones_opciones_delegaciones" />
+        <EntityTypeShape EntityType="alimentacionModel.solicitud_proveedores" Width="1.5" PointX="24.875" PointY="10.875" />
+        <AssociationConnector Association="alimentacionModel.FK_solicitud_proveedores_cat_proveedores" />
+        <AssociationConnector Association="alimentacionModel.FK_solicitud_proveedores_remision" />
+        <AssociationConnector Association="alimentacionModel.FK_solicitud_proveedores_solicitud_articulos" />
+        <AssociationConnector Association="alimentacionModel.FK_solicitud_proveedores_tipo_cat" />
+        </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

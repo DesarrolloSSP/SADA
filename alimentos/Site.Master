@@ -1,0 +1,801 @@
+﻿|<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="alimentos.SiteMaster" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <title><%: Page.Title %></title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/bundles/modernizr") %>
+    </asp:PlaceHolder>
+
+    <%-- <link rel="shortcut icon" href="~/ICONO_DESKTOP_NOVERSION.ico" type="image/x-icon" />
+    <link rel="icon" href="~/ICONO_DESKTOP_NOVERSION.ico" type="image/x-icon" />--%>
+    <link href="Images/Cabecera/ICONO_DESKTOP_NOVERSION.ico" rel="shortcut icon" type="image/x-icon" />
+
+    <%--<link rel="shortcut icon" href="<%=ResolveUrl("~/ICONO_DESKTOP.ico")%>"/>
+    <link rel="icon" href="<%=ResolveUrl("~/ICONO_DESKTOP.ico")%>"/>--%>
+    <link id="Link1" type="text/css" href="~/Content/CSS/Basico.css" rel="stylesheet" runat="server" />
+    <%-- <link id="Link2" type="text/css" href="~/Content/CSS/Componentes.css" rel="stylesheet" runat="server" />--%>
+    <link id="Link3" type="text/css" href="~/Content/CSS/Cuerpo.css" rel="stylesheet" runat="server" />
+    <link id="Link4" type="text/css" href="~/Content/CSS/Escalamiento.css" rel="stylesheet" runat="server" />
+    <link id="Link5" type="text/css" href="~/Content/CSS/Fuentes.css" rel="stylesheet" runat="server" />
+    <link id="Link6" type="text/css" href="~/Content/CSS/Graficas.css" rel="stylesheet" runat="server" />
+    <link id="Link7" type="text/css" href="~/Content/CSS/MenuVertical.css" rel="stylesheet" runat="server" />
+    <link id="Link8" type="text/css" href="~/Content/CSS/Menu.css" rel="stylesheet" runat="server" />
+    <link id="Link9" type="text/css" href="~/Content/CSS/Pie.css" rel="stylesheet" runat="server" />
+    <link id="Link10" type="text/css" href="~/Content/CSS/Renglones.css" rel="stylesheet" runat="server" />
+    <link id="Link11" type="text/css" href="~/Content/CSS/Titulo.css" rel="stylesheet" runat="server" />
+    <link id="Link12" type="text/css" href="~/Content/CSS/Cabecera.css" rel="stylesheet" runat="server" />
+    <link id="Link13" type="text/css" href="~/Content/CSS/Calendario.css" rel="stylesheet" runat="server" />
+    <link id="Link14" type="text/css" href="~/Content/CSS/Login.css" rel="stylesheet" runat="server" />
+    <%--<link id="Link15" type="text/css" href="~/Content/CSS/SupervisorReaccion.css" rel="stylesheet" runat="server" />--%>
+    <link id="Link16" type="text/css" href="~/Content/CSS/Botones.css" rel="stylesheet" runat="server" />
+    <link id="Link17" type="text/css" href="~/Content/CSS/Herramientas.css" rel="stylesheet" runat="server" />
+    <meta name="viewport" content="width=device-width" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@10"></script>
+    <script src="//ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js"></script>
+    <script>
+        function alertame(msg, tipo) {
+            Swal.fire({
+                position: 'top-center',
+                icon: tipo,
+                title: msg,
+                showConfirmButton: true,
+            })
+        }
+        function confirma(msg, liga) {
+            Swal.fire({
+                title: msg,
+                text: "",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#ac9b3c',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Aceptar',
+                cancelButtonText: 'Cancelar',
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = liga
+                }
+            })
+        }
+    </script>
+    <asp:ContentPlaceHolder runat="server" ID="HeadContent" />
+</head>
+<body>
+    <form runat="server">
+        <ajaxToolkit:ToolkitScriptManager ID="ToolkitScriptManager1" runat="server" EnableScriptGlobalization="True" EnablePageMethods="True" AsyncPostBackTimeout="720">
+            <Scripts>
+                <asp:ScriptReference Name="jquery" />
+                <asp:ScriptReference Name="jquery.ui.combined" />
+                <asp:ScriptReference Name="WebForms.js" Path="~/Scripts/WebForms/WebForms.js" />
+                <asp:ScriptReference Name="WebUIValidation.js" Path="~/Scripts/WebForms/WebUIValidation.js" />
+                <asp:ScriptReference Name="MenuStandards.js" Path="~/Scripts/WebForms/MenuStandards.js" />
+                <asp:ScriptReference Name="GridView.js" Path="~/Scripts/WebForms/GridView.js" />
+                <asp:ScriptReference Name="DetailsView.js" Path="~/Scripts/WebForms/DetailsView.js" />
+                <asp:ScriptReference Name="TreeView.js" Path="~/Scripts/WebForms/TreeView.js" />
+                <asp:ScriptReference Name="WebParts.js" Path="~/Scripts/WebForms/WebParts.js" />
+                <asp:ScriptReference Name="Focus.js" Path="~/Scripts/WebForms/Focus.js" />
+                <asp:ScriptReference Name="WebFormsBundle" />
+            </Scripts>
+        </ajaxToolkit:ToolkitScriptManager>
+
+        <%--<script type="text/javascript">
+            var xPos, yPos;
+            var prm = Sys.WebForms.PageRequestManager.getInstance();
+            prm.add_beginRequest(BeginRequestHandler);
+            prm.add_endRequest(EndRequestHandler);
+            function BeginRequestHandler(sender, args) {
+                xPos = $get('scrollDiv').scrollLeft;
+                yPos = $get('scrollDiv').scrollTop;
+            }
+            function EndRequestHandler(sender, args) {
+                $get('scrollDiv').scrollLeft = xPos;
+                $get('scrollDiv').scrollTop = yPos;
+            }
+        </script>--%>
+
+
+        <header>
+            <div id="IDCabecera">
+                <div class="ClassAlto10"></div>
+                <table width="100%" height="70">
+                    <tr>
+                        <td width="2%"></td>
+                        <td width="28%" style="text-align: center;">
+                            <img id="IDLogoSADA" runat="server" src="~/Images/Cabecera/LogoSada.png" style="width: 80%" /><asp:Label ID="lblVersion" runat="server" ForeColor="Navy" Font-Bold="true">v3.8</asp:Label></td>
+                        <td width="20%">
+                            <%--<asp:ImageButton ID="imgBtn_CerrarSesion" runat="server" AlternateText="Cerrar Sesión" ToolTip="Cerrar Sesión" ImageUrl="~/Images/Cabecera/LogOut.png" OnClick="imgBtn_CerrarSesion_Click" />--%>
+                            <%--<asp:ImageButton ID="imgBtn_CerrarSesion" runat="server" AlternateText="Cerrar Sesión" ToolTip="Cerrar Sesión" ImageUrl="~/Images/Cabecera/LogOut.png" OnClick="imgBtn_CerrarSesion_Click" />--%>
+                            <asp:LoginView ID="LoginView2" runat="server">
+                                <LoggedInTemplate>
+                                    <b>Bienvenido:</b>
+                                    <br />
+                                    <asp:LoginName ID="LoginName1" runat="server" />
+                                </LoggedInTemplate>
+                            </asp:LoginView>
+                            <asp:Label ID="lblRol" runat="server" Text=""></asp:Label>
+                        </td>
+                        <td width="20%" id="IDCabeceraFechaHora" class="ClassCabeceraFechaHora" align="right"></td>
+                        <td width="28%" align="right">
+                            <img id="IDLogoSSP" runat="server" src="~/Images/Cabecera/CintilloSada.png" style="width: 600px" /></td>
+                        <td width="2%"></td>
+                    </tr>
+                    <%--<tr>
+                        <td colspan="5">
+                            
+                        </td>
+                    </tr>--%>
+                    <%--<tr><td></td><td></td><td></td></tr>--%>
+                </table>
+                <div class="ClassAlto10"></div>
+            </div>
+            <%--<div>POR MANTENIMIENTO, EL SISTEMA QUEDARÁ TEMPORALMENTE DESCONCTADO. EL SERVICIO SE REESTABLECERÁ EN LA SIGUIENTE HORA. DISCULPE LAS MOLESTIAS</div>--%>
+            <div id="IDMenu">
+                <table width="100%" height="50" border="0" cellspacing="0" cellpadding="0">
+                    <tr>
+                        <td width="2%"></td>
+                        <td width="33%" class="ClassRuta"><%: Page.Title %></td>
+                        <td width="63%" align="right">
+                            <asp:LoginView ID="LoginView1" runat="server">
+                                <RoleGroups>
+
+                                    <%--/***************ALIMENTOS***************/--%>
+                                    <asp:RoleGroup Roles="Capturista de Solicitudes">
+                                        <ContentTemplate>
+                                            <asp:Menu ID="Menu" CssClass="ClassMenu" align="right" runat="server" DynamicHorizontalOffset="0" Orientation="Horizontal">
+                                                <Items>
+                                                    <asp:MenuItem NavigateUrl="~/OfAlimentos/Solicitud.aspx" Text="Crear Solicitud" Value="Crear Solicitud"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/OfAlimentos/BandejaSolicitudes.aspx" Text="Bandeja de Solicitudes" Value="Bandeja de Solicitudes"></asp:MenuItem>
+                                                    <asp:MenuItem Text="Catálogos" Value="Visualizar Catálogos">
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatProveedores.aspx" Text="Proveedores" Value="Catálogo de Proveedores"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatArticulos.aspx" Text="Artículos" Value="Catálogo de Artículos"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatMedidas.aspx" Text="Medidas" Value="Administrar Medidas"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatDestinos.aspx" Text="Destinos" Value="Captura de Delegaciones"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatMenus.aspx" Text="Menús" Value="Catálogo de Menúss"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatDependencias.aspx" Text="Dependencias" Value="Consulta Dependencias"></asp:MenuItem>
+                                                    </asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Account/AdmonUsuarios.aspx" Text="Administrar Cuenta" Value="Administrar Cuenta"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Ayuda.aspx" Text="Ayuda" Value="Ayuda"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Account/frmLogout.aspx" Text="Salir" Value="Salir"></asp:MenuItem>
+                                                </Items>
+                                                <StaticMenuItemStyle BackColor="#C4C6CA" ForeColor="#000" HorizontalPadding="20px" VerticalPadding="10px" />
+                                                <StaticHoverStyle BackColor="#666666" ForeColor="White" />
+                                                <StaticSelectedStyle BackColor="#1C5E55" />
+                                                <DynamicMenuItemStyle HorizontalPadding="15px" VerticalPadding="10px" />
+                                                <DynamicHoverStyle BackColor="#666666" ForeColor="White" />
+                                                <DynamicMenuStyle BackColor="#E3EAEB" />
+                                                <DynamicSelectedStyle BackColor="#1C5E55" />
+                                            </asp:Menu>
+                                        </ContentTemplate>
+                                    </asp:RoleGroup>
+                                    <asp:RoleGroup Roles="Revisión de Alimentos">
+                                        <ContentTemplate>
+                                            <asp:Menu ID="Menu" CssClass="ClassMenu" align="right" runat="server" DynamicHorizontalOffset="0" Orientation="Horizontal">
+                                                <Items>
+                                                    <asp:MenuItem NavigateUrl="~/OfAlimentos/Solicitud.aspx" Text="Crear Solicitud" Value="Crear Solicitud"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/OfAlimentos/BandejaSolicitudes.aspx" Text="Bandeja de Solicitudes" Value="Bandeja de Solicitudes"></asp:MenuItem>
+                                                    <asp:MenuItem Text="Catálogos" Value="Visualizar Catálogos">
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatProveedores.aspx" Text="Proveedores" Value="Catálogo de Proveedores"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatArticulos.aspx" Text="Artículos" Value="Catálogo de Artículos"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatMedidas.aspx" Text="Medidas" Value="Administrar Medidas"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatDestinos.aspx" Text="Destinos" Value="Captura de Delegaciones"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatMenus.aspx" Text="Menús" Value="Catálogo de Menúss"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatDependencias.aspx" Text="Dependencias" Value="Consulta Dependencias"></asp:MenuItem>
+                                                    </asp:MenuItem>
+                                                    <asp:MenuItem Text="Administración" Value="Administración">
+                                                        <asp:MenuItem NavigateUrl="~/Administracion/AdminGuardias.aspx" Text="Guardias" Value="Guardias"></asp:MenuItem>
+                                                        <%-- <asp:MenuItem NavigateUrl="~/Administracion/Seguimiento.aspx" Text="Seguimiento" Value="Seguimiento"></asp:MenuItem>--%>
+                                                    </asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Account/AdmonUsuarios.aspx" Text="Cuenta" Value="Administrar Cuenta">
+                                                    <asp:MenuItem NavigateUrl="~/Administracion/AdminGuardias.aspx" Text="Guardias" Value="Guardias"></asp:MenuItem>
+                                                    </asp:MenuItem>
+                                                     <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatProveedores.aspx" Text="Proveedores" Value="Catálogo de Proveedores"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Ayuda.aspx" Text="Ayuda" Value="Ayuda"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Account/frmLogout.aspx" Text="Salir" Value="Salir"></asp:MenuItem>
+                                                </Items>
+                                                <StaticMenuItemStyle BackColor="#C4C6CA" ForeColor="#000" HorizontalPadding="20px" VerticalPadding="10px" />
+                                                <StaticHoverStyle BackColor="#666666" ForeColor="White" />
+                                                <StaticSelectedStyle BackColor="#1C5E55" />
+                                                <DynamicMenuItemStyle HorizontalPadding="15px" VerticalPadding="10px" />
+                                                <DynamicHoverStyle BackColor="#666666" ForeColor="White" />
+                                                <DynamicMenuStyle BackColor="#E3EAEB" />
+                                                <DynamicSelectedStyle BackColor="#1C5E55" />
+                                            </asp:Menu>
+                                        </ContentTemplate>
+                                    </asp:RoleGroup>
+                                    <%--/***************ALIMENTOS - DGPRS***************/--%>
+                                    <asp:RoleGroup Roles="Capturista de Solicitudes - DGPRS">
+                                        <ContentTemplate>
+                                            <asp:Menu ID="Menu" CssClass="ClassMenu" align="right" runat="server" DynamicHorizontalOffset="0" Orientation="Horizontal">
+                                                <Items>
+                                                    <%--<asp:MenuItem Text="Crear Solicitud">
+                                                        <asp:MenuItem NavigateUrl="~/OfAlimentos/Solicitud.aspx" Text="Normal" Value="Crear Solicitud"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/OfAlimentosDGPRS/SolicitudPlatillos.aspx" Text="Platillos" Value="Crear Solicitud"></asp:MenuItem>
+                                                    </asp:MenuItem>--%>
+                                                    <%--CREARON PLATILLOS LAS PRIMERAS SEMANAS DE MAYO DE 2019--%>
+                                                    <%--<asp:MenuItem NavigateUrl="~/OfAlimentosDGPRS/SolicitudPlatillos.aspx" Text="Platillos" Value="Crear Solicitud"></asp:MenuItem>--%>
+                                                    <%--DEJARON DE CREAR PLATILLOS EL 20 DE FEBRERO DE 2020--%>
+                                                    <asp:MenuItem NavigateUrl="~/OfAlimentos/Solicitud.aspx" Text="Crear Solicitud" Value="Crear Solicitud"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/OfAlimentos/BandejaSolicitudes.aspx" Text="Bandeja de Solicitudes" Value="Bandeja de Solicitudes"></asp:MenuItem>
+                                                    <asp:MenuItem Text="Catálogos" Value="Catálogos">
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatProveedores.aspx" Text="Proveedores" Value="Catálogo de Proveedores"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatArticulos.aspx" Text="Artículos" Value="Catálogo de Artículos"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatMedidas.aspx" Text="Medidas" Value="Administrar Medidas"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatDestinos.aspx" Text="Destinos" Value="Captura de Delegaciones"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatMenus.aspx" Text="Menús" Value="Catálogo de Menúss"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatDependencias.aspx" Text="Dependencias" Value="Consulta Dependencias"></asp:MenuItem>
+                                                    </asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/OfAlimentosDGPRS/ConsultarSolicitudesExternasDGPRS.aspx" Text="Consultar Otras" Value="Consultar Otras"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Account/AdmonUsuarios.aspx" Text="Cuenta" Value="Administrar Cuenta"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Ayuda.aspx" Text="Ayuda" Value="Ayuda"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Account/frmLogout.aspx" Text="Salir" Value="Salir"></asp:MenuItem>
+                                                </Items>
+                                                <StaticMenuItemStyle BackColor="#C4C6CA" ForeColor="#000" HorizontalPadding="20px" VerticalPadding="10px" />
+                                                <StaticHoverStyle BackColor="#666666" ForeColor="White" />
+                                                <StaticSelectedStyle BackColor="#1C5E55" />
+                                                <DynamicMenuItemStyle HorizontalPadding="15px" VerticalPadding="10px" />
+                                                <DynamicHoverStyle BackColor="#666666" ForeColor="White" />
+                                                <DynamicMenuStyle BackColor="#E3EAEB" />
+                                                <DynamicSelectedStyle BackColor="#1C5E55" />
+                                            </asp:Menu>
+                                        </ContentTemplate>
+                                    </asp:RoleGroup>
+                                    <%--/***************ALIMENTOS - FUERZA CIVIL***************/--%>
+                                    <asp:RoleGroup Roles="Capturista de Solicitudes - FUERZA CIVIL">
+                                        <ContentTemplate>
+                                            <asp:Menu ID="Menu" CssClass="ClassMenu" align="right" runat="server" DynamicHorizontalOffset="0" Orientation="Horizontal">
+                                                <Items>
+                                                    <asp:MenuItem NavigateUrl="~/OfAbastFuerzaCivil/SolicitudFC.aspx" Text="Crear Solicitud" Value="Crear Solicitud"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/OfAbastFuerzaCivil/BandejaSolicitudesFC.aspx" Text="Bandeja de Solicitudes" Value="Bandeja de Solicitudes"></asp:MenuItem>
+                                                    <asp:MenuItem Text="Catálogos" Value="Catálogos">
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatProveedores.aspx" Text="Proveedores" Value="Catálogo de Proveedores"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatArticulos.aspx" Text="Artículos" Value="Catálogo de Artículos"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatMedidas.aspx" Text="Medidas" Value="Administrar Medidas"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatDestinos.aspx" Text="Destinos" Value="Captura de Delegaciones"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatMenus.aspx" Text="Menús" Value="Catálogo de Menúss"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatDependencias.aspx" Text="Dependencias" Value="Consulta Dependencias"></asp:MenuItem>
+                                                    </asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/OfAbastFuerzaCivil/ConsultaPedidosEmergentesFC.aspx" Text="Consultar Emergentes" Value="Consultar Emergentes"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Account/AdmonUsuarios.aspx" Text="Cuenta" Value="Administrar Cuenta"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Ayuda.aspx" Text="Ayuda" Value="Ayuda"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Account/frmLogout.aspx" Text="Salir" Value="Salir"></asp:MenuItem>
+                                                </Items>
+                                                <StaticMenuItemStyle BackColor="#C4C6CA" ForeColor="#000" HorizontalPadding="20px" VerticalPadding="10px" />
+                                                <StaticHoverStyle BackColor="#666666" ForeColor="White" />
+                                                <StaticSelectedStyle BackColor="#1C5E55" />
+                                                <DynamicMenuItemStyle HorizontalPadding="15px" VerticalPadding="10px" />
+                                                <DynamicHoverStyle BackColor="#666666" ForeColor="White" />
+                                                <DynamicMenuStyle BackColor="#E3EAEB" />
+                                                <DynamicSelectedStyle BackColor="#1C5E55" />
+                                            </asp:Menu>
+                                        </ContentTemplate>
+                                    </asp:RoleGroup>
+                                    <%--/***************ALIMENTOS - CEIS***************/--%>
+                                    <asp:RoleGroup Roles="Capturista de Solicitudes - C.E.I.S.">
+                                        <ContentTemplate>
+                                            <asp:Menu ID="Menu" CssClass="ClassMenu" align="right" runat="server" DynamicHorizontalOffset="0" Orientation="Horizontal">
+                                                <Items>
+                                                    <asp:MenuItem NavigateUrl="~/OfAlimentosCEIS/SolicitudCEIS.aspx" Text="Crear Solicitud" Value="Crear Solicitud"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/OfAlimentosCEIS/BandejaSolicitudesCEIS.aspx" Text="Bandeja de Solicitudes" Value="Bandeja de Solicitudes"></asp:MenuItem>
+                                                    <asp:MenuItem Text="Catálogos" Value="Catálogos">
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatProveedores.aspx" Text="Proveedores" Value="Catálogo de Proveedores"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatArticulos.aspx" Text="Artículos" Value="Catálogo de Artículos"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatMedidas.aspx" Text="Medidas" Value="Administrar Medidas"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatDestinos.aspx" Text="Destinos" Value="Captura de Delegaciones"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatMenus.aspx" Text="Menús" Value="Catálogo de Menúss"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatDependencias.aspx" Text="Dependencias" Value="Consulta Dependencias"></asp:MenuItem>
+                                                    </asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Account/AdmonUsuarios.aspx" Text="Cuenta" Value="Administrar Cuenta"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Ayuda.aspx" Text="Ayuda" Value="Ayuda"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Account/frmLogout.aspx" Text="Salir" Value="Salir"></asp:MenuItem>
+                                                </Items>
+                                                <StaticMenuItemStyle BackColor="#C4C6CA" ForeColor="#000" HorizontalPadding="20px" VerticalPadding="10px" />
+                                                <StaticHoverStyle BackColor="#666666" ForeColor="White" />
+                                                <StaticSelectedStyle BackColor="#1C5E55" />
+                                                <DynamicMenuItemStyle HorizontalPadding="15px" VerticalPadding="10px" />
+                                                <DynamicHoverStyle BackColor="#666666" ForeColor="White" />
+                                                <DynamicMenuStyle BackColor="#E3EAEB" />
+                                                <DynamicSelectedStyle BackColor="#1C5E55" />
+                                            </asp:Menu>
+                                        </ContentTemplate>
+                                    </asp:RoleGroup>
+                                    <asp:RoleGroup Roles="Administrador - C.E.I.S.">
+                                        <ContentTemplate>
+                                            <asp:Menu ID="Menu" CssClass="ClassMenu" align="right" runat="server" DynamicHorizontalOffset="0" Orientation="Horizontal">
+                                                <Items>
+                                                    <asp:MenuItem NavigateUrl="~/OfAlimentosCEIS/SolicitudCEIS.aspx" Text="Crear Solicitud" Value="Crear Solicitud"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/OfAlimentosCEIS/BandejaSolicitudesCEIS.aspx" Text="Bandeja de Solicitudes" Value="Bandeja de Solicitudes"></asp:MenuItem>
+                                                    <asp:MenuItem Text="Catálogos" Value="Catálogos">
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatProveedores.aspx" Text="Proveedores" Value="Catálogo de Proveedores"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatArticulos.aspx" Text="Artículos" Value="Catálogo de Artículos"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatMedidas.aspx" Text="Medidas" Value="Administrar Medidas"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatDestinos.aspx" Text="Destinos" Value="Captura de Delegaciones"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatMenus.aspx" Text="Menús" Value="Catálogo de Menúss"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatDependencias.aspx" Text="Dependencias" Value="Consulta Dependencias"></asp:MenuItem>
+                                                    </asp:MenuItem>
+                                                    <asp:MenuItem Text="Informes" Value="Obtener Informes">
+                                                        <asp:MenuItem NavigateUrl="~/Reportes/Informe_CEIS.aspx" Text="Informe" Value="Informe"></asp:MenuItem>
+                                                    </asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Account/AdmonUsuarios.aspx" Text="Cuenta" Value="Administrar Cuenta"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Ayuda.aspx" Text="Ayuda" Value="Ayuda"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Account/frmLogout.aspx" Text="Salir" Value="Salir"></asp:MenuItem>
+                                                </Items>
+                                                <StaticMenuItemStyle BackColor="#C4C6CA" ForeColor="#000" HorizontalPadding="20px" VerticalPadding="10px" />
+                                                <StaticHoverStyle BackColor="#666666" ForeColor="White" />
+                                                <StaticSelectedStyle BackColor="#1C5E55" />
+                                                <DynamicMenuItemStyle HorizontalPadding="15px" VerticalPadding="10px" />
+                                                <DynamicHoverStyle BackColor="#666666" ForeColor="White" />
+                                                <DynamicMenuStyle BackColor="#E3EAEB" />
+                                                <DynamicSelectedStyle BackColor="#1C5E55" />
+                                            </asp:Menu>
+                                        </ContentTemplate>
+                                    </asp:RoleGroup>
+                                    <%--/***************ALIMENTOS - CIEPA***************/--%>
+                                    <asp:RoleGroup Roles="Capturista de Solicitudes - CIEPA">
+                                        <ContentTemplate>
+                                            <asp:Menu ID="Menu" CssClass="ClassMenu" align="right" runat="server" DynamicHorizontalOffset="0" Orientation="Horizontal">
+                                                <Items>
+                                                    <asp:MenuItem NavigateUrl="~/OfAlimentosCIEPA/SolicitudCIEPA.aspx" Text="Crear Solicitud" Value="Crear Solicitud"></asp:MenuItem>
+                                                    <%-- <asp:MenuItem Text="Crear Solicitud">
+                                                        <asp:MenuItem NavigateUrl="~/OfAlimentosCIEPA/SolicitudCIEPA.aspx" Text="Normal" Value="Crear Solicitud"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/OfAlimentosDGPRS/SolicitudPlatillos.aspx" Text="Platillos" Value="Crear Solicitud"></asp:MenuItem>
+                                                    </asp:MenuItem>--%>
+                                                    <%--CREARON PLATILLOS LAS PRIMERAS SEMANAS DE MAYO DE 2019--%>
+                                                    <%--<asp:MenuItem NavigateUrl="~/OfAlimentosDGPRS/SolicitudPlatillos.aspx" Text="Platillos" Value="Crear Solicitud"></asp:MenuItem>--%>
+                                                    <asp:MenuItem NavigateUrl="~/OfAlimentosCIEPA/BandejaCIEPA.aspx" Text="Bandeja de Solicitudes" Value="Bandeja de Solicitudes"></asp:MenuItem>
+                                                    <asp:MenuItem Text="Catálogos" Value="Catálogos">
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatProveedores.aspx" Text="Proveedores" Value="Catálogo de Proveedores"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatArticulos.aspx" Text="Artículos" Value="Catálogo de Artículos"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatMedidas.aspx" Text="Medidas" Value="Administrar Medidas"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatDestinos.aspx" Text="Destinos" Value="Captura de Delegaciones"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatMenus.aspx" Text="Menús" Value="Catálogo de Menúss"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatDependencias.aspx" Text="Dependencias" Value="Consulta Dependencias"></asp:MenuItem>
+                                                    </asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Account/AdmonUsuarios.aspx" Text="Cuenta" Value="Administrar Cuenta"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Ayuda.aspx" Text="Ayuda" Value="Ayuda"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Account/frmLogout.aspx" Text="Salir" Value="Salir"></asp:MenuItem>
+                                                </Items>
+                                                <StaticMenuItemStyle BackColor="#C4C6CA" ForeColor="#000" HorizontalPadding="20px" VerticalPadding="10px" />
+                                                <StaticHoverStyle BackColor="#666666" ForeColor="White" />
+                                                <StaticSelectedStyle BackColor="#1C5E55" />
+                                                <DynamicMenuItemStyle HorizontalPadding="15px" VerticalPadding="10px" />
+                                                <DynamicHoverStyle BackColor="#666666" ForeColor="White" />
+                                                <DynamicMenuStyle BackColor="#E3EAEB" />
+                                                <DynamicSelectedStyle BackColor="#1C5E55" />
+                                            </asp:Menu>
+                                        </ContentTemplate>
+                                    </asp:RoleGroup>
+                                    <%--/***************ALIMENTOS - CENDI***************/--%>
+                                    <asp:RoleGroup Roles="Capturista de Solicitudes - CENDI">
+                                        <ContentTemplate>
+                                            <asp:Menu ID="Menu" CssClass="ClassMenu" align="right" runat="server" DynamicHorizontalOffset="0" Orientation="Horizontal">
+                                                <Items>
+                                                    <asp:MenuItem NavigateUrl="~/OfAlimentosCENDI/SolicitudCENDI.aspx" Text="Crear Solicitud" Value="Crear Solicitud"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/OfAlimentosCENDI/BandejaSolicitudesCENDI.aspx" Text="Bandeja de Solicitudes" Value="Bandeja de Solicitudes"></asp:MenuItem>
+                                                    <asp:MenuItem Text="Catálogos" Value="Catálogos">
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatProveedores.aspx" Text="Proveedores" Value="Catálogo de Proveedores"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatArticulos.aspx" Text="Artículos" Value="Catálogo de Artículos"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatMedidas.aspx" Text="Medidas" Value="Administrar Medidas"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatDestinos.aspx" Text="Destinos" Value="Captura de Delegaciones"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatMenus.aspx" Text="Menús" Value="Catálogo de Menúss"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatDependencias.aspx" Text="Dependencias" Value="Consulta Dependencias"></asp:MenuItem>
+                                                    </asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Account/AdmonUsuarios.aspx" Text="Cuenta" Value="Administrar Cuenta"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Ayuda.aspx" Text="Ayuda" Value="Ayuda"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Account/frmLogout.aspx" Text="Salir" Value="Salir"></asp:MenuItem>
+                                                </Items>
+                                                <StaticMenuItemStyle BackColor="#C4C6CA" ForeColor="#000" HorizontalPadding="20px" VerticalPadding="10px" />
+                                                <StaticHoverStyle BackColor="#666666" ForeColor="White" />
+                                                <StaticSelectedStyle BackColor="#1C5E55" />
+                                                <DynamicMenuItemStyle HorizontalPadding="15px" VerticalPadding="10px" />
+                                                <DynamicHoverStyle BackColor="#666666" ForeColor="White" />
+                                                <DynamicMenuStyle BackColor="#E3EAEB" />
+                                                <DynamicSelectedStyle BackColor="#1C5E55" />
+                                            </asp:Menu>
+                                        </ContentTemplate>
+                                    </asp:RoleGroup>
+                                    <%--/***************ALIMENTOS - ACADEMIA REGIONAL***************/--%>
+                                    <asp:RoleGroup Roles="Revisión de Abastecimiento - AR">
+                                        <ContentTemplate>
+                                            <asp:Menu ID="Menu" CssClass="ClassMenu" align="right" runat="server" DynamicHorizontalOffset="0" Orientation="Horizontal">
+                                                <Items>
+                                                    <asp:MenuItem Text="Interno" Value="SOLICITUDES">
+                                                        <asp:MenuItem NavigateUrl="~/OfAbastecimientos/Interno/SolicitudDeViveres.aspx" Text="Crear Solicitud" Value="Crear Solicitud de Alimentos"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/OfAlimentosDGPRS/SolicitudPlatillos.aspx" Text="Platillos (BETA)" Value="Crear Solicitud de Platillos (BETA)"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/OfAbastecimientos/Interno/Bandeja.aspx" Text="Bandeja de Solicitudes" Value="Bandeja de Solicitudes"></asp:MenuItem>
+                                                    </asp:MenuItem>
+                                                    <asp:MenuItem Text="Externo" Value="REVISIÓN">
+                                                        <asp:MenuItem NavigateUrl="~/OfAbastecimientos/Externo/RecepcionSolicitudes.aspx" Text="Validación de Solicitudes" Value="Validación de Solicitudes"></asp:MenuItem>
+                                                    </asp:MenuItem>
+                                                    <asp:MenuItem Text="Herramientas" Value="Herramientas">
+                                                        <asp:MenuItem NavigateUrl="~/OfAbastecimientos/Retroactivo/AsignacionProveedores.aspx" Text="Asignación de Proveedores" Value="Asignación de Proveedores"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/OfAbastecimientos/Retroactivo/Bandeja3Firmas.aspx" Text="3 Firmas" Value="3 Firmas"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/OfAbastecimientos/Herramientas/ExportarPDF.aspx" Text="Exportación directa" Value="Exportación directa"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Administracion/Seguimiento.aspx" Text="Seguimiento" Value="Seguimiento"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminAcuerdo.aspx" Text="Nuevo Acuerdo" Value="NuevoAcuerdo"></asp:MenuItem>
+                                                    </asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Account/frmLogout.aspx" Text="Salir" Value="Salir"></asp:MenuItem>
+                                                </Items>
+                                                <StaticMenuItemStyle BackColor="#C4C6CA" ForeColor="#000" HorizontalPadding="20px" VerticalPadding="10px" />
+                                                <StaticHoverStyle BackColor="#666666" ForeColor="White" />
+                                                <StaticSelectedStyle BackColor="#1C5E55" />
+                                                <DynamicMenuItemStyle HorizontalPadding="15px" VerticalPadding="10px" />
+                                                <DynamicHoverStyle BackColor="#666666" ForeColor="White" />
+                                                <DynamicMenuStyle BackColor="#E3EAEB" />
+                                                <DynamicSelectedStyle BackColor="#1C5E55" />
+                                            </asp:Menu>
+                                        </ContentTemplate>
+                                    </asp:RoleGroup>
+                                    <%--/***************ALIMENTOS - TRÁNSITO***************/--%>
+                                    <asp:RoleGroup Roles="Capturista de Solicitudes - TRANSITO">
+                                        <ContentTemplate>
+                                            <asp:Menu ID="Menu" CssClass="ClassMenu" align="right" runat="server" DynamicHorizontalOffset="0" Orientation="Horizontal">
+                                                <Items>
+                                                    <asp:MenuItem NavigateUrl="~/OfAlimentosTransito/SolicitudTransito.aspx" Text="Crear Solicitud" Value="Crear Solicitud"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/OfAlimentosTransito/BandejaSolicitudesTransito.aspx" Text="Bandeja de Solicitudes" Value="Bandeja de Solicitudes"></asp:MenuItem>
+                                                    <asp:MenuItem Text="Catálogos" Value="Catálogos">
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatProveedores.aspx" Text="Proveedores" Value="Catálogo de Proveedores"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatArticulos.aspx" Text="Artículos" Value="Catálogo de Artículos"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatMedidas.aspx" Text="Medidas" Value="Administrar Medidas"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatDestinos.aspx" Text="Destinos" Value="Captura de Delegaciones"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatMenus.aspx" Text="Menús" Value="Catálogo de Menúss"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatDependencias.aspx" Text="Dependencias" Value="Consulta Dependencias"></asp:MenuItem>
+                                                    </asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Account/AdmonUsuarios.aspx" Text="Cuenta" Value="Administrar Cuenta"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Ayuda.aspx" Text="Ayuda" Value="Ayuda"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Account/frmLogout.aspx" Text="Salir" Value="Salir"></asp:MenuItem>
+                                                </Items>
+                                                <StaticMenuItemStyle BackColor="#C4C6CA" ForeColor="#000" HorizontalPadding="20px" VerticalPadding="10px" />
+                                                <StaticHoverStyle BackColor="#666666" ForeColor="White" />
+                                                <StaticSelectedStyle BackColor="#1C5E55" />
+                                                <DynamicMenuItemStyle HorizontalPadding="15px" VerticalPadding="10px" />
+                                                <DynamicHoverStyle BackColor="#666666" ForeColor="White" />
+                                                <DynamicMenuStyle BackColor="#E3EAEB" />
+                                                <DynamicSelectedStyle BackColor="#1C5E55" />
+                                            </asp:Menu>
+                                        </ContentTemplate>
+                                    </asp:RoleGroup>
+                                    <%--/***************ALIMENTOS - SUBSECRETARÍA DE LOGÍSTICA***************/--%>
+                                    <asp:RoleGroup Roles="Capturista de Solicitudes - SUB. LOGISTICA">
+                                        <ContentTemplate>
+                                            <asp:Menu ID="Menu" CssClass="ClassMenu" align="right" runat="server" DynamicHorizontalOffset="0" Orientation="Horizontal">
+                                                <Items>
+                                                    <asp:MenuItem NavigateUrl="~/OfAlimSubLogistica/SolicitudesSubLog.aspx" Text="Crear Solicitud" Value="Crear Solicitud"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/OfAlimSubLogistica/BandejaSolicitudesSubLog.aspx" Text="Bandeja de Solicitudes" Value="Bandeja de Solicitudes"></asp:MenuItem>
+                                                    <asp:MenuItem Text="Catálogos" Value="Catálogos">
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatProveedores.aspx" Text="Proveedores" Value="Catálogo de Proveedores"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatArticulos.aspx" Text="Artículos" Value="Catálogo de Artículos"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatMedidas.aspx" Text="Medidas" Value="Administrar Medidas"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatDestinos.aspx" Text="Destinos" Value="Captura de Delegaciones"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatMenus.aspx" Text="Menús" Value="Catálogo de Menúss"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatDependencias.aspx" Text="Dependencias" Value="Consulta Dependencias"></asp:MenuItem>
+                                                    </asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Account/AdmonUsuarios.aspx" Text="Cuenta" Value="Administrar Cuenta"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Ayuda.aspx" Text="Ayuda" Value="Ayuda"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Account/frmLogout.aspx" Text="Salir" Value="Salir"></asp:MenuItem>
+                                                </Items>
+                                                <StaticMenuItemStyle BackColor="#C4C6CA" ForeColor="#000" HorizontalPadding="20px" VerticalPadding="10px" />
+                                                <StaticHoverStyle BackColor="#666666" ForeColor="White" />
+                                                <StaticSelectedStyle BackColor="#1C5E55" />
+                                                <DynamicMenuItemStyle HorizontalPadding="15px" VerticalPadding="10px" />
+                                                <DynamicHoverStyle BackColor="#666666" ForeColor="White" />
+                                                <DynamicMenuStyle BackColor="#E3EAEB" />
+                                                <DynamicSelectedStyle BackColor="#1C5E55" />
+                                            </asp:Menu>
+                                        </ContentTemplate>
+                                    </asp:RoleGroup>
+                                    <%--/***************ABASTECIMIENTOS***************/--%>
+                                    <asp:RoleGroup Roles="Revisión de Abastecimientos">
+                                        <ContentTemplate>
+                                            <asp:Menu ID="Menu" CssClass="ClassMenu" align="right" runat="server" DynamicHorizontalOffset="0" Orientation="Horizontal">
+                                                <Items>
+                                                    <asp:MenuItem Text="Interno" Value="SOLICITUDES">
+                                                        <asp:MenuItem NavigateUrl="~/OfAbastecimientos/Interno/SolicitudDeViveres.aspx" Text="Crear Solicitud" Value="Crear Solicitud de Alimentos"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/OfAlimentosDGPRS/SolicitudPlatillos.aspx" Text="Platillos (BETA)" Value="Crear Solicitud de Platillos (BETA)"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/OfAbastecimientos/Interno/Bandeja.aspx" Text="Bandeja de Solicitudes" Value="Bandeja de Solicitudes"></asp:MenuItem>
+                                                    </asp:MenuItem>
+                                                    <asp:MenuItem Text="Externo" Value="REVISIÓN">
+                                                        <asp:MenuItem NavigateUrl="~/OfAbastecimientos/Externo/RecepcionSolicitudes.aspx" Text="Validación de Solicitudes" Value="Validación de Solicitudes"></asp:MenuItem>
+                                                    </asp:MenuItem>
+                                                    <asp:MenuItem Text="Catálogos" Value="Visualizar Catálogos">
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatProveedores.aspx" Text="Proveedores" Value="Catálogo de Proveedores"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatArticulos.aspx" Text="Artículos" Value="Catálogo de Artículos"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatMedidas.aspx" Text="Medidas" Value="Administrar Medidas"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatDestinos.aspx" Text="Destinos" Value="Catálogo de Delegaciones"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatMenus.aspx" Text="Menús" Value="Catálogo de Menúss"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatDependencias.aspx" Text="Dependencias" Value="Consulta Dependencias"></asp:MenuItem>
+                                                    </asp:MenuItem>
+                                                    <asp:MenuItem Text="Herramientas" Value="Herramientas">
+                                                        <asp:MenuItem NavigateUrl="~/OfAbastecimientos/Retroactivo/AsignacionProveedores.aspx" Text="Asignación de Proveedores" Value="Asignación de Proveedores"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/OfAbastecimientos/Retroactivo/Bandeja3Firmas.aspx" Text="3 Firmas" Value="3 Firmas"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/OfAbastecimientos/Herramientas/ExportarPDF.aspx" Text="Exportación directa" Value="Exportación directa"></asp:MenuItem>
+                                                        <%--<asp:MenuItem NavigateUrl="~/OfAbastecimientos/Retroactivo/BandejaReporteAnteriorEstructura.aspx" Text="Anterior Estructura" Value="Anterior Estructura"></asp:MenuItem>--%>
+                                                        <asp:MenuItem NavigateUrl="~/Administracion/Seguimiento.aspx" Text="Seguimiento" Value="Seguimiento"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminAcuerdo.aspx" Text="Nuevo Acuerdo" Value="NuevoAcuerdo"></asp:MenuItem>
+                                                    </asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Account/AdmonUsuarios.aspx" Text="Cuenta" Value="Administrar Cuenta"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Ayuda.aspx" Text="Ayuda" Value="Ayuda"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Account/frmLogout.aspx" Text="Salir" Value="Salir"></asp:MenuItem>
+                                                </Items>
+                                                <StaticMenuItemStyle BackColor="#C4C6CA" ForeColor="#000" HorizontalPadding="20px" VerticalPadding="10px" />
+                                                <StaticHoverStyle BackColor="#666666" ForeColor="White" />
+                                                <StaticSelectedStyle BackColor="#1C5E55" />
+                                                <DynamicMenuItemStyle HorizontalPadding="15px" VerticalPadding="10px" />
+                                                <DynamicHoverStyle BackColor="#666666" ForeColor="White" />
+                                                <DynamicMenuStyle BackColor="#E3EAEB" />
+                                                <DynamicSelectedStyle BackColor="#1C5E55" />
+                                            </asp:Menu>
+                                        </ContentTemplate>
+                                    </asp:RoleGroup>
+                                    <asp:RoleGroup Roles="Administrador Abastecimientos">
+                                        <ContentTemplate>
+                                            <asp:Menu ID="Menu" CssClass="ClassMenu" align="right" runat="server" DynamicHorizontalOffset="0" Orientation="Horizontal">
+                                                <Items>
+                                                    <asp:MenuItem Text="Interno" Value="Interno">
+                                                        <asp:MenuItem NavigateUrl="~/OfAbastecimientos/Interno/SolicitudDeViveres.aspx" Text="Crear Solicitud" Value="Crear Solicitud de Alimentos"></asp:MenuItem>
+                                                        <%--<asp:MenuItem NavigateUrl="~/OfAlimentosDGPRS/SolicitudPlatillos.aspx" Text="Platillos (BETA)" Value="Crear Solicitud de Platillos (BETA)"></asp:MenuItem>--%>
+                                                        <asp:MenuItem NavigateUrl="~/OfAbastecimientos/Interno/Bandeja.aspx" Text="Bandeja de Solicitudes" Value="Bandeja de Solicitudes"></asp:MenuItem>
+                                                    </asp:MenuItem>
+                                                    <asp:MenuItem Text="Externo" Value="Externo">
+                                                        <asp:MenuItem NavigateUrl="~/OfAbastecimientos/Externo/RecepcionSolicitudes.aspx" Text="Validación de Solicitudes" Value="Validación de Solicitudes"></asp:MenuItem>
+                                                    </asp:MenuItem>
+                                                    <asp:MenuItem Text="Catálogos" Value="Administrar Catálogos">
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatProveedores.aspx" Text="Proveedores" Value="Catálogo de Proveedores"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatArticulos.aspx" Text="Artículos" Value="Catálogo de Artículos"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatMedidas.aspx" Text="Medidas" Value="Administrar Medidas"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatDestinos.aspx" Text="Destinos" Value="Captura de Delegaciones"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatMenus.aspx" Text="Menús" Value="Catálogo de Menúss"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatDependencias.aspx" Text="Dependencias" Value="Consulta Dependencias"></asp:MenuItem>
+                                                    </asp:MenuItem>
+                                                    <asp:MenuItem Text="Informes" Value="Obtener Informes">
+                                                        <%--<asp:MenuItem NavigateUrl="~/Reportes/Informe.aspx" Text="Informe" Value="Informe ANTERIOR"></asp:MenuItem>--%>
+                                                        <asp:MenuItem NavigateUrl="~/Reportes/NuevoInforme.aspx" Text="Nuevo Informe" Value="Informe NUEVO"></asp:MenuItem>
+                                                    </asp:MenuItem>
+                                                    <asp:MenuItem Text="Herramientas" Value="Herramientas">
+                                                        <asp:MenuItem NavigateUrl="~/Reportes/ReporteSolicitudExtraordinaria.aspx" Text="Reporte Extraordinario" Value="Reporte Extraordinario"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/OfAbastecimientos/Retroactivo/AsignacionProveedores.aspx" Text="Asignación de Proveedores" Value="Asignación de Proveedores"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/OfAbastecimientos/Retroactivo/Bandeja3Firmas.aspx" Text="3 Firmas" Value="3 Firmas"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/OfAbastecimientos/Herramientas/ExportarPDF.aspx" Text="Exportación directa" Value="Exportación directa"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminAcuerdo.aspx" Text="Nuevo Acuerdo" Value="NuevoAcuerdo"></asp:MenuItem>
+                                                        <%--<asp:MenuItem NavigateUrl="~/OfAbastecimientos/Retroactivo/BandejaReporteAnteriorEstructura.aspx" Text="Anterior Estructura" Value="Anterior Estructura"></asp:MenuItem>--%>
+                                                        <asp:MenuItem NavigateUrl="~/Administracion/Seguimiento.aspx" Text="Seguimiento" Value="Seguimiento"></asp:MenuItem>
+                                                        <%--<asp:MenuItem NavigateUrl="~/OfAbastecimientos/Retroactivo/CambioDeFechas.aspx" Text="Cambio de fechas" Value="Cambio de fechas"></asp:MenuItem>--%>
+                                                    </asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Account/AdmonUsuarios.aspx" Text="Cuenta" Value="Administrar Cuenta"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Account/AcuerdosFechas.aspx" Text="Acuerdo" Value="Acuerdo"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Ayuda.aspx" Text="Ayuda" Value="Ayuda"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Account/frmLogout.aspx" Text="Salir" Value="Salir"></asp:MenuItem>
+                                                </Items>
+                                                <StaticMenuItemStyle BackColor="#C4C6CA" ForeColor="#000" HorizontalPadding="20px" VerticalPadding="10px" />
+                                                <StaticHoverStyle BackColor="#666666" ForeColor="White" />
+                                                <StaticSelectedStyle BackColor="#1C5E55" />
+                                                <DynamicMenuItemStyle HorizontalPadding="15px" VerticalPadding="10px" />
+                                                <DynamicHoverStyle BackColor="#666666" ForeColor="White" />
+                                                <DynamicMenuStyle BackColor="#E3EAEB" />
+                                                <DynamicSelectedStyle BackColor="#1C5E55" />
+                                            </asp:Menu>
+                                        </ContentTemplate>
+                                    </asp:RoleGroup>
+                                    <%--/***************ALMACÉN***************/--%>
+                                    <asp:RoleGroup Roles="Revisión de Almacén">
+                                        <ContentTemplate>
+                                            <asp:Menu ID="Menu" CssClass="ClassMenu" align="right" runat="server" DynamicHorizontalOffset="0" Orientation="Horizontal">
+                                                <Items>
+                                                    <asp:MenuItem NavigateUrl="~/OfAlmacen/CotejarBandejaSolicitudes.aspx" Text="Revisión" Value="Cotejar Solicitudes"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/OfAlmacen/BandejaRemisiones.aspx" Text="Remisión" Value="Bandeja Solicitud-Remisión"></asp:MenuItem>
+                                                    <asp:MenuItem Text="Catálogos" Value="Catálogos">
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatProveedores.aspx" Text="Proveedores" Value="Catálogo de Proveedores"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatArticulos.aspx" Text="Artículos" Value="Catálogo de Artículos"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatMedidas.aspx" Text="Medidas" Value="Administrar Medidas"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatDestinos.aspx" Text="Destinos" Value="Captura de Delegaciones"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatMenus.aspx" Text="Menús" Value="Catálogo de Menúss"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatDependencias.aspx" Text="Dependencias" Value="Consulta Dependencias"></asp:MenuItem>
+                                                    </asp:MenuItem>
+                                                    <%--<asp:MenuItem NavigateUrl="~/Reportes/Informe.aspx" Text="Informes" Value="Obtener Informes"></asp:MenuItem>--%>
+                                                    <asp:MenuItem NavigateUrl="~/Reportes/NuevoInforme.aspx" Text="Nuevo Informe" Value="Informe NUEVO"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Account/AdmonUsuarios.aspx" Text="Cuenta" Value="Administrar Cuenta"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Ayuda.aspx" Text="Ayuda" Value="Ayuda"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Account/frmLogout.aspx" Text="Salir" Value="Salir"></asp:MenuItem>
+                                                </Items>
+                                                <StaticMenuItemStyle BackColor="#C4C6CA" ForeColor="#000" HorizontalPadding="20px" VerticalPadding="10px" />
+                                                <StaticHoverStyle BackColor="#666666" ForeColor="White" />
+                                                <StaticSelectedStyle BackColor="#1C5E55" />
+                                                <DynamicMenuItemStyle HorizontalPadding="15px" VerticalPadding="10px" />
+                                                <DynamicHoverStyle BackColor="#666666" ForeColor="White" />
+                                                <DynamicMenuStyle BackColor="#E3EAEB" />
+                                                <DynamicSelectedStyle BackColor="#1C5E55" />
+                                            </asp:Menu>
+                                        </ContentTemplate>
+                                    </asp:RoleGroup>
+                                    <%--/***************SERVICIOS DE ALMENTACIÓN***************/--%>
+                                    <asp:RoleGroup Roles="Revisión Servicios de Alimentación">
+                                        <ContentTemplate>
+                                            <asp:Menu ID="Menu" CssClass="ClassMenu" align="right" runat="server" DynamicHorizontalOffset="0" Orientation="Horizontal">
+                                                <Items>
+                                                    <asp:MenuItem NavigateUrl="~/OfServiciosAlimentacion/OfServBandejaSolicitudes.aspx" Text="Revisión" Value="Cotejar Solicitudes"></asp:MenuItem>
+                                                    <asp:MenuItem Text="Catálogos" Value="Catálogos">
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatProveedores.aspx" Text="Proveedores" Value="Catálogo de Proveedores"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatArticulos.aspx" Text="Artículos" Value="Catálogo de Artículos"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatMedidas.aspx" Text="Medidas" Value="Administrar Medidas"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatDestinos.aspx" Text="Destinos" Value="Captura de Delegaciones"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatMenus.aspx" Text="Menús" Value="Catálogo de Menúss"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatDependencias.aspx" Text="Dependencias" Value="Consulta Dependencias"></asp:MenuItem>
+                                                    </asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Account/AdmonUsuarios.aspx" Text="Cuenta" Value="Administrar Cuenta"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Ayuda.aspx" Text="Ayuda" Value="Ayuda"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Account/frmLogout.aspx" Text="Salir" Value="Salir"></asp:MenuItem>
+                                                </Items>
+                                                <StaticMenuItemStyle BackColor="#C4C6CA" ForeColor="#000" HorizontalPadding="20px" VerticalPadding="10px" />
+                                                <StaticHoverStyle BackColor="#666666" ForeColor="White" />
+                                                <StaticSelectedStyle BackColor="#1C5E55" />
+                                                <DynamicMenuItemStyle HorizontalPadding="15px" VerticalPadding="10px" />
+                                                <DynamicHoverStyle BackColor="#666666" ForeColor="White" />
+                                                <DynamicMenuStyle BackColor="#E3EAEB" />
+                                                <DynamicSelectedStyle BackColor="#1C5E55" />
+                                            </asp:Menu>
+                                        </ContentTemplate>
+                                    </asp:RoleGroup>
+                                    <%--/***************OBSERVADOR***************/--%>
+                                    <asp:RoleGroup Roles="Observador">
+                                        <ContentTemplate>
+                                            <asp:Menu ID="Menu" CssClass="ClassMenu" align="right" runat="server" DynamicHorizontalOffset="0" Orientation="Horizontal">
+                                                <Items>
+                                                    <asp:MenuItem Text="Informes" Value="Obtener Informes">
+                                                        <%--<asp:MenuItem NavigateUrl="~/Reportes/Informe.aspx" Text="Informe" Value="Informe ANTERIOR"></asp:MenuItem>--%>
+                                                        <asp:MenuItem NavigateUrl="~/Reportes/NuevoInforme.aspx" Text="Nuevo Informe" Value="Informe NUEVO"></asp:MenuItem>
+                                                    </asp:MenuItem>
+                                                    <asp:MenuItem Text="Catálogos" Value="Visualizar Catálogos">
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatProveedores.aspx" Text="Proveedores" Value="Catálogo de Proveedores"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatArticulos.aspx" Text="Artículos" Value="Catálogo de Artículos"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatMedidas.aspx" Text="Medidas" Value="Administrar Medidas"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatDestinos.aspx" Text="Destinos" Value="Captura de Delegaciones"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatMenus.aspx" Text="Menús" Value="Catálogo de Menúss"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatDependencias.aspx" Text="Dependencias" Value="Consulta Dependencias"></asp:MenuItem>
+                                                    </asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Account/AdmonUsuarios.aspx" Text="Cuenta" Value="Administrar Cuenta"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Ayuda.aspx" Text="Ayuda" Value="Ayuda"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Account/frmLogout.aspx" Text="Salir" Value="Salir"></asp:MenuItem>
+                                                </Items>
+                                                <StaticMenuItemStyle BackColor="#C4C6CA" ForeColor="#000" HorizontalPadding="20px" VerticalPadding="10px" />
+                                                <StaticHoverStyle BackColor="#666666" ForeColor="White" />
+                                                <StaticSelectedStyle BackColor="#1C5E55" />
+                                                <DynamicMenuItemStyle HorizontalPadding="15px" VerticalPadding="10px" />
+                                                <DynamicHoverStyle BackColor="#666666" ForeColor="White" />
+                                                <DynamicMenuStyle BackColor="#E3EAEB" />
+                                                <DynamicSelectedStyle BackColor="#1C5E55" />
+                                            </asp:Menu>
+                                        </ContentTemplate>
+                                    </asp:RoleGroup>
+                                    <%--/***************LOS DEMÁS***************/--%>
+                                    <asp:RoleGroup Roles="Inventario">
+                                        <ContentTemplate>
+                                            <asp:Menu ID="Menu" CssClass="ClassMenu" align="right" runat="server" DynamicHorizontalOffset="0" Orientation="Horizontal">
+                                                <Items>
+                                                    <asp:MenuItem NavigateUrl="~/Inventarios/RevisarInventario.aspx" Text="Ver Inventarios" Value="Ver Inventarios"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Inventarios/frmHistoricoMovimientos.aspx" Text="Ver Movimientos" Value="Ver Movimientos"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/frmLoteMovimientos.aspx" Text="Registro salidas" Value="Registrar Salida"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Account/frmLogout.aspx" Text="Salir" Value="Salir"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Account/AdmonUsuarios.aspx" Text="Administrar Cuenta" Value="Administrar Cuenta"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Ayuda.aspx" Text="Ayuda" Value="Ayuda"></asp:MenuItem>
+                                                </Items>
+                                                <StaticMenuItemStyle BackColor="#C4C6CA" ForeColor="#000" HorizontalPadding="20px" VerticalPadding="10px" />
+                                                <StaticHoverStyle BackColor="#666666" ForeColor="White" />
+                                                <StaticSelectedStyle BackColor="#1C5E55" />
+                                                <DynamicMenuItemStyle HorizontalPadding="15px" VerticalPadding="10px" />
+                                                <DynamicHoverStyle BackColor="#666666" ForeColor="White" />
+                                                <DynamicMenuStyle BackColor="#E3EAEB" />
+                                                <DynamicSelectedStyle BackColor="#1C5E55" />
+                                            </asp:Menu>
+                                        </ContentTemplate>
+                                    </asp:RoleGroup>
+                                    <asp:RoleGroup Roles="Enlace Administrativo">
+                                        <ContentTemplate>
+                                            <asp:Menu ID="Menu" CssClass="ClassMenu" align="right" runat="server" DynamicHorizontalOffset="0" Orientation="Horizontal">
+                                                <Items>
+                                                    <asp:MenuItem NavigateUrl="~/Remisiones/ControlRemisiones.aspx" Text="Registrar Remisiones" Value="Registrar Remisiones"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Account/frmLogout.aspx" Text="Salir" Value="Salir"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Account/AdmonUsuarios.aspx" Text="Administrar Cuenta" Value="Administrar Cuenta"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Ayuda.aspx" Text="Ayuda" Value="Ayuda"></asp:MenuItem>
+                                                </Items>
+                                                <StaticMenuItemStyle BackColor="#C4C6CA" ForeColor="#000" HorizontalPadding="20px" VerticalPadding="10px" />
+                                                <StaticHoverStyle BackColor="#666666" ForeColor="White" />
+                                                <StaticSelectedStyle BackColor="#1C5E55" />
+                                                <DynamicMenuItemStyle HorizontalPadding="15px" VerticalPadding="10px" />
+                                                <DynamicHoverStyle BackColor="#666666" ForeColor="White" />
+                                                <DynamicMenuStyle BackColor="#E3EAEB" />
+                                                <DynamicSelectedStyle BackColor="#1C5E55" />
+                                            </asp:Menu>
+                                        </ContentTemplate>
+                                    </asp:RoleGroup>
+                                    <asp:RoleGroup Roles="Abastecimientos">
+                                        <ContentTemplate>
+                                            <asp:Menu ID="Menu" CssClass="ClassMenu" align="right" runat="server" DynamicHorizontalOffset="0" Orientation="Horizontal">
+                                                <Items>
+                                                    <asp:MenuItem NavigateUrl="~/Remisiones/frmConsultaRemisiones.aspx" Text="Consulta Remisiones" Value="Consulta Remisiones"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Account/frmLogout.aspx" Text="Salir" Value="Salir"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Account/AdmonUsuarios.aspx" Text="Administrar Cuenta" Value="Administrar Cuenta"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Ayuda.aspx" Text="Ayuda" Value="Ayuda"></asp:MenuItem>
+                                                </Items>
+                                                <StaticMenuItemStyle BackColor="#C4C6CA" ForeColor="#000" HorizontalPadding="20px" VerticalPadding="10px" />
+                                                <StaticHoverStyle BackColor="#666666" ForeColor="White" />
+                                                <StaticSelectedStyle BackColor="#1C5E55" />
+                                                <DynamicMenuItemStyle HorizontalPadding="15px" VerticalPadding="10px" />
+                                                <DynamicHoverStyle BackColor="#666666" ForeColor="White" />
+                                                <DynamicMenuStyle BackColor="#E3EAEB" />
+                                                <DynamicSelectedStyle BackColor="#1C5E55" />
+                                            </asp:Menu>
+                                        </ContentTemplate>
+                                    </asp:RoleGroup>
+                                    <asp:RoleGroup Roles="Administrador del Sistema">
+                                        <ContentTemplate>
+                                            <asp:Menu ID="Menu" CssClass="ClassMenu" align="right" runat="server" DynamicHorizontalOffset="0" Orientation="Horizontal">
+                                                <Items>
+                                                    <asp:MenuItem NavigateUrl="~/Account/frmRoles.aspx" Text="Admon. Usuarios" Value="Admon. Usuarios"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Account/Register.aspx" Text="Agregar Usuario" Value="Agregar Usuario"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Account/AdmonUsuarios.aspx" Text="Administrar Cuenta" Value="Administrar Cuenta"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Account/ReseteaPassword.aspx" Text="Modificar Contraseña" Value="Modificar Contraseña"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Ayuda.aspx" Text="Ayuda" Value="Ayuda"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Account/frmLogout.aspx" Text="Salir" Value="Salir"></asp:MenuItem>
+                                                </Items>
+                                                <StaticMenuItemStyle BackColor="#C4C6CA" ForeColor="#000" HorizontalPadding="20px" VerticalPadding="10px" />
+                                                <StaticHoverStyle BackColor="#666666" ForeColor="White" />
+                                                <StaticSelectedStyle BackColor="#1C5E55" />
+                                                <DynamicMenuItemStyle HorizontalPadding="15px" VerticalPadding="10px" />
+                                                <DynamicHoverStyle BackColor="#666666" ForeColor="White" />
+                                                <DynamicMenuStyle BackColor="#E3EAEB" />
+                                                <DynamicSelectedStyle BackColor="#1C5E55" />
+                                            </asp:Menu>
+                                        </ContentTemplate>
+                                    </asp:RoleGroup>
+
+                                </RoleGroups>
+                                <LoggedInTemplate>
+                                </LoggedInTemplate>
+                            </asp:LoginView>
+                        </td>
+                        <td width="2%"></td>
+                    </tr>
+                </table>
+            </div>
+            <div class="ClassAlto20"></div>
+            <table width="100%">
+                <tr>
+                    <td width="2%"></td>
+                    <td width="96%">
+                        <div id="body">
+                            <asp:ContentPlaceHolder runat="server" ID="FeaturedContent" />
+                            <section class="content-wrapper main-content clear-fix">
+                                <asp:ContentPlaceHolder runat="server" ID="MainContent" />
+                            </section>
+                        </div>
+        </header>
+
+        <footer>
+            </td>
+                    <td width="2%"></td>
+            </tr>
+            </table>
+            <div class="ClassAlto20"></div>
+            <div class="ClassPie" align="center">
+                <table width="100%">
+                    <tr>
+                        <td width="20%"></td>
+                        <td width="60%">Se proh&iacute;be la reproducci&oacute;n total o parcial contenida en este Sistema Inform&aacute;tico sin el consentimiento expreso y por escrito de la Secretar&iacute;a de Seguridad
+                            P&uacute;blica del Estado de Veracruz.
+                            Esta plataforma digital deber&aacute; ser utilizada &uacute;nicamente por el personal autorizado y debidamente certificado de esta 
+                            Secretar&iacute;a. Cualquier violaci&oacute;n a la integridad de este sistema ser&aacute; castigada severamente.
+                            <br />
+                            [ &copy; <%: DateTime.Now.Year %> SSP VERACRUZ - TECNOLOG&iacute;AS DE LA INFORMACI&oacute;N - DESARROLLO DE APLICACIONES ]
+                        </td>
+                        <td width="20%"></td>
+                    </tr>
+                </table>
+                </table>
+            </div>
+        </footer>
+    </form>
+</body>
+</html>

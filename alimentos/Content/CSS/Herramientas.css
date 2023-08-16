@@ -1,0 +1,372 @@
+﻿/*Para el Accordion y AccordionPane*/
+.accordionHeader
+{
+    border: 1px solid #2F4F4F;
+    color: white;
+    background-color: #2E4d7B;
+	font-family: Arial, Sans-Serif;
+	font-size: 15px;
+	font-weight: bold;
+    padding: 5px;
+    margin-top: 5px;
+    cursor: pointer;
+}
+
+#master_content .accordionHeader a
+{
+	color: #FFFFFF;
+	background: none;
+	text-decoration: none;
+}
+
+#master_content .accordionHeader a:hover
+{
+	background: none;
+	text-decoration: underline;
+}
+
+.accordionHeaderSelected
+{
+    border: 1px solid #2F4F4F;
+    color: white;
+    font-weight:bolder;
+    background-color: #5078B3;
+	font-family: Arial, Sans-Serif;
+	font-size: 15px;
+	font-weight: bold;
+    padding: 5px;
+    margin-top: 5px;
+    cursor: pointer;
+}
+
+#master_content .accordionHeaderSelected a
+{
+	color: #FFFFFF;
+	background: none;
+	text-decoration: none;
+}
+
+#master_content .accordionHeaderSelected a:hover
+{
+	background: none;
+	text-decoration: underline;
+}
+
+.accordionContent
+{
+    background-color: #D3DEEF;
+    border: 1px dashed #2F4F4F;
+    border-top: none;
+    padding: 5px;
+    padding-top: 10px;
+    /*align-content:center;*/
+    /*align-items:center;*/
+    text-align:center;
+}
+
+/*Para las notificaciones tipo PopUp*/
+.modalBackground
+{
+    background-color: Black;
+    filter: alpha(opacity=90);
+    opacity: 0.8;
+}
+
+.modalPopup
+{
+    background-color: #FFFFFF;
+    border-width: 3px;
+    border-style: solid;
+    border-color: black;
+    padding-top: 10px;
+    padding-left: 10px;
+    padding-right:10px;
+    padding-bottom:10px;
+    width: 320px;
+    height: 180px;
+}
+.modalPopupGrande
+{
+    background-color: #FFFFFF;
+    border-width: 3px;
+    border-style: solid;
+    border-color: black;
+    padding-top: 10px;
+    padding-left: 10px;
+    padding-right:10px;
+    padding-bottom:10px;
+    width: 320px;
+    height: 290px;
+}
+.modalPopupEnorme
+{
+    background-color: #FFFFFF;
+    border-width: 3px;
+    border-style: solid;
+    border-color: black;
+    padding-top: 10px;
+    padding-left: 10px;
+    padding-right:10px;
+    padding-bottom:10px;
+    width: 50%;
+    height: 40%;
+}
+.modalPopupAsigProv
+{
+    background-color: #FFFFFF;
+    border-width: 3px;
+    border-style: solid;
+    border-color: black;
+    padding-top: 10px;
+    padding-left: 10px;
+    padding-right:10px;
+    padding-bottom:10px;
+    width: 550px;
+    height: 520px;
+}
+.observRevision
+{
+    background-color: #FFFFFF;
+    border-width: 3px;
+    border-style: solid;
+    border-color: black;
+    padding-top: 10px;
+    padding-left: 10px;
+    padding-right:10px;
+    padding-bottom:10px;
+    width: 320px;
+    height: 200px;
+}
+.controlesCantidades
+{
+    background-color: #D9DADC;
+    border-width: 3px;
+    border-style: solid;
+    border-color: black;
+    padding-top: 10px;
+    padding-left: 10px;
+    padding-right:10px;
+    padding-bottom:10px;
+    width: 350px;
+    height: 440px;
+}
+.controlesRevision 
+{
+    background-color: #D9DADC;
+    border-width: 3px;
+    border-style: solid;
+    border-color: darkorange;
+    padding-top: 5px;
+    padding-left: 5px;
+    padding-right:5px;
+    padding-bottom:5px;
+    width: 60px;
+    height: 230px;
+    text-align:center;
+}
+.controlesRevisionHorizontal 
+{
+    background-color: #D9DADC;
+    border-width: 3px;
+    border-style: solid;
+    border-color: darkorange;
+    padding-top: 5px;
+    padding-left: 5px;
+    padding-right:5px;
+    padding-bottom:5px;
+    width: 325px;
+    height: 85px;
+    text-align:center;
+}
+.controlesRevisionHorizontalMediano 
+{
+    background-color: #D9DADC;
+    border-width: 3px;
+    border-style: solid;
+    border-color: darkorange;
+    padding-top: 5px;
+    padding-left: 5px;
+    padding-right:5px;
+    padding-bottom:5px;
+    width: 400px;
+    height: 110px;
+    text-align:center;
+}
+.controlesRevisionHorizontalGrande
+{
+    background-color: #D9DADC;
+    border-width: 3px;
+    border-style: solid;
+    border-color: darkorange;
+    padding-top: 5px;
+    padding-left: 5px;
+    padding-right:5px;
+    padding-bottom:5px;
+    width: 400px;
+    height: 105px;
+    text-align:center;
+}
+/*Para el confirmar (popup)*/
+
+    .modalPopup .header
+    {
+        background-color: #2FBDF1;
+        height: 30px;
+        color: White;
+        line-height: 30px;
+        text-align: center;
+        font-weight: bold;
+    }
+
+    .modalPopup .body
+    {
+        min-height: 50px;
+        line-height: 30px;
+        text-align: center;
+        font-weight: bold;
+    }
+    .modalPopup .footer
+    {
+        padding: 3px;
+    }
+
+    .modalPopup .yes, .modalPopup .no
+    {
+        height: 23px;
+        color: White;
+        line-height: 23px;
+        text-align: center;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .modalPopup .yes
+    {
+        background-color: #2FBDF1;
+        border: 1px solid #0DA9D0;
+    }
+
+    .modalPopup .no
+    {
+        background-color: #9F9F9F;
+        border: 1px solid #5C5C5C;
+    }
+    /*Para el confirmar (popup) - Grande*/
+
+    .modalPopupGrande .header
+    {
+        background-color: #2FBDF1;
+        height: 30px;
+        color: White;
+        line-height: 30px;
+        text-align: center;
+        font-weight: bold;
+    }
+
+    .modalPopupGrande .body
+    {
+        min-height: 50px;
+        line-height: 30px;
+        text-align: center;
+        font-weight: bold;
+    }
+    .modalPopupGrande .footer
+    {
+        padding: 3px;
+    }
+
+    .modalPopupGrande .yes, .modalPopupGrande .no
+    {
+        height: 23px;
+        color: White;
+        line-height: 23px;
+        text-align: center;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .modalPopupGrande .yes
+    {
+        background-color: #2FBDF1;
+        border: 1px solid #0DA9D0;
+    }
+
+    .modalPopupGrande .no
+    {
+        background-color: #9F9F9F;
+        border: 1px solid #5C5C5C;
+    }
+
+
+    /*PopUp Asignaciones de Proveedores*/
+    .modalPopupAsigProv .header
+    {
+        background-color: #2FBDF1;
+        height: 30px;
+        color: White;
+        line-height: 30px;
+        text-align: center;
+        font-weight: bold;
+    }
+
+    .modalPopupAsigProv .body
+    {
+        min-height: 50px;
+        line-height: 30px;
+        text-align: center;
+        font-weight: bold;
+    }
+    .modalPopupAsigProv .footer
+    {
+        padding: 3px;
+    }
+
+    .modalPopupAsigProv .yes, .modalPopupAsigProv .no
+    {
+        height: 23px;
+        color: White;
+        line-height: 23px;
+        text-align: center;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .modalPopupAsigProv .yes
+    {
+        background-color: #2FBDF1;
+        border: 1px solid #0DA9D0;
+    }
+    .modalPopupAsigProv .no
+    {
+        background-color: #9F9F9F;
+        border: 1px solid #5C5C5C;
+    }
+.modalPopupReut {
+    background-color: #FFFFFF;
+    border-width: 10px;
+    border-style: solid;
+    border-color: #808080;
+    padding-top: 10px;
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-bottom: 10px;
+    width: 550px;
+    height: 400px;
+}
+
+
+
+    /*Para los WaterMark del ajax*/
+.marcaAgua
+{
+    font-style:italic;
+    font-weight:lighter;
+    text-align:center;
+    text-space-collapse:collapse;
+}
+/*Para el TAB de Ajax*/
+.CustomTabStyle .ajax__tab_header {
+    font-family:verdana,tahoma,helvetica;
+    font-size:11px;
+    background:url(images/tab-line.gif) repeat-x bottom;
+}

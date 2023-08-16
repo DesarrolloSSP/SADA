@@ -1,0 +1,130 @@
+﻿.cabeceraWow {
+    background-color: #0A5A63 !important;
+    border-bottom: 1px solid #ccc;
+    border-left: 5px solid #D6FFA1;
+    border-radius: 0px;
+    border-right: 5px solid #D6FFA1;
+    border-top: 1px solid #ccc;
+    box-shadow: 0px 5px 12px rgba(50, 50, 50, 0.15);
+    margin-bottom: 20px;
+    min-height: 20px;
+    -moz-border-radius: 0px;
+    -moz-box-shadow: 0px 5px 12px rgba(50, 50, 50, 0.15);
+    padding: 19px;
+    position: relative;
+    -webkit-border-radius: 0px;
+    -webkit-box-shadow: 0px 5px 12px rgba(50, 50, 50, 0.15);
+}
+
+.chkBoxAnios input {
+    margin-left: -20px;
+}
+
+.chkBoxAnios td {
+    padding-left: 20px;
+}
+.chkBoxEventos td {
+    font-size: 10px;
+}
+
+.chkBoxAnios {
+    color: white;
+}
+
+.panel-green {
+    border-color: #5cb85c;
+}
+
+    .panel-green > .panel-heading {
+        border-color: #5cb85c;
+        color: white;
+        background-color: #5cb85c;
+    }
+
+    .panel-green > a {
+        color: #5cb85c;
+    }
+
+        .panel-green > a:hover {
+            color: #3d8b3d;
+        }
+
+.fila {
+    text-shadow: 0 1px 0 rgba(255, 255, 255, .2);
+    -webkit-box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 1px 2px rgba(0, 0, 0, .05);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 1px 2px rgba(0, 0, 0, .05);
+}
+/*.fila-info {
+  background-image: -webkit-linear-gradient(top, #d9edf7 0%, #b9def0 100%);
+  background-image:      -o-linear-gradient(top, #d9edf7 0%, #b9def0 100%);
+  background-image: -webkit-gradient(linear, left top, left bottom, from(#d9edf7), to(#b9def0));
+  background-image:         linear-gradient(to bottom, #d9edf7 0%, #b9def0 100%);
+  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#ffd9edf7', endColorstr='#ffb9def0', GradientType=0);
+  background-repeat: repeat-x;
+  border-color: #9acfea;
+}*/
+.fila-info {
+    background-image: -webkit-linear-gradient(top, #F1F9EE 0%, #DFF0D8 100%);
+    background-image: -o-linear-gradient(top, #F1F9EE 0%, #DFF0D8 100%);
+    background-image: -webkit-gradient(linear, left top, left bottom, from(#F1F9EE), to(#DFF0D8));
+    background-image: linear-gradient(to bottom, #F1F9EE 0%, #DFF0D8 100%);
+    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#ffF1F9EE', endColorstr='#ffDFF0D8', GradientType=0);
+    background-repeat: repeat-x;
+    border-color: #9acfea;
+}
+/*Para las notificaciones tipo PopUp*/
+.modalBackground {
+    background-color: Black;
+    filter: alpha(opacity=90);
+    opacity: 0.8;
+}
+
+.modalPopup {
+    background-color: #FFFFFF;
+    border-width: 10px;
+    border-style: solid;
+    border-color: #808080;
+    padding: 10px;
+    width: 320px;
+    height: 180px;
+}
+
+.modalPopupGrande {
+    background-color: #FFFFFF;
+    border-width: 10px;
+    border-style: solid;
+    border-color: #808080;
+    padding: 10px;
+    width: 320px;
+    height: 290px;
+}
+
+.modalPopupReut {
+    background-color: #FFFFFF;
+    border-width: 10px;
+    border-style: solid;
+    border-color: #808080;
+    padding: 10px;
+    width: 550px;
+    height: 400px;
+}
+
+.modalPopupGigante {
+    background-color: #FFFFFF;
+    border-width: 10px;
+    border-style: solid;
+    border-color: #808080;
+    padding: 10px;
+    width: 900px;
+    height: 800px;
+}
+
+.fuenteNumerosGrafica {
+    color: white;
+    font-weight: bold;
+}
+
+.fondoEncabezados {
+    background-color: #005E8A;
+    color: white;
+}

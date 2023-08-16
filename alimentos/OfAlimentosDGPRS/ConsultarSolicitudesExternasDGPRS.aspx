@@ -1,0 +1,202 @@
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="ConsultarSolicitudesExternasDGPRS.aspx.cs" Inherits="alimentos.OfAlimentosDGPRS.ConsultarSolicitudesExternasDGPRS" %>
+<asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
+</asp:Content>
+<asp:Content ID="Content2" ContentPlaceHolderID="FeaturedContent" runat="server">
+</asp:Content>
+<asp:Content ID="Content3" ContentPlaceHolderID="MainContent" runat="server">
+
+    <asp:UpdatePanel ID="updPanel_BandejaSolicitudes" runat="server">
+        <ContentTemplate>
+            <asp:EntityDataSource ID="edsSolicitud" runat="server" ConnectionString="name=alimentacionEntities" DefaultContainerName="alimentacionEntities"
+                EnableFlattening="False" EntitySetName="solicitud_articulos" Include="tipoStatus, tipoDePedido, delegaciones, delegaciones.tipo_delegacion, cat_proveedores" 
+                OrderBy="it.fechaGuardado DESC"
+                EnableDelete="True" EnableInsert="True" EnableUpdate="True">
+            </asp:EntityDataSource>
+            <fieldset>
+                <legend>Filtros</legend>
+                <table style="width:100%;">
+                    <tr>
+                        <td style="width:20%;">
+                            Folio:<br />
+                            <asp:TextBox ID="txtFiltroFolio" runat="server" Width="140px" OnTextChanged="txtFiltroFolio_TextChanged" AutoPostBack="true"></asp:TextBox>
+                        </td>
+                        <td style="width:15%;">
+                            Destino:<br />
+                            <asp:TextBox ID="txtFiltroDestino" runat="server" Width="140px" OnTextChanged="txtFiltroDestino_TextChanged" AutoPostBack="true"></asp:TextBox>
+                        </td>
+                        <td style="width:15%;">
+                        </td>
+                        <td style="width:20%;">
+                        </td>
+                        <td style="width:15%;">
+                            
+                        </td>
+                        <td style="width:15%;">
+                            <asp:Button ID="btnActualizarLista" runat="server" Text="Actualizar Lista" OnClick="btnActualizarLista_Click" />
+                        </td>
+                    </tr>
+                </table>
+            </fieldset>
+            <fieldset>
+                <ajaxToolkit:ModalPopupExtender ID="mpe_msj" runat="server" PopupControlID="pnl_msj" OkControlID="btn_Ok" TargetControlID="btn_dummy" BackgroundCssClass="modalBackground">
+                    <Animations>
+                        <OnShowing>
+                            <FadeIn Duration=".5" Fps="30" />
+                        </OnShowing>
+                        <OnShown>
+                            <FadeIn Duration=".5" Fps="30" />
+                        </OnShown>
+                        <OnHiding>
+                            <FadeOut Duration=".5" Fps="30" />
+                        </OnHiding>
+                        <OnHidden>
+                            <FadeOut Duration=".5" Fps="30" />
+                        </OnHidden>
+                    </Animations>
+                </ajaxToolkit:ModalPopupExtender>
+                <asp:Panel ID="pnl_msj" runat="server" CssClass="modalPopup" align="center" Style="display: none">
+                    <asp:Label ID="lbl_msj" runat="server"></asp:Label>
+                    <hr />
+                    <asp:Button ID="btn_Ok" runat="server" Text="Ok" />
+                </asp:Panel>
+                <asp:Button ID="btn_dummy" runat="server" Style="display: none" />
+                <legend>Lista de Solicitudes</legend>
+                <asp:GridView ID="GVSolicitudes" runat="server" AutoGenerateColumns="False" DataKeyNames="id" DataSourceID="edsSolicitud" GridLines="None"
+                    RowStyle-CssClass="ClassRenglonResultados" BorderStyle="None" CssClass="ClassRenglon" AllowSorting="true"
+                    AllowPaging="true"
+                    PageSize="15"
+                    OnRowDataBound="GVSolicitudes_RowDataBound"
+                    OnRowCommand="GVSolicitudes_RowCommand"
+                    OnRowCreated="GVSolicitudes_RowCreated"
+                    OnPageIndexChanged="GVSolicitudes_PageIndexChanged"
+                    OnSorted="GVSolicitudes_Sorted">
+                    <AlternatingRowStyle BackColor="White" ForeColor="#284775" />
+                    <Columns>
+                        <asp:BoundField DataField="id" HeaderText="id" ReadOnly="True" SortExpression="id" Visible="false" />
+                        <asp:TemplateField HeaderText="NO.">
+                            <ItemTemplate>
+                                <%# (GVSolicitudes.PageSize * GVSolicitudes.PageIndex) + (Container.DisplayIndex + 1) %>
+                            </ItemTemplate>
+                        </asp:TemplateField>
+                        <asp:TemplateField HeaderText="Folio" SortExpression="folio">
+                            <ItemTemplate>
+                                <asp:Label ID="Label4" runat="server" Text='<%# Bind("folio") %>'></asp:Label>
+                            </ItemTemplate>
+                            <ItemStyle CssClass="ClassPunteado" />
+                        </asp:TemplateField>
+
+                        <asp:TemplateField HeaderText="Tipo de Destino" SortExpression="delegaciones.tipo_delegacion.tipo" ItemStyle-CssClass="ClassPunteado">
+                            <ItemTemplate>
+                                <asp:Label ID="lbltd" runat="server" Text='<%# Bind("delegaciones.tipo_delegacion.tipo") %>'></asp:Label>
+                            </ItemTemplate>
+                            <ItemStyle CssClass="ClassPunteado"></ItemStyle>
+                        </asp:TemplateField>
+                        <asp:TemplateField HeaderText="Tipo de Solicitud" SortExpression="tipoDePedido.pedido" ItemStyle-CssClass="ClassPunteado">
+                            <ItemTemplate>
+                                <asp:Label ID="lbltp" runat="server" Text='<%# Bind("tipoDePedido.pedido") %>'></asp:Label>
+                            </ItemTemplate>
+                            <ItemStyle CssClass="ClassPunteado"></ItemStyle>
+                        </asp:TemplateField>
+
+                        <asp:TemplateField HeaderText="Destino" SortExpression="delegaciones.delegacion" ItemStyle-CssClass="ClassPunteado">
+                             <ItemTemplate>
+                                <asp:Label ID="Label2" runat="server" Text='<%# Bind("delegaciones.delegacion") %>'></asp:Label>
+                            </ItemTemplate>
+                            <ItemStyle CssClass="ClassPunteado"></ItemStyle>
+                        </asp:TemplateField>
+                        <asp:TemplateField HeaderText="Día a surtir" SortExpression="dia_surtir" ItemStyle-CssClass="ClassPunteado">
+                            <ItemTemplate>
+                                <asp:Label ID="Label3" runat="server" Text='<%#Eval("dia_surtir") != null ? Convert.ToDateTime(Eval("dia_surtir")).ToString("MMMM dd, yyyy") : "" %>'></asp:Label>
+                            </ItemTemplate>
+                            <ItemStyle CssClass="ClassPunteado" />
+                        </asp:TemplateField>
+                        <asp:TemplateField HeaderText="Periodo de Consumo" SortExpression="periodo_consumo" ItemStyle-CssClass="ClassPunteado">
+                            <ItemTemplate>
+                                <asp:Label ID="Label5" runat="server" Text='<%# Bind("periodo_consumo") %>'></asp:Label>
+                            </ItemTemplate>
+                            <ItemStyle CssClass="ClassPunteado" />
+                        </asp:TemplateField>
+                        <asp:TemplateField HeaderText="Creado Por" SortExpression="userName" ItemStyle-CssClass="ClassPunteado">
+                            <ItemTemplate>
+                                <asp:Label ID="Label8" runat="server" Text='<%# Bind("userName") %>'></asp:Label>
+                            </ItemTemplate>
+                            <ItemStyle CssClass="ClassPunteado" />
+                        </asp:TemplateField>
+                        <asp:TemplateField HeaderText="Fecha y Hora de Guardado" SortExpression="fechaGuardado" ItemStyle-CssClass="ClassPunteado">
+                            <ItemTemplate>
+                                <asp:Label ID="Label9" runat="server" Text='<%# Bind("fechaGuardado") %>'></asp:Label>
+                            </ItemTemplate>
+                            <ItemStyle CssClass="ClassPunteado" />
+                        </asp:TemplateField>
+                        <asp:TemplateField HeaderText="Observaciones de la Solicitud" SortExpression="observaciones" ItemStyle-CssClass="ClassPunteado">
+                            <ItemTemplate>
+                                <asp:Label ID="Label12" runat="server" Text='<%# Bind("observaciones") %>'></asp:Label>
+                            </ItemTemplate>
+                        </asp:TemplateField>
+                        <asp:TemplateField HeaderText="Observaciones de Validador" SortExpression="observaciones" ItemStyle-Width="130px" ItemStyle-CssClass="ClassPunteado">
+                            <ItemTemplate>
+                                <asp:Label ID="Label10" runat="server" Text='<%# Bind("observacionesValidador") %>'></asp:Label>
+                            </ItemTemplate>
+                        </asp:TemplateField>
+                        <asp:TemplateField HeaderText="ESTATUS" ItemStyle-CssClass="ClassPunteado" SortExpression="tipoStatus.descipcion">
+                            <ItemTemplate>
+                                <asp:Label ID="lblStatus" runat="server" Font-Bold="true" Text='<%# Bind("tipoStatus.descipcion") %>'></asp:Label>
+                            </ItemTemplate>
+                            <ItemStyle CssClass="ClassPunteado"></ItemStyle>
+                        </asp:TemplateField>
+                        <asp:TemplateField HeaderText="PROVEEDOR" ItemStyle-CssClass="ClassPunteado" SortExpression="cat_proveedores.nombre">
+                            <ItemTemplate>
+                                <asp:Label ID="lblProveedor" runat="server" Font-Bold="true" Text='<%# Bind("cat_proveedores.nombre") %>'></asp:Label>
+                            </ItemTemplate>
+                        </asp:TemplateField>
+                        <asp:TemplateField ShowHeader="False" ItemStyle-CssClass="ClassPunteado">
+                            <ItemTemplate>
+                                <asp:ImageButton ID="imgBtnReporte" Width="30px" runat="server" CausesValidation="false" CommandName="ReporteSolicitud" ImageUrl="~/Images/Iconos/VerDetalle.png" Text="Ver Solicitud" ToolTip="Ver Solicitud" CommandArgument='<%# Container.DataItemIndex %>' />
+                            </ItemTemplate>
+                            <ItemStyle CssClass="ClassPunteado" />
+                        </asp:TemplateField>
+                    </Columns>
+                    <RowStyle CssClass="ClassRenglonResultados"></RowStyle>
+
+                    <PagerStyle HorizontalAlign="Center" />
+                    <PagerSettings Position="TopAndBottom" />
+                    <PagerTemplate>
+                        <table style="width: 100%;">
+                            <tr>
+                                <td style="width: 25%;"></td>
+                                <td style="width: 30%;">
+                                    <table>
+                                        <tr>
+                                            <td>
+                                                <asp:ImageButton ToolTip="Primera Página" CommandName="Page" CommandArgument="First" runat="server" ID="imgBtnPrimera" ImageUrl="~/Images/Iconos/Paginacion/Primero.png" />
+                                            </td>
+
+                                            <td>
+                                                <asp:ImageButton ToolTip="Página Anterior" CommandName="Page" CommandArgument="Prev" runat="server" ID="imgBtnAnterior" ImageUrl="~/Images/Iconos/Paginacion/Anterior.png" />
+                                            </td>
+                                            <td>
+                                                <asp:DropDownList ToolTip="Ir A..." ID="ddlSelector" runat="server" AutoPostBack="true" OnSelectedIndexChanged="ddlSelector_SelectedIndexChanged" Width="50px">
+                                                </asp:DropDownList>
+                                            </td>
+                                            <td>
+                                                <asp:ImageButton ToolTip="Página Siguiente" CommandName="Page" CommandArgument="Next" runat="server" ID="imgBtnSiguiente" ImageUrl="~/Images/Iconos/Paginacion/Siguiente.png" />
+                                            </td>
+                                            <td>
+                                                <asp:ImageButton ToolTip="Última Página" CommandName="Page" CommandArgument="Last" runat="server" ID="imgBtnUltima" ImageUrl="~/Images/Iconos/Paginacion/Ultimo.png" />
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                                <td style="width: 20%; text-align: left;">
+                                    <asp:Label ID="lblPagActual" CssClass="labelBold" Text="Pagina:" runat="server"></asp:Label>
+                                </td>
+                                <td style="width: 25%;"></td>
+                            </tr>
+                        </table>
+                    </PagerTemplate>
+
+                </asp:GridView>
+            </fieldset>
+        </ContentTemplate>
+    </asp:UpdatePanel>
+</asp:Content>

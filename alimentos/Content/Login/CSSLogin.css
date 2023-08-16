@@ -1,0 +1,52 @@
+﻿figure {
+    margin: 0;
+}
+
+.tmblr-iframe {
+    position: absolute;
+}
+
+    .tmblr-iframe.hide {
+        display: none;
+    }
+
+/*SEGUNDA PARTE*/
+body {
+    color: black;
+    font-family: "Roboto";
+}
+/*SEGUNDA PARTE FIN*/
+/*color DONDE var ellipse ESCUDO defs VERACRUZ*/
+.blog-sidebar, body {
+    background-color: #D7D7D9;
+}
+/*FIN del color del ESCUDO defs VERACRUZ*/
+h1, .h1 {
+    font-family: "Raleway";
+}
+
+h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6 {
+    font-family: "Raleway";
+}
+
+a, a:hover, a:focus, .more_notes_link {
+    color: black;
+}
+
+.overlay {
+    padding: 105px;
+    /*background: rgba(255, 255, 255, 0.4);*/
+    -moz-border-radius: 10px;
+    -webkit-border-radius: 10px;
+    border-radius: 10px;
+    PADDING-LEFT: 30%;
+    /*-webkit-filter: blur(5px);*/
+}
+
+.loading {
+    color: black;
+    padding: 45px 15px;
+    /*background: #eee;*/
+    font-family: 'Maven Pro', sans-serif;
+    text-align: center;
+}
