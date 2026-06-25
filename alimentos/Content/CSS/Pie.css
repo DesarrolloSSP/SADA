@@ -1,12 +1,11 @@
-﻿.ClassPie
-{
+﻿.ClassPie {
     width: 100%;
-    background-color: #003457;
+    /*background-color: #741515;*/
+    background-color: #7A1737;
 }
-    .ClassPie table tr td
-    {
+    .ClassPie table tr td {
         padding: 10px;
         font-size: 12px;
-        color: #FFF; 
+        color: #FFF;
         text-align: center;
     }

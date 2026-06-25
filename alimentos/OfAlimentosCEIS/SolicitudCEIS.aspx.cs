@@ -71,8 +71,8 @@ namespace alimentos.OfAlimentosCEIS
             if (Session["idSolicitud"] != null)
             {
                 Session["idSolicitudAModificar"] = Session["idSolicitud"];
-                Session["idSolicitud"] = null;
-                if (Session["Accion_Solicitud"] != null)
+                Session["idSolicitud"] = null; //IdSolicitud
+                if (Session["Accion_Solicitud"] != null) //0 para edición
                 {
                     AdministrarSolicitud.AccionSolicitud accion = (AdministrarSolicitud.AccionSolicitud)Session["Accion_Solicitud"];
                     switch (accion)

@@ -1,34 +1,35 @@
-﻿#IDMenu
-{
+﻿#IDMenu {
     border-top: 2px solid #808080;
     border-bottom: 2px solid #A7A7A7;
-    width: 100%; 
-    background-color: #B7B7B7;
+    width: 100%;
+    /*background-color: #B7B7B7;*/
+    background-color: #DED9D1;
 }
-.ClassRuta
-{
+
+.ClassRuta {
     font-family: Flama, Arial;
-    font-size: 24px;
-    color: #000;
+    font-size: 20px;
+    color: #791637;
+    text-decoration: underline;
     text-transform: uppercase;
 }
-.ClassMenu
-{
+
+.ClassMenu {
     float: right !important;
 }
-.ClassMenu ul li
-{
-    border-right: 2px solid #047EC1;
-}
-.ClassMenu ul li a
-{
-    font-family: Flama, Arial;
-    font-size: 16px;
-    background-color: #003457 !important;
-    color: #FFF !important;
-}
-.ClassMenu ul li a:Hover
-{
-    background-color: #EF8F00 !important;
-    border-right: 2px solid #047EC1;
-}
+
+    .ClassMenu ul li {
+        border-right: 2px solid #A00637;
+    }
+
+        .ClassMenu ul li a {
+            font-family: Flama, Arial;
+            font-size: 16px;
+            background-color: #791637 !important;
+            color: #FFF !important;
+        }
+
+            .ClassMenu ul li a:Hover {
+                background-color: #EF8F00 !important;
+                border-right: 2px solid #A00637;
+            }

@@ -294,6 +294,14 @@
                                 <asp:Label ID="lblgvMenuUtilizado" runat="server" Text='<%#Eval("cat_menu") != null ? Eval("cat_menu.descripcion").ToString().ToUpper() : " ---- "%>'></asp:Label>
                             </EditItemTemplate>
                         </asp:TemplateField>
+                         <%-- Validar --%>
+                         <asp:TemplateField ShowHeader="False" ItemStyle-CssClass="ClassPunteado">
+                            <ItemTemplate>
+                                <asp:ImageButton ID="imgBtnValidar" Width="30px" runat="server" CausesValidation="false" CommandName="ValidarSolicitud" ImageUrl="~/Images/Iconos/Solicitud2.png" Text="Validar Solicitud" ToolTip="Validar solicitud" CommandArgument='<%# Container.DataItemIndex %>' />
+                            </ItemTemplate>
+                            <ItemStyle CssClass="ClassPunteado" />
+                        </asp:TemplateField>
+                        <%-- Reporte --%>
                         <asp:TemplateField ShowHeader="False" ItemStyle-CssClass="ClassPunteado">
                             <ItemTemplate>
                                 <asp:ImageButton ID="imgBtnReporte" Width="30px" runat="server" CausesValidation="false" CommandName="ReporteSolicitud" ImageUrl="~/Images/Iconos/VerDetalle.png" Text="Ver Solicitud" ToolTip="Ver Solicitud" CommandArgument='<%# Container.DataItemIndex %>' />

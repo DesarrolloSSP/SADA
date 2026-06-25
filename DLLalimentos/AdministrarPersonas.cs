@@ -32,7 +32,13 @@ namespace DLLalimentos
         public static string CargoAdministradorAR = "Revisión de Abastecimiento - AR"; 
         public enum TipoRelacion
         {
-            CAPTURISTA = 1, SOLICITA_FIRMA = 2, VALIDA_FIRMA = 3, AUTORIZA_FIRMA = 4, VoBo_FIRMA = 5, REVISION_ALIMENTOS = 6, REVISION_ABASTECIMIENTOS = 7
+            CAPTURISTA = 1, 
+            SOLICITA_FIRMA = 2, 
+            VALIDA_FIRMA = 3, 
+            AUTORIZA_FIRMA = 4, 
+            VoBo_FIRMA = 5, 
+            REVISION_ALIMENTOS = 6, 
+            REVISION_ABASTECIMIENTOS = 7
         }
         /// <summary>
         /// Método para obtener el más reciente registro de la persona con un cargo determinado en una delegación
@@ -101,6 +107,7 @@ namespace DLLalimentos
             alimentacionEntities ctx = new alimentacionEntities();
             delegaciones delegacion = ctx.delegaciones.Where(d => d.iddelegacion == idDelegacion).FirstOrDefault();
             cat_personas persona = null;
+
             List<delegaciones_personas> listaRelacionDelPers = delegacion.delegaciones_personas.ToList();
             int idTipoRel = (int)tipoRel;
             IOrderedEnumerable<delegaciones_personas> listaPersonas = (listaRelacionDelPers.Where(rdp => rdp.idTipoRelacion == idTipoRel && rdp.activa).OrderByDescending(lrdp => lrdp.fechaRegistro));

@@ -8,70 +8,82 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
 
     <div class="container">
-        <div class="input-group">
-            <asp:TextBox ID="tbBuscarx" runat="server" CssClass="form-control-sm" placeholder="Texto a buscar ..."></asp:TextBox>
-            <div class="col-md">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="form-floating">
+                    <asp:TextBox ID="tbBuscarx" runat="server" CssClass="form-control" placeholder="Texto a buscar ..."></asp:TextBox>
+                    <label for="tbBuscarx">Usuario</label>
+                </div>
+            </div>
+            <div class="col-md-1">
                 <asp:ImageButton ID="ImgBuscar" runat="server" AutoPostBack="true" ImageUrl="~/Images/buscar.png" Height="40px" Width="40px" ToolTip="Buscar usuario" OnClick="ImgBuscar_Click" />
+                <%--<asp:Button ID="btnBuscar" CssClass="btn btn-default" Text="Buscar" runat="server" ToolTip="Buscar usuario" OnClick="ImgBuscar_Click"/>--%>
+            </div>
+            <div class="col-md-3">
+                <asp:LinkButton ID="LinkButton1" CssClass="btn btn-outline-primary btn-md" runat="server" OnClick="LinkButton1_Click1">Nuevo</asp:LinkButton>
+            </div>
+            <div class="col-md-2">
+                <asp:Label ID="lblnumreg" runat="server" Text="Registros por pagina: " CssClass="col-11 form-control-sm text-end"></asp:Label>
+                <asp:DropDownList ID="ddlpageSize" AutoPostBack="true" runat="server" CssClass="col-1 form-select" OnSelectedIndexChanged="ddlpageSize_SelectedIndexChanged" Width="120px">
+                    <asp:ListItem>5</asp:ListItem>
+                    <asp:ListItem>10</asp:ListItem>
+                    <asp:ListItem>20</asp:ListItem>
+                </asp:DropDownList>
             </div>
         </div>
+
+
         <div class="row">
             <div class="col-md-12">
                 <div class="row">
-                    <div class="col-md-6 d-flex justify-content-md-start">
-                        <div class="input-group">
-                            <asp:LinkButton ID="LinkButton1" runat="server" OnClick="LinkButton1_Click1">Nuevo</asp:LinkButton>
-                        </div>
-                    </div>
+
                     <div class="col-md-6 d-flex justify-content-end">
-                        <asp:Label ID="lblnumreg" runat="server" Text="Registros por pagina: " CssClass="col-11 form-control-sm text-end"></asp:Label>
-                        <asp:DropDownList ID="ddlpageSize" AutoPostBack="true" runat="server" CssClass="col-1 form-control" OnSelectedIndexChanged="ddlpageSize_SelectedIndexChanged" Width="90px">
-                            <asp:ListItem>5</asp:ListItem>
-                            <asp:ListItem>10</asp:ListItem>
-                            <asp:ListItem>15</asp:ListItem>
-                        </asp:DropDownList>
                     </div>
                 </div>
             </div>
         </div>
         <asp:UpdatePanel runat="server">
             <ContentTemplate>
-                <asp:GridView ID="dgUsuarios" runat="server" CssClass="table table-borderless" AllowPaging="True" DataKeyNames="UserId,Status" OnRowDataBound="dgUsuarios_RowDataBound"
-                    PageSize="5" OnPageIndexChanging="dgUsuarios_PageIndexChanging" AutoGenerateColumns="False"
-                    OnRowCommand="dgUsuarios_RowCommand">
-                    <Columns>
-                        <asp:BoundField DataField="Usuario" HeaderText="Usuario" />
-                        <asp:BoundField DataField="Role" HeaderText="Role" />
-                        <asp:BoundField DataField="Mail" HeaderText="email" />
-                        <asp:BoundField DataField="creacion" HeaderText="Creación" DataFormatString="{0:d}" />
-                        <asp:TemplateField HeaderText="Activo">
-                            <ItemTemplate>
-                                <asp:CheckBox ID="chkstatus" runat="server" AutoPostBack="true" OnCheckedChanged="chkstatus_CheckedChanged" CssClass="text-center"/>
-                            </ItemTemplate>
-                        </asp:TemplateField>
-                         <asp:TemplateField HeaderText="">
-                            <ItemTemplate>
-                                <asp:ImageButton ID="Imgcambiarcontra" runat="server" Height="25px" ImageAlign="Middle" ImageUrl="~/Images/contrasena.png" ToolTip="Cambiar contraseña ..." Width="25px" CommandArgument='<%# Eval("Usuario") %>' OnCommand="Imgcambiarcontra_Command" />
-                            </ItemTemplate>
-                            <ItemStyle HorizontalAlign="Center" />
-                        </asp:TemplateField>
-                        <asp:TemplateField HeaderText="">
-                            <ItemTemplate>
-                                <asp:ImageButton ID="Imgimprimeres" runat="server" Height="25px" ImageAlign="Middle" ImageUrl="~/Images/impresora.png" ToolTip="Imprimir resguardo ..." Width="25px" CommandArgument='<%# Eval("Usuario") %>' OnCommand="Imgimprimeres_Command" />
-                            </ItemTemplate>
-                            <ItemStyle HorizontalAlign="Center" />
-                        </asp:TemplateField>
-                        <asp:TemplateField HeaderText="">
-                            <ItemTemplate>
-                                <asp:ImageButton ID="Imgcancelar" runat="server" Height="25px" ImageAlign="Middle" ImageUrl="~/Images/cancelar.png" ToolTip="Cancelar cuenta" Width="25px" CommandArgument='<%# Eval("Usuario") %>' OnCommand="Imgcancelar_Command" />
-                            </ItemTemplate>
-                            <ItemStyle HorizontalAlign="Center" />
-                        </asp:TemplateField>
-                    </Columns>
-                    <PagerSettings PreviousPageText="Previa" />
-                    <AlternatingRowStyle BackColor="White" />
-                    <PagerSettings PreviousPageText="Previa" />
-                    <PagerStyle HorizontalAlign="Center" />
-                </asp:GridView>
+                <div class="card shadow-sm">
+                    <asp:GridView ID="dgUsuarios" runat="server" CssClass="table table-striped" AllowPaging="True" DataKeyNames="UserId,Status" OnRowDataBound="dgUsuarios_RowDataBound"
+                        PageSize="20" OnPageIndexChanging="dgUsuarios_PageIndexChanging" AutoGenerateColumns="False"
+                        OnRowCommand="dgUsuarios_RowCommand">
+                        <Columns>
+                            <asp:BoundField DataField="Usuario" HeaderText="Usuario" />
+                            <asp:BoundField DataField="Role" HeaderText="Role" />
+                            <asp:BoundField DataField="Mail" HeaderText="email" />
+                            <asp:BoundField DataField="creacion" HeaderText="Creación" DataFormatString="{0:d}" />
+                            <asp:TemplateField HeaderText="Activo">
+                                <ItemTemplate>
+                                    <asp:CheckBox ID="chkstatus" runat="server" AutoPostBack="true" OnCheckedChanged="chkstatus_CheckedChanged" CssClass="text-center" />
+                                </ItemTemplate>
+                            </asp:TemplateField>
+                            <asp:TemplateField HeaderText="">
+                                <ItemTemplate>
+                                    <asp:ImageButton ID="Imgcambiarcontra" runat="server" Height="25px" ImageAlign="Middle" ImageUrl="~/Images/contrasena.png" ToolTip="Cambiar contraseña ..." Width="25px" CommandArgument='<%# Eval("Usuario") %>' OnCommand="Imgcambiarcontra_Command" />
+                                </ItemTemplate>
+                                <ItemStyle HorizontalAlign="Center" />
+                            </asp:TemplateField>
+                            <asp:TemplateField HeaderText="">
+                                <ItemTemplate>
+                                    <asp:ImageButton ID="Imgimprimeres" runat="server" Height="25px" ImageAlign="Middle" ImageUrl="~/Images/impresora.png" ToolTip="Imprimir resguardo ..." Width="25px" CommandArgument='<%# Eval("Usuario") %>' OnCommand="Imgimprimeres_Command" />
+                                </ItemTemplate>
+                                <ItemStyle HorizontalAlign="Center" />
+                            </asp:TemplateField>
+                            <asp:TemplateField HeaderText="">
+                                <ItemTemplate>
+                                    <asp:ImageButton ID="Imgcancelar" runat="server" Height="25px" ImageAlign="Middle" ImageUrl="~/Images/cancelar.png" ToolTip="Cancelar cuenta" Width="25px" CommandArgument='<%# Eval("Usuario") %>' OnCommand="Imgcancelar_Command" />
+                                </ItemTemplate>
+                                <ItemStyle HorizontalAlign="Center" />
+                            </asp:TemplateField>
+                        </Columns>
+                        <PagerSettings PreviousPageText="Previa" />
+                        <AlternatingRowStyle BackColor="White" />
+                        <PagerSettings PreviousPageText="Previa" />
+                        <PagerStyle HorizontalAlign="Center" />
+                    </asp:GridView>
+                </div>
+
             </ContentTemplate>
         </asp:UpdatePanel>
     </div>

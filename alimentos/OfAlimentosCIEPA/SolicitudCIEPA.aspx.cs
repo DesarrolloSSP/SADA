@@ -1307,6 +1307,7 @@ namespace alimentos.OfAlimentosCIEPA
                 {
                     solicitudAGuardar.enuso = true;
                 }
+
                 if (Convert.ToInt32(ddlTipoPedido.SelectedValue) == (int)AdminConstantes.TipoSolicitud.Complemento_Incompleta)
                 {
                     solicitudAGuardar.idSolicitudPadre = Session["idSolicitudAnterior"] != null ? Convert.ToInt32(Session["idSolicitudAnterior"]) : -1;
@@ -1315,6 +1316,7 @@ namespace alimentos.OfAlimentosCIEPA
                 {
                     solicitudAGuardar.idSolicitudPadre = -1;
                 }
+
                 AdministrarSeguimiento addorSeg = new AdministrarSeguimiento();
                 if (Session["Accion_Solicitud"] != null)
                 {

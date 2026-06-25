@@ -82,33 +82,23 @@
             </Scripts>
         </ajaxToolkit:ToolkitScriptManager>
 
-        <%--<script type="text/javascript">
-            var xPos, yPos;
-            var prm = Sys.WebForms.PageRequestManager.getInstance();
-            prm.add_beginRequest(BeginRequestHandler);
-            prm.add_endRequest(EndRequestHandler);
-            function BeginRequestHandler(sender, args) {
-                xPos = $get('scrollDiv').scrollLeft;
-                yPos = $get('scrollDiv').scrollTop;
-            }
-            function EndRequestHandler(sender, args) {
-                $get('scrollDiv').scrollLeft = xPos;
-                $get('scrollDiv').scrollTop = yPos;
-            }
-        </script>--%>
-
-
         <header>
             <div id="IDCabecera">
-                <div class="ClassAlto10"></div>
-                <table width="100%" height="70">
+                <%--<div class="ClassAlto10"></div>--%>
+                <table width="100%" height="40">
                     <tr>
-                        <td width="2%"></td>
-                        <td width="28%" style="text-align: center;">
-                            <img id="IDLogoSADA" runat="server" src="~/Images/Cabecera/LogoSada.png" style="width: 80%" /><asp:Label ID="lblVersion" runat="server" ForeColor="Navy" Font-Bold="true">v3.8</asp:Label></td>
-                        <td width="20%">
-                            <%--<asp:ImageButton ID="imgBtn_CerrarSesion" runat="server" AlternateText="Cerrar Sesión" ToolTip="Cerrar Sesión" ImageUrl="~/Images/Cabecera/LogOut.png" OnClick="imgBtn_CerrarSesion_Click" />--%>
-                            <%--<asp:ImageButton ID="imgBtn_CerrarSesion" runat="server" AlternateText="Cerrar Sesión" ToolTip="Cerrar Sesión" ImageUrl="~/Images/Cabecera/LogOut.png" OnClick="imgBtn_CerrarSesion_Click" />--%>
+                        <%--<td width="2%"></td>--%>
+                        <td width="40%" style="text-align: center;">
+                            <%--<img id="IDLogoSADA" runat="server" src="~/Images/Cabecera/LogoSada.png" style="width: 80%" />--%>
+                            <asp:LinkButton ID="lnkLogo" runat="server" OnClick="lnkLogo_Click">
+                                <%--<img src="Images/Cabecera/CintilloSada.png" style="width:75%;" alt="Logo del sistema" />--%>
+                                <img id="IDLogoSSP" runat="server" src="~/Images/Cabecera/CintilloSada.png" style="width: 75%" alt="Logo del sistema" />
+                            </asp:LinkButton>
+
+
+                            <%--<asp:Label ID="lblVersion" runat="server" ForeColor="Navy" Font-Bold="true">v3.8</asp:Label>--%>
+                        </td>
+                        <td width="60%">
                             <asp:LoginView ID="LoginView2" runat="server">
                                 <LoggedInTemplate>
                                     <b>Bienvenido:</b>
@@ -116,19 +106,13 @@
                                     <asp:LoginName ID="LoginName1" runat="server" />
                                 </LoggedInTemplate>
                             </asp:LoginView>
-                            <asp:Label ID="lblRol" runat="server" Text=""></asp:Label>
+                            <asp:Label class="mt-2" ID="lblRol" runat="server" Text=""></asp:Label>
                         </td>
-                        <td width="20%" id="IDCabeceraFechaHora" class="ClassCabeceraFechaHora" align="right"></td>
-                        <td width="28%" align="right">
-                            <img id="IDLogoSSP" runat="server" src="~/Images/Cabecera/CintilloSada.png" style="width: 600px" /></td>
-                        <td width="2%"></td>
+                        <%-- <td width="20%" id="IDCabeceraFechaHora" class="ClassCabeceraFechaHora" align="right"></td>
+                        <td width="28%" align="right">--%>
+                        <%--<img id="IDLogoSSP" runat="server" src="~/Images/Cabecera/CintilloSada.png" style="width: 600px" /></td>--%>
+                        <%--<td width="2%"></td>--%>
                     </tr>
-                    <%--<tr>
-                        <td colspan="5">
-                            
-                        </td>
-                    </tr>--%>
-                    <%--<tr><td></td><td></td><td></td></tr>--%>
                 </table>
                 <div class="ClassAlto10"></div>
             </div>
@@ -157,7 +141,7 @@
                                                         <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatMenus.aspx" Text="Menús" Value="Catálogo de Menúss"></asp:MenuItem>
                                                         <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatDependencias.aspx" Text="Dependencias" Value="Consulta Dependencias"></asp:MenuItem>
                                                     </asp:MenuItem>
-                                                    <asp:MenuItem NavigateUrl="~/Account/AdmonUsuarios.aspx" Text="Administrar Cuenta" Value="Administrar Cuenta"></asp:MenuItem>
+                                                    <%--<asp:MenuItem NavigateUrl="~/Account/AdmonUsuarios.aspx" Text="Administrar Cuenta" Value="Administrar Cuenta"></asp:MenuItem>--%>
                                                     <asp:MenuItem NavigateUrl="~/Ayuda.aspx" Text="Ayuda" Value="Ayuda"></asp:MenuItem>
                                                     <asp:MenuItem NavigateUrl="~/Account/frmLogout.aspx" Text="Salir" Value="Salir"></asp:MenuItem>
                                                 </Items>
@@ -190,9 +174,9 @@
                                                         <%-- <asp:MenuItem NavigateUrl="~/Administracion/Seguimiento.aspx" Text="Seguimiento" Value="Seguimiento"></asp:MenuItem>--%>
                                                     </asp:MenuItem>
                                                     <asp:MenuItem NavigateUrl="~/Account/AdmonUsuarios.aspx" Text="Cuenta" Value="Administrar Cuenta">
-                                                    <asp:MenuItem NavigateUrl="~/Administracion/AdminGuardias.aspx" Text="Guardias" Value="Guardias"></asp:MenuItem>
+                                                        <asp:MenuItem NavigateUrl="~/Administracion/AdminGuardias.aspx" Text="Guardias" Value="Guardias"></asp:MenuItem>
                                                     </asp:MenuItem>
-                                                     <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatProveedores.aspx" Text="Proveedores" Value="Catálogo de Proveedores"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatProveedores.aspx" Text="Proveedores" Value="Catálogo de Proveedores"></asp:MenuItem>
                                                     <asp:MenuItem NavigateUrl="~/Ayuda.aspx" Text="Ayuda" Value="Ayuda"></asp:MenuItem>
                                                     <asp:MenuItem NavigateUrl="~/Account/frmLogout.aspx" Text="Salir" Value="Salir"></asp:MenuItem>
                                                 </Items>
@@ -220,6 +204,7 @@
                                                     <%--DEJARON DE CREAR PLATILLOS EL 20 DE FEBRERO DE 2020--%>
                                                     <asp:MenuItem NavigateUrl="~/OfAlimentos/Solicitud.aspx" Text="Crear Solicitud" Value="Crear Solicitud"></asp:MenuItem>
                                                     <asp:MenuItem NavigateUrl="~/OfAlimentos/BandejaSolicitudes.aspx" Text="Bandeja de Solicitudes" Value="Bandeja de Solicitudes"></asp:MenuItem>
+                                                    <asp:MenuItem NavigateUrl="~/Reportes/Informe_DGRS.aspx" Text="Informes" Value="Informes"></asp:MenuItem>
                                                     <asp:MenuItem Text="Catálogos" Value="Catálogos">
                                                         <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatProveedores.aspx" Text="Proveedores" Value="Catálogo de Proveedores"></asp:MenuItem>
                                                         <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatArticulos.aspx" Text="Artículos" Value="Catálogo de Artículos"></asp:MenuItem>
@@ -229,7 +214,7 @@
                                                         <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatDependencias.aspx" Text="Dependencias" Value="Consulta Dependencias"></asp:MenuItem>
                                                     </asp:MenuItem>
                                                     <asp:MenuItem NavigateUrl="~/OfAlimentosDGPRS/ConsultarSolicitudesExternasDGPRS.aspx" Text="Consultar Otras" Value="Consultar Otras"></asp:MenuItem>
-                                                    <asp:MenuItem NavigateUrl="~/Account/AdmonUsuarios.aspx" Text="Cuenta" Value="Administrar Cuenta"></asp:MenuItem>
+                                                    <%--<asp:MenuItem NavigateUrl="~/Account/AdmonUsuarios.aspx" Text="Cuenta" Value="Administrar Cuenta"></asp:MenuItem>--%>
                                                     <asp:MenuItem NavigateUrl="~/Ayuda.aspx" Text="Ayuda" Value="Ayuda"></asp:MenuItem>
                                                     <asp:MenuItem NavigateUrl="~/Account/frmLogout.aspx" Text="Salir" Value="Salir"></asp:MenuItem>
                                                 </Items>
@@ -259,7 +244,7 @@
                                                         <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatDependencias.aspx" Text="Dependencias" Value="Consulta Dependencias"></asp:MenuItem>
                                                     </asp:MenuItem>
                                                     <asp:MenuItem NavigateUrl="~/OfAbastFuerzaCivil/ConsultaPedidosEmergentesFC.aspx" Text="Consultar Emergentes" Value="Consultar Emergentes"></asp:MenuItem>
-                                                    <asp:MenuItem NavigateUrl="~/Account/AdmonUsuarios.aspx" Text="Cuenta" Value="Administrar Cuenta"></asp:MenuItem>
+                                                    <%--<asp:MenuItem NavigateUrl="~/Account/AdmonUsuarios.aspx" Text="Cuenta" Value="Administrar Cuenta"></asp:MenuItem>--%>
                                                     <asp:MenuItem NavigateUrl="~/Ayuda.aspx" Text="Ayuda" Value="Ayuda"></asp:MenuItem>
                                                     <asp:MenuItem NavigateUrl="~/Account/frmLogout.aspx" Text="Salir" Value="Salir"></asp:MenuItem>
                                                 </Items>
@@ -288,7 +273,7 @@
                                                         <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatMenus.aspx" Text="Menús" Value="Catálogo de Menúss"></asp:MenuItem>
                                                         <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatDependencias.aspx" Text="Dependencias" Value="Consulta Dependencias"></asp:MenuItem>
                                                     </asp:MenuItem>
-                                                    <asp:MenuItem NavigateUrl="~/Account/AdmonUsuarios.aspx" Text="Cuenta" Value="Administrar Cuenta"></asp:MenuItem>
+                                                    <%--<asp:MenuItem NavigateUrl="~/Account/AdmonUsuarios.aspx" Text="Cuenta" Value="Administrar Cuenta"></asp:MenuItem>--%>
                                                     <asp:MenuItem NavigateUrl="~/Ayuda.aspx" Text="Ayuda" Value="Ayuda"></asp:MenuItem>
                                                     <asp:MenuItem NavigateUrl="~/Account/frmLogout.aspx" Text="Salir" Value="Salir"></asp:MenuItem>
                                                 </Items>
@@ -319,7 +304,7 @@
                                                     <asp:MenuItem Text="Informes" Value="Obtener Informes">
                                                         <asp:MenuItem NavigateUrl="~/Reportes/Informe_CEIS.aspx" Text="Informe" Value="Informe"></asp:MenuItem>
                                                     </asp:MenuItem>
-                                                    <asp:MenuItem NavigateUrl="~/Account/AdmonUsuarios.aspx" Text="Cuenta" Value="Administrar Cuenta"></asp:MenuItem>
+                                                    <%--<asp:MenuItem NavigateUrl="~/Account/AdmonUsuarios.aspx" Text="Cuenta" Value="Administrar Cuenta"></asp:MenuItem>--%>
                                                     <asp:MenuItem NavigateUrl="~/Ayuda.aspx" Text="Ayuda" Value="Ayuda"></asp:MenuItem>
                                                     <asp:MenuItem NavigateUrl="~/Account/frmLogout.aspx" Text="Salir" Value="Salir"></asp:MenuItem>
                                                 </Items>
@@ -354,7 +339,7 @@
                                                         <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatMenus.aspx" Text="Menús" Value="Catálogo de Menúss"></asp:MenuItem>
                                                         <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatDependencias.aspx" Text="Dependencias" Value="Consulta Dependencias"></asp:MenuItem>
                                                     </asp:MenuItem>
-                                                    <asp:MenuItem NavigateUrl="~/Account/AdmonUsuarios.aspx" Text="Cuenta" Value="Administrar Cuenta"></asp:MenuItem>
+                                                    <%--<asp:MenuItem NavigateUrl="~/Account/AdmonUsuarios.aspx" Text="Cuenta" Value="Administrar Cuenta"></asp:MenuItem>--%>
                                                     <asp:MenuItem NavigateUrl="~/Ayuda.aspx" Text="Ayuda" Value="Ayuda"></asp:MenuItem>
                                                     <asp:MenuItem NavigateUrl="~/Account/frmLogout.aspx" Text="Salir" Value="Salir"></asp:MenuItem>
                                                 </Items>
@@ -383,7 +368,7 @@
                                                         <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatMenus.aspx" Text="Menús" Value="Catálogo de Menúss"></asp:MenuItem>
                                                         <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatDependencias.aspx" Text="Dependencias" Value="Consulta Dependencias"></asp:MenuItem>
                                                     </asp:MenuItem>
-                                                    <asp:MenuItem NavigateUrl="~/Account/AdmonUsuarios.aspx" Text="Cuenta" Value="Administrar Cuenta"></asp:MenuItem>
+                                                    <%--<asp:MenuItem NavigateUrl="~/Account/AdmonUsuarios.aspx" Text="Cuenta" Value="Administrar Cuenta"></asp:MenuItem>--%>
                                                     <asp:MenuItem NavigateUrl="~/Ayuda.aspx" Text="Ayuda" Value="Ayuda"></asp:MenuItem>
                                                     <asp:MenuItem NavigateUrl="~/Account/frmLogout.aspx" Text="Salir" Value="Salir"></asp:MenuItem>
                                                 </Items>
@@ -444,7 +429,7 @@
                                                         <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatMenus.aspx" Text="Menús" Value="Catálogo de Menúss"></asp:MenuItem>
                                                         <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatDependencias.aspx" Text="Dependencias" Value="Consulta Dependencias"></asp:MenuItem>
                                                     </asp:MenuItem>
-                                                    <asp:MenuItem NavigateUrl="~/Account/AdmonUsuarios.aspx" Text="Cuenta" Value="Administrar Cuenta"></asp:MenuItem>
+                                                    <%--<asp:MenuItem NavigateUrl="~/Account/AdmonUsuarios.aspx" Text="Cuenta" Value="Administrar Cuenta"></asp:MenuItem>--%>
                                                     <asp:MenuItem NavigateUrl="~/Ayuda.aspx" Text="Ayuda" Value="Ayuda"></asp:MenuItem>
                                                     <asp:MenuItem NavigateUrl="~/Account/frmLogout.aspx" Text="Salir" Value="Salir"></asp:MenuItem>
                                                 </Items>
@@ -473,7 +458,7 @@
                                                         <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatMenus.aspx" Text="Menús" Value="Catálogo de Menúss"></asp:MenuItem>
                                                         <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatDependencias.aspx" Text="Dependencias" Value="Consulta Dependencias"></asp:MenuItem>
                                                     </asp:MenuItem>
-                                                    <asp:MenuItem NavigateUrl="~/Account/AdmonUsuarios.aspx" Text="Cuenta" Value="Administrar Cuenta"></asp:MenuItem>
+                                                    <%--<asp:MenuItem NavigateUrl="~/Account/AdmonUsuarios.aspx" Text="Cuenta" Value="Administrar Cuenta"></asp:MenuItem>--%>
                                                     <asp:MenuItem NavigateUrl="~/Ayuda.aspx" Text="Ayuda" Value="Ayuda"></asp:MenuItem>
                                                     <asp:MenuItem NavigateUrl="~/Account/frmLogout.aspx" Text="Salir" Value="Salir"></asp:MenuItem>
                                                 </Items>
@@ -516,7 +501,7 @@
                                                         <asp:MenuItem NavigateUrl="~/Administracion/Seguimiento.aspx" Text="Seguimiento" Value="Seguimiento"></asp:MenuItem>
                                                         <asp:MenuItem NavigateUrl="~/Catalogos/AdminAcuerdo.aspx" Text="Nuevo Acuerdo" Value="NuevoAcuerdo"></asp:MenuItem>
                                                     </asp:MenuItem>
-                                                    <asp:MenuItem NavigateUrl="~/Account/AdmonUsuarios.aspx" Text="Cuenta" Value="Administrar Cuenta"></asp:MenuItem>
+                                                    <%--<asp:MenuItem NavigateUrl="~/Account/AdmonUsuarios.aspx" Text="Cuenta" Value="Administrar Cuenta"></asp:MenuItem>--%>
                                                     <asp:MenuItem NavigateUrl="~/Ayuda.aspx" Text="Ayuda" Value="Ayuda"></asp:MenuItem>
                                                     <asp:MenuItem NavigateUrl="~/Account/frmLogout.aspx" Text="Salir" Value="Salir"></asp:MenuItem>
                                                 </Items>
@@ -596,7 +581,7 @@
                                                     </asp:MenuItem>
                                                     <%--<asp:MenuItem NavigateUrl="~/Reportes/Informe.aspx" Text="Informes" Value="Obtener Informes"></asp:MenuItem>--%>
                                                     <asp:MenuItem NavigateUrl="~/Reportes/NuevoInforme.aspx" Text="Nuevo Informe" Value="Informe NUEVO"></asp:MenuItem>
-                                                    <asp:MenuItem NavigateUrl="~/Account/AdmonUsuarios.aspx" Text="Cuenta" Value="Administrar Cuenta"></asp:MenuItem>
+                                                    <%--<asp:MenuItem NavigateUrl="~/Account/AdmonUsuarios.aspx" Text="Cuenta" Value="Administrar Cuenta"></asp:MenuItem>--%>
                                                     <asp:MenuItem NavigateUrl="~/Ayuda.aspx" Text="Ayuda" Value="Ayuda"></asp:MenuItem>
                                                     <asp:MenuItem NavigateUrl="~/Account/frmLogout.aspx" Text="Salir" Value="Salir"></asp:MenuItem>
                                                 </Items>
@@ -624,7 +609,7 @@
                                                         <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatMenus.aspx" Text="Menús" Value="Catálogo de Menúss"></asp:MenuItem>
                                                         <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatDependencias.aspx" Text="Dependencias" Value="Consulta Dependencias"></asp:MenuItem>
                                                     </asp:MenuItem>
-                                                    <asp:MenuItem NavigateUrl="~/Account/AdmonUsuarios.aspx" Text="Cuenta" Value="Administrar Cuenta"></asp:MenuItem>
+                                                    <%--<asp:MenuItem NavigateUrl="~/Account/AdmonUsuarios.aspx" Text="Cuenta" Value="Administrar Cuenta"></asp:MenuItem>--%>
                                                     <asp:MenuItem NavigateUrl="~/Ayuda.aspx" Text="Ayuda" Value="Ayuda"></asp:MenuItem>
                                                     <asp:MenuItem NavigateUrl="~/Account/frmLogout.aspx" Text="Salir" Value="Salir"></asp:MenuItem>
                                                 </Items>
@@ -655,7 +640,7 @@
                                                         <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatMenus.aspx" Text="Menús" Value="Catálogo de Menúss"></asp:MenuItem>
                                                         <asp:MenuItem NavigateUrl="~/Catalogos/AdminCatDependencias.aspx" Text="Dependencias" Value="Consulta Dependencias"></asp:MenuItem>
                                                     </asp:MenuItem>
-                                                    <asp:MenuItem NavigateUrl="~/Account/AdmonUsuarios.aspx" Text="Cuenta" Value="Administrar Cuenta"></asp:MenuItem>
+                                                    <%--<asp:MenuItem NavigateUrl="~/Account/AdmonUsuarios.aspx" Text="Cuenta" Value="Administrar Cuenta"></asp:MenuItem>--%>
                                                     <asp:MenuItem NavigateUrl="~/Ayuda.aspx" Text="Ayuda" Value="Ayuda"></asp:MenuItem>
                                                     <asp:MenuItem NavigateUrl="~/Account/frmLogout.aspx" Text="Salir" Value="Salir"></asp:MenuItem>
                                                 </Items>
@@ -678,7 +663,7 @@
                                                     <asp:MenuItem NavigateUrl="~/Inventarios/frmHistoricoMovimientos.aspx" Text="Ver Movimientos" Value="Ver Movimientos"></asp:MenuItem>
                                                     <asp:MenuItem NavigateUrl="~/frmLoteMovimientos.aspx" Text="Registro salidas" Value="Registrar Salida"></asp:MenuItem>
                                                     <asp:MenuItem NavigateUrl="~/Account/frmLogout.aspx" Text="Salir" Value="Salir"></asp:MenuItem>
-                                                    <asp:MenuItem NavigateUrl="~/Account/AdmonUsuarios.aspx" Text="Administrar Cuenta" Value="Administrar Cuenta"></asp:MenuItem>
+                                                    <%--<asp:MenuItem NavigateUrl="~/Account/AdmonUsuarios.aspx" Text="Administrar Cuenta" Value="Administrar Cuenta"></asp:MenuItem>--%>
                                                     <asp:MenuItem NavigateUrl="~/Ayuda.aspx" Text="Ayuda" Value="Ayuda"></asp:MenuItem>
                                                 </Items>
                                                 <StaticMenuItemStyle BackColor="#C4C6CA" ForeColor="#000" HorizontalPadding="20px" VerticalPadding="10px" />
@@ -697,7 +682,7 @@
                                                 <Items>
                                                     <asp:MenuItem NavigateUrl="~/Remisiones/ControlRemisiones.aspx" Text="Registrar Remisiones" Value="Registrar Remisiones"></asp:MenuItem>
                                                     <asp:MenuItem NavigateUrl="~/Account/frmLogout.aspx" Text="Salir" Value="Salir"></asp:MenuItem>
-                                                    <asp:MenuItem NavigateUrl="~/Account/AdmonUsuarios.aspx" Text="Administrar Cuenta" Value="Administrar Cuenta"></asp:MenuItem>
+                                                    <%--<asp:MenuItem NavigateUrl="~/Account/AdmonUsuarios.aspx" Text="Administrar Cuenta" Value="Administrar Cuenta"></asp:MenuItem>--%>
                                                     <asp:MenuItem NavigateUrl="~/Ayuda.aspx" Text="Ayuda" Value="Ayuda"></asp:MenuItem>
                                                 </Items>
                                                 <StaticMenuItemStyle BackColor="#C4C6CA" ForeColor="#000" HorizontalPadding="20px" VerticalPadding="10px" />
@@ -716,7 +701,7 @@
                                                 <Items>
                                                     <asp:MenuItem NavigateUrl="~/Remisiones/frmConsultaRemisiones.aspx" Text="Consulta Remisiones" Value="Consulta Remisiones"></asp:MenuItem>
                                                     <asp:MenuItem NavigateUrl="~/Account/frmLogout.aspx" Text="Salir" Value="Salir"></asp:MenuItem>
-                                                    <asp:MenuItem NavigateUrl="~/Account/AdmonUsuarios.aspx" Text="Administrar Cuenta" Value="Administrar Cuenta"></asp:MenuItem>
+                                                    <%--<asp:MenuItem NavigateUrl="~/Account/AdmonUsuarios.aspx" Text="Administrar Cuenta" Value="Administrar Cuenta"></asp:MenuItem>--%>
                                                     <asp:MenuItem NavigateUrl="~/Ayuda.aspx" Text="Ayuda" Value="Ayuda"></asp:MenuItem>
                                                 </Items>
                                                 <StaticMenuItemStyle BackColor="#C4C6CA" ForeColor="#000" HorizontalPadding="20px" VerticalPadding="10px" />
@@ -750,7 +735,6 @@
                                             </asp:Menu>
                                         </ContentTemplate>
                                     </asp:RoleGroup>
-
                                 </RoleGroups>
                                 <LoggedInTemplate>
                                 </LoggedInTemplate>
@@ -771,14 +755,13 @@
                                 <asp:ContentPlaceHolder runat="server" ID="MainContent" />
                             </section>
                         </div>
+                    </td>
+                    <td width="2%"></td>
+                </tr>
+            </table>
         </header>
 
         <footer>
-            </td>
-                    <td width="2%"></td>
-            </tr>
-            </table>
-            <div class="ClassAlto20"></div>
             <div class="ClassPie" align="center">
                 <table width="100%">
                     <tr>
@@ -788,14 +771,34 @@
                             Esta plataforma digital deber&aacute; ser utilizada &uacute;nicamente por el personal autorizado y debidamente certificado de esta 
                             Secretar&iacute;a. Cualquier violaci&oacute;n a la integridad de este sistema ser&aacute; castigada severamente.
                             <br />
-                            [ &copy; <%: DateTime.Now.Year %> SSP VERACRUZ - TECNOLOG&iacute;AS DE LA INFORMACI&oacute;N - DESARROLLO DE APLICACIONES ]
+                            [ &copy; <%: DateTime.Now.Year %> SSP VERACRUZ - DEPTO. DE TECNOLOG&Iacute;AS DE LA INFORMACI&Oacute;N - DESARROLLO DIGITAL ]
                         </td>
                         <td width="20%"></td>
                     </tr>
                 </table>
-                </table>
             </div>
         </footer>
+        <%--  <footer class="footer-danger py-3 my-4">
+            <ul class="nav justify-content-center border-bottom pb-3 mb-3">
+                <li class="nav-item"><a href="#" class="nav-link px-2 text-muted">Home</a></li>
+                <li class="nav-item"><a href="#" class="nav-link px-2 text-muted">Features</a></li>
+                <li class="nav-item"><a href="#" class="nav-link px-2 text-muted">Pricing</a></li>
+                <li class="nav-item"><a href="#" class="nav-link px-2 text-muted">FAQs</a></li>
+                <li class="nav-item"><a href="#" class="nav-link px-2 text-muted">About</a></li>
+            </ul>
+            <p class="text-center text-muted">
+                [ &copy; <%: DateTime.Now.Year %> SSP VERACRUZ - TECNOLOG&iacute;AS DE LA INFORMACI&oacute;N - DESARROLLO DE APLICACIONES ]
+            </p>
+        </footer>--%>
+        <%--<div class="flex-grow-1 position-relative">
+            <div class="content-wrapper">
+                <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server" />
+            </div>
+            <div class="footer">
+                &copy; <%= DateTime.Now.Year %> Tu Sistema - Todos los derechos reservados
+            </div>
+        </div>--%>
     </form>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

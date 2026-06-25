@@ -35,6 +35,7 @@ namespace DLLalimentos
         public Nullable<System.DateTime> fechaRegistro { get; set; }
         public Nullable<System.Guid> idAlmacen { get; set; }
         public Nullable<int> idDependencia { get; set; }
+        public Nullable<int> IdCentroTrabajo { get; set; }
     
         public virtual ICollection<solicitud_articulos> solicitud_articulos { get; set; }
         public virtual ICollection<inventario> inventario { get; set; }
@@ -45,5 +46,6 @@ namespace DLLalimentos
         public virtual cat_almacen cat_almacen { get; set; }
         public virtual cat_Dependencia cat_Dependencia { get; set; }
         public virtual delegaciones_opciones delegaciones_opciones { get; set; }
+        public virtual cat_CentroTrabajo cat_CentroTrabajo { get; set; }
     }
 }

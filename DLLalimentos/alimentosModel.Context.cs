@@ -73,6 +73,7 @@ namespace DLLalimentos
         public DbSet<vw_TotalesPorTipoDestino> vw_TotalesPorTipoDestino { get; set; }
         public DbSet<delegaciones_opciones> delegaciones_opciones { get; set; }
         public DbSet<solicitud_proveedores> solicitud_proveedores { get; set; }
+        public DbSet<cat_CentroTrabajo> cat_CentroTrabajo { get; set; }
     
         public virtual ObjectResult<Nullable<System.DateTime>> sp_prueba(Nullable<bool> param1)
         {

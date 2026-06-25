@@ -73,17 +73,18 @@ namespace alimentos
         {
             if (!IsPostBack)
             {
-                try {
+                try
+                {
                     MembershipUser myObject = Membership.GetUser();
                     string UserID = myObject.ProviderUserKey.ToString();
-                    
+
                     string textoGuardia = "";
                     alimentacionEntities ctx = new alimentacionEntities();
-                    cat_personas personas = ctx.cat_personas.Where(p=>p.usuario == Context.User.Identity.Name).FirstOrDefault();
+                    cat_personas personas = ctx.cat_personas.Where(p => p.usuario == Context.User.Identity.Name).FirstOrDefault();
                     if (personas != null)
                     {
                         AdministrarPersonas addorPers = new AdministrarPersonas();
-                        string txt = addorPers.getTextoGuardia(DateTime.Now,personas.idpersona);
+                        string txt = addorPers.getTextoGuardia(DateTime.Now, personas.idpersona);
                         textoGuardia = string.IsNullOrEmpty(txt) ? "" : " | " + txt;
                     }
 
@@ -95,7 +96,7 @@ namespace alimentos
                     ////lblRol.Text = Context.User.ToString();
                     //lblRol.Text ="| " + Roles.GetRolesForUser(Context.User.Identity.Name)[0];
                 }
-                catch (Exception ex) { ex.GetBaseException(); }                
+                catch (Exception ex) { ex.GetBaseException(); }
             }
         }
         protected void Button1_Click(object sender, EventArgs e)
@@ -108,6 +109,11 @@ namespace alimentos
         protected void imgBtn_CerrarSesion_Click(object sender, ImageClickEventArgs e)
         {
             Response.Redirect("~/Account/frmLogout.aspx");
+        }
+        protected void lnkLogo_Click(object sender, EventArgs e)
+        {
+            // Redirect to the SSP website
+            Response.Redirect("~/");
         }
     }
 }

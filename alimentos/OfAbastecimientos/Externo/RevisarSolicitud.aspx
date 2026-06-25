@@ -413,8 +413,6 @@
                             <legend style="font-size: large; font-weight: bold;">Agregar Artículos
                             </legend>
                             <script type="text/javascript">
-
-
                                 function IniciarAutocomplete_NA_Clave() {
                                     $(document).ready(function () {
                                         $("[id*='txtClaveArticulo']").autocomplete({

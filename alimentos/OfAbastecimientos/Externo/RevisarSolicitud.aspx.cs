@@ -8,6 +8,7 @@ using System.Globalization;
 using System.Linq;
 using System.Web;
 using System.Web.Script.Services;
+using System.Web.Security;
 using System.Web.Services;
 using System.Web.UI;
 using System.Web.UI.WebControls;
@@ -16,7 +17,15 @@ namespace alimentos.OfAbastecimientos
 {
     public partial class RevisarSolicitud : System.Web.UI.Page
     {
-        public enum TipoSolicitud { Solicitud_Normal = 1, Complemento_Incompleta = 2, Complemento_Operativo = 3, Complemento_Evento = 4, Reposicion = 5, Complemento = 19 }
+        public enum TipoSolicitud
+        {
+            Solicitud_Normal = 1,
+            Complemento_Incompleta = 2,
+            Complemento_Operativo = 3,
+            Complemento_Evento = 4,
+            Reposicion = 5,
+            Complemento = 19
+        }
         //public enum Categorias
         //{
         //    ID_ABARROTE = 1, ID_CARNES = 2, ID_DESECHABLES = 3, ID_FRUTASYVERDURAS = 4
@@ -1306,12 +1315,14 @@ namespace alimentos.OfAbastecimientos
                 alimentacionEntities ctx = new alimentacionEntities();
                 int idSolicitud = int.Parse(hfId.Value);
                 solicitud_articulos solicitudAGuardar = ctx.solicitud_articulos.Where(x => x.id == idSolicitud).FirstOrDefault();
+
                 if (validar)
                 {
                     //Verifricar que todo haya sido relacionado.
                     var ListaArticulosSinAsignacion = from listaArticulos in ctx.solicitud_art_details
                                                       where !listaArticulos.idProveedorAsignado.HasValue && listaArticulos.id_solicitud == idSolicitud
                                                       select listaArticulos;
+
                     if (ListaArticulosSinAsignacion != null && ListaArticulosSinAsignacion.Count() > 0)
                     {
                         lbl_msj.Text = "Aún quedan artículos sin un proveedor asignado, favor de asignarlos.";
@@ -1327,11 +1338,12 @@ namespace alimentos.OfAbastecimientos
                         //
                         //solicitudAGuardar.status = (int)AdministrarEstatus.Estatus.Enviada_A_Provedor; 
                         solicitudAGuardar.revisoDabastecimientos = User.Identity.Name;
-                        
+
                         ctx.SaveChanges();
                         Session["idSolicitud"] = idSolicitud;
                         //Response.Redirect("~/Reportes/ReporteSolicitud.aspx", true);
-                        Response.Redirect("~/OfAbastecimientos/Externo/RecepcionSolicitudes.aspx", false);
+
+                        //Response.Redirect("~/OfAbastecimientos/Externo/RecepcionSolicitudes.aspx", false);
                     }
                 }
                 else
@@ -1339,9 +1351,15 @@ namespace alimentos.OfAbastecimientos
                     solicitudAGuardar.enuso = false;
                     solicitudAGuardar.revisoDabastecimientos = User.Identity.Name;
                     solicitudAGuardar.status = (int)AdministrarEstatus.Estatus.A_Modificación;
-                    Response.Redirect("~/OfAbastecimientos/Externo/RecepcionSolicitudes.aspx", false);
+
+                    //Response.Redirect("~/OfAbastecimientos/Externo/RecepcionSolicitudes.aspx", false);
                     ctx.SaveChanges();
                 }
+
+                //Redirigir a la página de recepción de solicitudes
+                string[] roles = Roles.GetRolesForUser();
+                RedirectBandeja(roles[0]);
+
             }
             catch (System.Data.Entity.Validation.DbEntityValidationException e)
             {
@@ -1960,7 +1978,33 @@ namespace alimentos.OfAbastecimientos
             //lbl_msj.Text = "Espere por favor...";
             //btn_Ok.Visible = false;
             //mpe_msj.Show();
-            Response.Redirect("~/OfAlimentos/BandejaSolicitudes.aspx", false);
+
+            //Cambios por separacion de dependencias
+            //Response.Redirect("~/OfAlimentos/BandejaSolicitudes.aspx", false);
+            string[] roles = Roles.GetRolesForUser();
+            RedirectBandeja(roles[0]);
+        }
+
+        private void RedirectBandeja(string roleUsuario)
+        {
+            switch (roleUsuario)
+            {
+                case "Capturista de Solicitudes - DGPRS":
+                    Response.Redirect("~/OfAlimentos/BandejaSolicitudes.aspx", false);
+                    break;
+                case "Capturista de Solicitudes - TRANSITO":
+                    Response.Redirect("~/OfAlimentosTransito/BandejaSolicitudesTransito.aspx", false);
+                    break;
+                case "Capturista de Solicitudes - C.E.I.S.":
+                    Response.Redirect("~/OfAlimentosCEIS/BandejaSolicitudesCEIS.aspx", false);
+                    break;
+                case "Capturista de Solicitudes - CIEPA":
+                    Response.Redirect("~/OfAlimentosCIEPA/BandejaCIEPA.aspx", false);
+                    break;
+                default:
+                    Response.Redirect("~/OfAbastecimientos/Externo/RecepcionSolicitudes.aspx", false);
+                    break;
+            }
         }
 
         protected void txtNoElementosValidate(object source, ServerValidateEventArgs args)
@@ -2986,7 +3030,7 @@ namespace alimentos.OfAbastecimientos
                     {
                         resultado = adminMenu.aplicarReduccion((bool)Session["puedeReducirseElMenu"], (decimal)Session["porcentajeReduccionElMenu"], (bool)Session["puedeReducirseArtEdit"], resultado, (int)Session["idArticuloEditado"]);
                     }
-                    resultado = AdministrarSolicitud.CantidadRedondeada(resultado, idUnidadMedida,idCat);
+                    resultado = AdministrarSolicitud.CantidadRedondeada(resultado, idUnidadMedida, idCat);
                     txtCantidad.Text = resultado.ToString();
                 }
             }

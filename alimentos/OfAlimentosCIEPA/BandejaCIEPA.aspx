@@ -26,8 +26,8 @@
     <ajaxToolkit:ModalPopupExtender ID="mpe_ConfirmaReutilizacion" runat="server" TargetControlID="btnDummy_ConfirmaReutilizacion"
         PopupControlID="pnl_ConfirmaReutilizacion" BackgroundCssClass="modalBackground" DropShadow="true"
         OkControlID="btnOkCRN" CancelControlID="btnNoCRN">
-        <animations>
-        </animations>
+        <Animations>
+        </Animations>
     </ajaxToolkit:ModalPopupExtender>
     <asp:Panel runat="server" ID="pnl_ConfirmaReutilizacion" CssClass="modalPopup" align="center" Style="display: none">
         <asp:UpdatePanel ID="upReutilizar" runat="server">
@@ -126,7 +126,7 @@
                     <asp:Button ID="btn_CancelarConfirm" runat="server" Text="Cancelar" />
                 </asp:Panel>--%>
                 <ajaxToolkit:ModalPopupExtender ID="mpe_msj" runat="server" PopupControlID="pnl_msj" OkControlID="btn_Ok" TargetControlID="btn_dummy" BackgroundCssClass="modalBackground">
-                    <animations>
+                    <Animations>
                         <OnShowing>
                             <FadeIn Duration=".5" Fps="30" />
                         </OnShowing>
@@ -139,7 +139,7 @@
                         <OnHidden>
                             <FadeOut Duration=".5" Fps="30" />
                         </OnHidden>
-                    </animations>
+                    </Animations>
                 </ajaxToolkit:ModalPopupExtender>
                 <asp:Panel ID="pnl_msj" runat="server" CssClass="modalPopup" align="center" Style="display: none">
                     <asp:Label ID="lbl_msj" runat="server"></asp:Label>
@@ -291,6 +291,14 @@
                                 <asp:Label ID="lblgvMenuUtilizado" runat="server" Text='<%#Eval("cat_menu") != null ? Eval("cat_menu.descripcion").ToString().ToUpper() : " ---- "%>'></asp:Label>
                             </EditItemTemplate>
                         </asp:TemplateField>
+                        <%-- Validar --%>
+                        <asp:TemplateField ShowHeader="False" ItemStyle-CssClass="ClassPunteado">
+                            <ItemTemplate>
+                                <asp:ImageButton ID="imgBtnValidar" Width="30px" runat="server" CausesValidation="false" CommandName="ValidarSolicitud" ImageUrl="~/Images/Iconos/Solicitud2.png" Text="Validar Solicitud" ToolTip="Validar solicitud" CommandArgument='<%# Container.DataItemIndex %>' />
+                            </ItemTemplate>
+                            <ItemStyle CssClass="ClassPunteado" />
+                        </asp:TemplateField>
+                        <%-- Reporte --%>
                         <asp:TemplateField ShowHeader="False" ItemStyle-CssClass="ClassPunteado">
                             <ItemTemplate>
                                 <asp:ImageButton ID="imgBtnReporte" Width="30px" runat="server" CausesValidation="false" CommandName="ReporteSolicitud" ImageUrl="~/Images/Iconos/VerDetalle.png" Text="Ver Solicitud" ToolTip="Ver Solicitud" CommandArgument='<%# Container.DataItemIndex %>' />

@@ -4,11 +4,11 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="354f669af2624bd297d7a975025666eb" Name="Diagram1" ZoomLevel="63">
+      <Diagram DiagramId="354f669af2624bd297d7a975025666eb" Name="Diagram1" ZoomLevel="52">
         <EntityTypeShape EntityType="alimentacionModel.cat_gramaje" Width="1.5" PointX="0.5" PointY="11.5" IsExpanded="true" FillColor="RoyalBlue" />
         <EntityTypeShape EntityType="alimentacionModel.cat_licitacion" Width="1.5" PointX="4.125" PointY="11" IsExpanded="true" FillColor="Red" />
         <EntityTypeShape EntityType="alimentacionModel.catalogo" Width="1.5" PointX="24.625" PointY="22.375" IsExpanded="true" FillColor="RoyalBlue" />
-        <EntityTypeShape EntityType="alimentacionModel.delegaciones" Width="1.5" PointX="16.625" PointY="5.875" IsExpanded="true" FillColor="RoyalBlue" />
+        <EntityTypeShape EntityType="alimentacionModel.delegaciones" Width="1.5" PointX="16.5" PointY="4.625" IsExpanded="true" FillColor="RoyalBlue" />
         <EntityTypeShape EntityType="alimentacionModel.localidad" Width="1.5" PointX="19" PointY="9.375" IsExpanded="true" />
         <EntityTypeShape EntityType="alimentacionModel.medida" Width="1.5" PointX="6.625" PointY="13.25" IsExpanded="true" FillColor="RoyalBlue" />
         <EntityTypeShape EntityType="alimentacionModel.municipio" Width="1.5" PointX="21.75" PointY="9.875" IsExpanded="true" />
@@ -107,6 +107,8 @@
         <AssociationConnector Association="alimentacionModel.FK_solicitud_proveedores_remision" />
         <AssociationConnector Association="alimentacionModel.FK_solicitud_proveedores_solicitud_articulos" />
         <AssociationConnector Association="alimentacionModel.FK_solicitud_proveedores_tipo_cat" />
+        <EntityTypeShape EntityType="alimentacionModel.cat_CentroTrabajo" Width="1.5" PointX="5.375" PointY="3.875" />
+        <AssociationConnector Association="alimentacionModel.FK_delegaciones_cat_CentroTrabajo" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

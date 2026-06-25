@@ -22,6 +22,15 @@
           <Property Name="nombre" Type="varchar(max)" />
           <Property Name="fechaRegistro" Type="datetime" />
         </EntityType>
+        <EntityType Name="cat_CentroTrabajo">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nombre" Type="varchar" MaxLength="60" Nullable="false" />
+          <Property Name="Abreviatura" Type="varchar" MaxLength="40" Nullable="false" />
+          <Property Name="Activo" Type="bit" Nullable="false" />
+        </EntityType>
         <EntityType Name="cat_Dependencia">
           <Key>
             <PropertyRef Name="id" />
@@ -144,6 +153,8 @@
           <Property Name="registroActivo" Type="bit" />
           <Property Name="pClave" Type="varchar" MaxLength="3" />
           <Property Name="pRFC" Type="varchar" MaxLength="15" />
+          <Property Name="pBanco" Type="varchar" MaxLength="50" />
+          <Property Name="pCuenta" Type="varchar" MaxLength="20" />
         </EntityType>
         <EntityType Name="catalogo">
           <Key>
@@ -171,6 +182,7 @@
           <Property Name="fechaRegistro" Type="datetime" />
           <Property Name="idAlmacen" Type="uniqueidentifier" />
           <Property Name="idDependencia" Type="int" />
+          <Property Name="IdCentroTrabajo" Type="int" />
         </EntityType>
         <EntityType Name="delegaciones_opciones">
           <Key>
@@ -466,6 +478,8 @@
           <Property Name="idtipocategoria" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="tipocategoria" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="fechaRegistro" Type="datetime" />
+          <Property Name="IdPartida" Type="int" />
+          <Property Name="PartidaNumero" Type="int" />
         </EntityType>
         <EntityType Name="tipo_delegacion">
           <Key>
@@ -828,6 +842,18 @@ advertencia 6002: La tabla o vista 'alimentacion.dbo.vw_TotalesPorTipoDestino' n
             </Principal>
             <Dependent Role="delegaciones">
               <PropertyRef Name="idAlmacen" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_delegaciones_cat_CentroTrabajo">
+          <End Role="cat_CentroTrabajo" Type="Self.cat_CentroTrabajo" Multiplicity="0..1" />
+          <End Role="delegaciones" Type="Self.delegaciones" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="cat_CentroTrabajo">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="delegaciones">
+              <PropertyRef Name="IdCentroTrabajo" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -1390,6 +1416,7 @@ advertencia 6002: La tabla o vista 'alimentacion.dbo.vw_TotalesPorTipoDestino' n
         <EntityContainer Name="alimentacionModelStoreContainer">
           <EntitySet Name="cat_acuerdo" EntityType="Self.cat_acuerdo" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="cat_almacen" EntityType="Self.cat_almacen" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="cat_CentroTrabajo" EntityType="Self.cat_CentroTrabajo" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="cat_Dependencia" EntityType="Self.cat_Dependencia" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="cat_Funcion" EntityType="Self.cat_Funcion" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="cat_gramaje" EntityType="Self.cat_gramaje" Schema="dbo" store:Type="Tables" />
@@ -1602,6 +1629,10 @@ FROM [dbo].[vw_TotalesPorTipoDestino] AS [vw_TotalesPorTipoDestino]</DefiningQue
           </AssociationSet>
           <AssociationSet Name="FK_delegaciones_cat_almacen" Association="Self.FK_delegaciones_cat_almacen">
             <End Role="cat_almacen" EntitySet="cat_almacen" />
+            <End Role="delegaciones" EntitySet="delegaciones" />
+          </AssociationSet>
+          <AssociationSet Name="FK_delegaciones_cat_CentroTrabajo" Association="Self.FK_delegaciones_cat_CentroTrabajo">
+            <End Role="cat_CentroTrabajo" EntitySet="cat_CentroTrabajo" />
             <End Role="delegaciones" EntitySet="delegaciones" />
           </AssociationSet>
           <AssociationSet Name="FK_delegaciones_cat_Dependencia" Association="Self.FK_delegaciones_cat_Dependencia">
@@ -2095,6 +2126,11 @@ FROM [dbo].[vw_TotalesPorTipoDestino] AS [vw_TotalesPorTipoDestino]</DefiningQue
             <End Role="tipo_cat" EntitySet="tipo_cat" />
             <End Role="solicitud_proveedores" EntitySet="solicitud_proveedores" />
           </AssociationSet>
+          <EntitySet Name="cat_CentroTrabajo" EntityType="alimentacionModel.cat_CentroTrabajo" />
+          <AssociationSet Name="FK_delegaciones_cat_CentroTrabajo" Association="alimentacionModel.FK_delegaciones_cat_CentroTrabajo">
+            <End Role="cat_CentroTrabajo" EntitySet="cat_CentroTrabajo" />
+            <End Role="delegaciones" EntitySet="delegaciones" />
+          </AssociationSet>
         </EntityContainer>
         <EntityType Name="cat_gramaje">
           <Key>
@@ -2189,6 +2225,8 @@ FROM [dbo].[vw_TotalesPorTipoDestino] AS [vw_TotalesPorTipoDestino]</DefiningQue
           <Property Type="Int32" Name="idDependencia" />
           <NavigationProperty Name="cat_Dependencia" Relationship="alimentacionModel.FK_delegaciones_cat_Dependencia" FromRole="delegaciones" ToRole="cat_Dependencia" />
           <NavigationProperty Name="delegaciones_opciones" Relationship="alimentacionModel.FK_delegaciones_opciones_delegaciones" FromRole="delegaciones" ToRole="delegaciones_opciones" />
+          <Property Name="IdCentroTrabajo" Type="Int32" />
+          <NavigationProperty Name="cat_CentroTrabajo" Relationship="alimentacionModel.FK_delegaciones_cat_CentroTrabajo" FromRole="delegaciones" ToRole="cat_CentroTrabajo" />
         </EntityType>
         <EntityType Name="localidad">
           <Key>
@@ -2352,6 +2390,8 @@ FROM [dbo].[vw_TotalesPorTipoDestino] AS [vw_TotalesPorTipoDestino]</DefiningQue
           <NavigationProperty Name="inventario" Relationship="alimentacionModel.FK_inventario_tipo_cat" FromRole="tipo_cat" ToRole="inventario" />
           <Property Type="DateTime" Name="fechaRegistro" Precision="3" />
           <NavigationProperty Name="solicitud_proveedores" Relationship="alimentacionModel.FK_solicitud_proveedores_tipo_cat" FromRole="tipo_cat" ToRole="solicitud_proveedores" />
+          <Property Name="IdPartida" Type="Int32" />
+          <Property Name="PartidaNumero" Type="Int32" />
         </EntityType>
         <EntityType Name="tipo_pedido">
           <Key>
@@ -3112,6 +3152,8 @@ FROM [dbo].[vw_TotalesPorTipoDestino] AS [vw_TotalesPorTipoDestino]</DefiningQue
           <Property Name="pClave" Type="String" MaxLength="3" FixedLength="false" Unicode="false" />
           <Property Name="pRFC" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
           <NavigationProperty Name="solicitud_proveedores" Relationship="alimentacionModel.FK_solicitud_proveedores_cat_proveedores" FromRole="cat_proveedores" ToRole="solicitud_proveedores" />
+          <Property Name="pBanco" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="pCuenta" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
         </EntityType>
         <Association Name="FK_cat_licitacion_cat_proveedores">
           <End Type="alimentacionModel.cat_proveedores" Role="cat_proveedores" Multiplicity="0..1" />
@@ -3619,6 +3661,28 @@ FROM [dbo].[vw_TotalesPorTipoDestino] AS [vw_TotalesPorTipoDestino]</DefiningQue
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <EntityType Name="cat_CentroTrabajo">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nombre" Type="String" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Name="Abreviatura" Type="String" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Name="Activo" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="delegaciones" Relationship="alimentacionModel.FK_delegaciones_cat_CentroTrabajo" FromRole="cat_CentroTrabajo" ToRole="delegaciones" />
+        </EntityType>
+        <Association Name="FK_delegaciones_cat_CentroTrabajo">
+          <End Type="alimentacionModel.cat_CentroTrabajo" Role="cat_CentroTrabajo" Multiplicity="0..1" />
+          <End Type="alimentacionModel.delegaciones" Role="delegaciones" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="cat_CentroTrabajo">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="delegaciones">
+              <PropertyRef Name="IdCentroTrabajo" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -3681,6 +3745,7 @@ FROM [dbo].[vw_TotalesPorTipoDestino] AS [vw_TotalesPorTipoDestino]</DefiningQue
           <EntitySetMapping Name="delegaciones">
             <EntityTypeMapping TypeName="alimentacionModel.delegaciones">
               <MappingFragment StoreEntitySet="delegaciones">
+                <ScalarProperty Name="IdCentroTrabajo" ColumnName="IdCentroTrabajo" />
                 <ScalarProperty Name="idDependencia" ColumnName="idDependencia" />
                 <ScalarProperty Name="idAlmacen" ColumnName="idAlmacen" />
                 <ScalarProperty Name="fechaRegistro" ColumnName="fechaRegistro" />
@@ -3834,6 +3899,8 @@ FROM [dbo].[vw_TotalesPorTipoDestino] AS [vw_TotalesPorTipoDestino]</DefiningQue
           <EntitySetMapping Name="tipo_cat">
             <EntityTypeMapping TypeName="alimentacionModel.tipo_cat">
               <MappingFragment StoreEntitySet="tipo_cat">
+                <ScalarProperty Name="PartidaNumero" ColumnName="PartidaNumero" />
+                <ScalarProperty Name="IdPartida" ColumnName="IdPartida" />
                 <ScalarProperty Name="fechaRegistro" ColumnName="fechaRegistro" />
                 <ScalarProperty Name="idtipocategoria" ColumnName="idtipocategoria" />
                 <ScalarProperty Name="tipocategoria" ColumnName="tipocategoria" />
@@ -4106,6 +4173,8 @@ FROM [dbo].[vw_TotalesPorTipoDestino] AS [vw_TotalesPorTipoDestino]</DefiningQue
           <EntitySetMapping Name="cat_proveedores">
             <EntityTypeMapping TypeName="alimentacionModel.cat_proveedores">
               <MappingFragment StoreEntitySet="cat_proveedores">
+                <ScalarProperty Name="pCuenta" ColumnName="pCuenta" />
+                <ScalarProperty Name="pBanco" ColumnName="pBanco" />
                 <ScalarProperty Name="pRFC" ColumnName="pRFC" />
                 <ScalarProperty Name="pClave" ColumnName="pClave" />
                 <ScalarProperty Name="registroActivo" ColumnName="registroActivo" />
@@ -4323,6 +4392,16 @@ FROM [dbo].[vw_TotalesPorTipoDestino] AS [vw_TotalesPorTipoDestino]</DefiningQue
                 <ScalarProperty Name="idProveedor" ColumnName="idProveedor" />
                 <ScalarProperty Name="idSolicitud" ColumnName="idSolicitud" />
                 <ScalarProperty Name="id" ColumnName="id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="cat_CentroTrabajo">
+            <EntityTypeMapping TypeName="alimentacionModel.cat_CentroTrabajo">
+              <MappingFragment StoreEntitySet="cat_CentroTrabajo">
+                <ScalarProperty Name="Activo" ColumnName="Activo" />
+                <ScalarProperty Name="Abreviatura" ColumnName="Abreviatura" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

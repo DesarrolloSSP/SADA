@@ -99,7 +99,7 @@ namespace alimentos.Reportes
             //SI LA SOLICITUD ES DE ALIMENTOS - DGPRS
             else if (solicitud.delegaciones.id_tipo_delegacion == ID_TIPO_DESTINO_CERESO)
             {
-                textoCabecera = $"DIRECCIÓN GENERAL DE PREVENCIÓN Y REINSERCIÓN SOCIAL\nDELEGACION ADMINISTRATIVA\nOFICINA DE RECURSOS MATERIALES";
+                textoCabecera = $"DIRECCIÓN GENERAL DE REINSERCIÓN SOCIAL\nDELEGACION ADMINISTRATIVA\nOFICINA DE RECURSOS MATERIALES";
                 textoPie = "Nicolás Bravo #34, Zona Centro, C.P. 91000, Xalapa, Veracruz\nTel.: (228) 8189072 - 8188656 / ext. 3807\nwww.veracruz.gob.mx/seguridad";
                 numeroFirmantes = 2;
             }
@@ -218,7 +218,7 @@ namespace alimentos.Reportes
             RVSolicitud.ServerReport.SetParameters(new ReportParameter[] { prmidSolicitud, prmMostrarHojaDesechables, prmEsDeAbast, prmTextoCab,
             prmTextoPie, prmTextoExtraFolio, prmNumFirm, prmTextoTitulo, prmFirmaCreador,prmidProveedor});
 
-            RVSolicitud.ShowExportControls = false;
+            RVSolicitud.ShowExportControls = true;
             RVSolicitud.ServerReport.DisplayName = "Solicitud_" + SinGuion(solicitud.folio);
             //RVSolicitud.ServerReport.Refresh();
             Session["NombreSolicitud"] = "Solicitud_" + SinGuion(solicitud.folio);

@@ -54,6 +54,7 @@
                 PopupControlID="pnl_AsignacionProveedores" BackgroundCssClass="modalBackground" DropShadow="true"
                 OkControlID="btn_AsigProv_Ok" CancelControlID="btn_AsigProv_No">
             </ajaxToolkit:ModalPopupExtender>
+
             <asp:Panel ID="pnl_AsignacionProveedores" runat="server" CssClass="modalPopupAsigProv" align="center" Style="display: none">
                 <asp:EntityDataSource ID="edsProveedor" runat="server" ConnectionString="name=alimentacionEntities" DefaultContainerName="alimentacionEntities"
                     EnableFlattening="False" EntitySetName="cat_proveedores" EntityTypeFilter="cat_proveedores">

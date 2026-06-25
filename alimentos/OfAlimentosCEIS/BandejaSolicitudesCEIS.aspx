@@ -292,12 +292,21 @@
                                 <asp:Label ID="lblgvMenuUtilizado" runat="server" Text='<%#Eval("cat_menu") != null ? Eval("cat_menu.descripcion").ToString().ToUpper() : " ---- "%>'></asp:Label>
                             </EditItemTemplate>
                         </asp:TemplateField>
+                        <%-- Validar --%>
+                         <asp:TemplateField ShowHeader="False" ItemStyle-CssClass="ClassPunteado">
+                            <ItemTemplate>
+                                <asp:ImageButton ID="imgBtnValidar" Width="30px" runat="server" CausesValidation="false" CommandName="ValidarSolicitud" ImageUrl="~/Images/Iconos/Solicitud2.png" Text="Validar Solicitud" ToolTip="Validar solicitud" CommandArgument='<%# Container.DataItemIndex %>' />
+                            </ItemTemplate>
+                            <ItemStyle CssClass="ClassPunteado" />
+                        </asp:TemplateField>
+                        <%-- Imprimir reporte --%>
                         <asp:TemplateField ShowHeader="False" ItemStyle-CssClass="ClassPunteado">
                             <ItemTemplate>
                                 <asp:ImageButton ID="imgBtnReporte" Width="30px" runat="server" CausesValidation="false" CommandName="ReporteSolicitud" ImageUrl="~/Images/Iconos/VerDetalle.png" Text="Ver Solicitud" ToolTip="Ver Solicitud" CommandArgument='<%# Container.DataItemIndex %>' />
                             </ItemTemplate>
                             <ItemStyle CssClass="ClassPunteado" />
                         </asp:TemplateField>
+                        <%-- Editar solicitud --%>
                         <asp:TemplateField ShowHeader="False" ItemStyle-CssClass="ClassPunteado">
                             <ItemTemplate>
                                 <asp:ImageButton ID="imgBtnEditar" Width="30px" runat="server" CausesValidation="false" CommandName="EditarSolicitud" ImageUrl="~/Images/Iconos/Editar.png" Text="Editar" ToolTip="Editar" CommandArgument='<%# Container.DataItemIndex %>' />
@@ -305,6 +314,7 @@
                             </ItemTemplate>
                             <ItemStyle CssClass="ClassPunteado" />
                         </asp:TemplateField>
+                        <%-- Reutilizar folio --%>
                         <asp:TemplateField ShowHeader="False" ItemStyle-CssClass="ClassPunteado">
                             <ItemTemplate>
                                 <asp:ImageButton ID="imgBtnReutilizar" Width="30px" runat="server" CausesValidation="false" CommandName="ReutilizarSolicitud" ImageUrl="~/Images/Iconos/Solicitud.png" Text="Reutilizar" ToolTip="Reutilizar" CommandArgument='<%# Container.DataItemIndex %>' />
@@ -330,6 +340,7 @@
                             </ItemTemplate>
                             <ItemStyle CssClass="ClassPunteado" />
                         </asp:TemplateField>
+                        <%-- Modificar estatus --%>
                         <asp:TemplateField ShowHeader="False" ItemStyle-CssClass="ClassPunteado">
                             <ItemTemplate>
                                 <asp:ImageButton ID="imgBtnModificarStatus" Width="30px" runat="server" CausesValidation="false" CommandName="ModificarStatus" Text="Modificar Status" ImageUrl="~/Images/Iconos/ModificarEstatus.png" ToolTip="Modificar Estatus" CommandArgument='<%# Container.DataItemIndex %>'></asp:ImageButton>

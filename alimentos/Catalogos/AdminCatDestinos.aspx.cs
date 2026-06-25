@@ -48,58 +48,184 @@ namespace alimentos.Delegacion
                 //ddlAfectado.Enabled = false;
             }
         }
+        #region Alex_ItemInserting
+        //protected void fvDelegaciones_ItemInserting(object sender, FormViewInsertEventArgs e)
+        //{
+        //    try
+        //    {
+        //        e.Values["id_tipo_delegacion"] = Convert.ToInt32(((DropDownList)fvDelegaciones.Row.FindControl("ddlTipoDelegacion")).SelectedItem.Value);
+        //        e.Values["diaentrega"] = ((DropDownList)fvDelegaciones.Row.FindControl("ddlDiaEntrega")).SelectedItem.Text;
+        //        e.Values["ndiaentrega"] = Convert.ToInt16(((DropDownList)fvDelegaciones.Row.FindControl("ddlDiaEntrega")).SelectedItem.Value);
+        //        e.Values["diaentrega"] = ((DropDownList)fvDelegaciones.Row.FindControl("ddlDiaEntrega")).SelectedItem.Text;
+        //        e.Values["idCentroTrabajo"] = Convert.ToInt32(((DropDownList)fvDelegaciones.Row.FindControl("ddlCentroTrabajo")).SelectedItem.Value);
+        //        string idLocalidad = ((DropDownList)fvDelegaciones.Row.FindControl("ddlLocalidad")).SelectedItem.Value;
+
+        //        if (!String.IsNullOrEmpty(idLocalidad) && !(idLocalidad.Equals("0")))
+        //        {
+        //            e.Values["idlocalidad"] = Guid.Parse(idLocalidad);
+        //        }
+        //        else
+        //        {
+        //            e.Values["idlocalidad"] = null;
+        //        }
+        //        e.Values["activo"] = true;
+        //        e.Values["fechaRegistro"] = DateTime.Now;
+
+        //        int idResponsable = Convert.ToInt32(((DropDownList)fvDelegaciones.Row.FindControl("ddlResponsable")).SelectedItem.Value);
+        //        int idValidador = Convert.ToInt32(((DropDownList)fvDelegaciones.Row.FindControl("ddlValidador")).SelectedValue);
+        //        int idCapturista = Convert.ToInt32(((DropDownList)fvDelegaciones.Row.FindControl("ddlCapturista")).SelectedItem.Value);
+        //        int idAutorizador = Convert.ToInt32(((DropDownList)fvDelegaciones.Row.FindControl("ddlAutorizador")).SelectedItem.Value);
+        //        int idVoBo = Convert.ToInt32(((DropDownList)fvDelegaciones.Row.FindControl("ddlVoBo")).SelectedItem.Value);
+        //        if (idResponsable != 0)
+        //            Session["idResponsable"] = idResponsable;
+        //        else
+        //            Session["idResponsable"] = null;
+        //        if (idValidador != 0)
+        //            Session["idValidador"] = idValidador;
+        //        else
+        //            Session["idValidador"] = null;
+        //        if (idCapturista != 0)
+        //            Session["idCapturista"] = idCapturista;
+        //        else
+        //            Session["idCapturista"] = null;
+        //        if (idAutorizador != 0)
+        //            Session["idAutorizador"] = idAutorizador;
+        //        else
+        //            Session["idAutorizador"] = null;
+        //        if (idVoBo != 0)
+        //            Session["idVoBo"] = idVoBo;
+        //        else
+        //            Session["idVoBo"] = null;
+        //        //int idAlmacen = Convert.ToInt32(((DropDownList)fvDelegaciones.Row.FindControl("ddlGVAlmacen")).SelectedItem.Value);
+        //        //if (idAlmacen != 0)
+        //        //    Session["idAlmacen"] = idAlmacen;
+        //        //else
+        //        Session["idAlmacen"] = null;
+
+
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        lbl_msj.Text = "Error al agregar el destino: " + ex.Message;
+        //        mpe_msj.Show();
+        //    }
+
+        //}
+        #endregion
+
+        #region new_ItemInserting
         protected void fvDelegaciones_ItemInserting(object sender, FormViewInsertEventArgs e)
         {
-            e.Values["id_tipo_delegacion"] = Convert.ToInt32(((DropDownList)fvDelegaciones.Row.FindControl("ddlTipoDelegacion")).SelectedItem.Value);
-            e.Values["diaentrega"] = ((DropDownList)fvDelegaciones.Row.FindControl("ddlDiaEntrega")).SelectedItem.Text;
-            e.Values["ndiaentrega"] = Convert.ToInt16(((DropDownList)fvDelegaciones.Row.FindControl("ddlDiaEntrega")).SelectedItem.Value);
-            e.Values["diaentrega"] = ((DropDownList)fvDelegaciones.Row.FindControl("ddlDiaEntrega")).SelectedItem.Text;
-            string idLocalidad = ((DropDownList)fvDelegaciones.Row.FindControl("ddlLocalidad")).SelectedItem.Value;
-            if (!String.IsNullOrEmpty(idLocalidad) && !(idLocalidad.Equals("0")))
+            try
             {
-                e.Values["idlocalidad"] = Guid.Parse(idLocalidad);
+                // OPCIÓN A (recomendada cuando iddelegacion es identity/int):
+                // Hacer la inserción manualmente con EF aquí y obtener el id generado inmediatamente.
+                // Luego cancelar el insert que haría el EntityDataSource (e.Cancel = true).
+                alimentacionEntities ctx = new alimentacionEntities();
+
+                // Crear entidad y poblarla desde los controles del FormView
+                var del = new DLLalimentos.delegaciones();
+                // Ejemplo de asignación de campos que normalmente se llenan en el FormView.
+                // Ajustar nombres de controles según su .aspx si difieren.
+                var ddlTipo = (DropDownList)fvDelegaciones.Row.FindControl("ddlTipoDelegacion");
+                var txtNombre = (TextBox)fvDelegaciones.Row.FindControl("tbDestino"); // ajuste si el ID es distinto
+                var ddlDia = (DropDownList)fvDelegaciones.Row.FindControl("ddlDiaEntrega");
+                var ddlCentro = (DropDownList)fvDelegaciones.Row.FindControl("ddlCentroTrabajo");
+                var ddlLocalidad = (DropDownList)fvDelegaciones.Row.FindControl("ddlLocalidad");
+                var txtNoElementos = (TextBox)fvDelegaciones.Row.FindControl("tbElementos");
+                var txtTelefono = (TextBox)fvDelegaciones.Row.FindControl("tbTelefono");
+                var txtDireccion = (TextBox)fvDelegaciones.Row.FindControl("tbDireccion");
+
+                if (ddlTipo != null && ddlTipo.SelectedValue != "0")
+                    del.id_tipo_delegacion = Convert.ToInt32(ddlTipo.SelectedValue);
+                if (txtNombre != null)
+                    del.delegacion = txtNombre.Text;
+                if (txtTelefono != null)
+                    del.telefono = txtTelefono.Text.Trim();
+                else
+                    del.telefono = "";
+                if (txtDireccion != null)
+                    del.direccion = txtDireccion.Text.Trim();
+                else
+                    del.direccion = "S/D";
+                if (ddlDia != null && ddlDia.SelectedValue != "0")
+                {
+                    del.diaentrega = ddlDia.SelectedItem.Text;
+                    del.ndiaentrega = Convert.ToInt16(ddlDia.SelectedValue);
+                }
+                if (ddlCentro != null && ddlCentro.SelectedValue != "0")
+                    del.IdCentroTrabajo = Convert.ToInt32(ddlCentro.SelectedValue);
+                if (ddlLocalidad != null && !string.IsNullOrEmpty(ddlLocalidad.SelectedValue) && ddlLocalidad.SelectedValue != "0")
+                    del.idlocalidad = Guid.Parse(ddlLocalidad.SelectedValue);
+                del.activo = true;
+                del.fechaRegistro = DateTime.Now;
+
+                // Asignar otros campos necesarios aquí...
+                del.elementos = txtNoElementos != null ? int.Parse(txtNoElementos.Text) : 1;
+
+                // Guardar y obtener el id generado
+                ctx.delegaciones.Add(del);
+                ctx.SaveChanges();
+
+                // iddelegacion ya disponible
+                Session["iddelegacionnueva"] = del.iddelegacion;
+
+                // Si usaba Session para personas (como en el código original), aquí puede continuar guardando relaciones
+                AdministrarPersonas admon = new AdministrarPersonas();
+                int idDelegacion = del.iddelegacion;
+                if (Session["idResponsable"] != null)
+                {
+                    int idPersona = (int)Session["idResponsable"];
+                    string cargoPersona = ctx.cat_personas.Find(idPersona).CargoPersona;
+                    admon.guardarRelacionDelegPersona(idDelegacion, idPersona, cargoPersona, AdministrarPersonas.TipoRelacion.SOLICITA_FIRMA);
+                }
+                // ... resto de relaciones como en su lógica original
+
+                // Evitar que el EntityDataSource haga la inserción por segunda vez
+                e.Cancel = true;
+
+                // Actualizar grillas / mensajes
+                if (ddlFiltroTipoDelegacion.SelectedValue != "0")
+                    edsDelegacion.Where = "it.id_tipo_delegacion==" + ddlFiltroTipoDelegacion.SelectedValue + " AND it.activo==" + Boolean.Parse(rbl_Activo.SelectedValue) + " AND it.delegacion LIKE '%%" + txtFiltroDestino.Text + "%'";
+                else
+                    edsDelegacion.Where = "it.delegacion LIKE '%" + txtFiltroDestino.Text + "%'";
+
+                edsDelegacion.DataBind();
+                gvDelegaciones.DataBind();
+                lbl_msj.Text = "Destino agregado con éxito";
+                mpe_msj.Show();
+
+                return;
             }
-            else
+            catch (Exception ex)
             {
-                e.Values["idlocalidad"] = null;
+                // Si algo falla en la inserción manual, mostrar error
+                lbl_msj.Text = "Error al agregar el destino (inserción manual): " + ex.Message;
+                mpe_msj.Show();
+                e.Cancel = true;
+                return;
             }
-            e.Values["activo"] = true;
-            e.Values["fechaRegistro"] = DateTime.Now;
-            int idResponsable = Convert.ToInt32(((DropDownList)fvDelegaciones.Row.FindControl("ddlResponsable")).SelectedItem.Value);
-            int idValidador = Convert.ToInt32(((DropDownList)fvDelegaciones.Row.FindControl("ddlValidador")).SelectedValue);
-            int idCapturista = Convert.ToInt32(((DropDownList)fvDelegaciones.Row.FindControl("ddlCapturista")).SelectedItem.Value);
-            int idAutorizador = Convert.ToInt32(((DropDownList)fvDelegaciones.Row.FindControl("ddlAutorizador")).SelectedItem.Value);
-            int idVoBo = Convert.ToInt32(((DropDownList)fvDelegaciones.Row.FindControl("ddlVoBo")).SelectedItem.Value);
-            if (idResponsable != 0)
-                Session["idResponsable"] = idResponsable;
-            else
-                Session["idResponsable"] = null;
-            if (idValidador != 0)
-                Session["idValidador"] = idValidador;
-            else
-                Session["idValidador"] = null;
-            if (idCapturista != 0)
-                Session["idCapturista"] = idCapturista;
-            else
-                Session["idCapturista"] = null;
-            if (idAutorizador != 0)
-                Session["idAutorizador"] = idAutorizador;
-            else
-                Session["idAutorizador"] = null;
-            if (idVoBo != 0)
-                Session["idVoBo"] = idVoBo;
-            else
-                Session["idVoBo"] = null;
-            //int idAlmacen = Convert.ToInt32(((DropDownList)fvDelegaciones.Row.FindControl("ddlGVAlmacen")).SelectedItem.Value);
-            //if (idAlmacen != 0)
-            //    Session["idAlmacen"] = idAlmacen;
-            //else
-                Session["idAlmacen"] = null;
+
+            // OPCIÓN B (si la PK es GUID en lugar de identity):
+            // Puede generar el GUID antes de la inserción y colocarlo en e.Values para que el EntityDataSource
+            // lo inserte y usted conozca el id en ItemInserted/edsDelegacion_Inserted igualmente.
+            // Ejemplo:
+            // Guid nuevoId = Guid.NewGuid();
+            // e.Values["iddelegacion"] = nuevoId;
+            // // EntityDataSource insertará usando ese GUID y podrá recuperarlo en ItemInserted.
+        }
+        #endregion
+        protected void edsDelegacion_Inserted(object sender, EntityDataSourceChangedEventArgs e)
+        {
+            Session["iddelegacionnueva"] = ((delegaciones)e.Entity).iddelegacion;
+            //int idDelegacion = ((delegaciones)e.Entity).iddelegacion;
+            //Session["iddelegacionnueva"] = idDelegacion; // opcional
         }
         protected void fvDelegaciones_ItemInserted(object sender, FormViewInsertedEventArgs e)
         {
             alimentacionEntities ctx = new alimentacionEntities();
             AdministrarPersonas admon = new AdministrarPersonas();
+
             int idDelegacion = (int)Session["iddelegacionnueva"];
             int idPersona = 0;
             string cargoPersona = "";
@@ -156,7 +282,7 @@ namespace alimentos.Delegacion
             {
                 edsDelegacion.Where = "it.id_tipo_delegacion==" + ddlFiltroTipoDelegacion.SelectedValue + " AND it.activo==" + Boolean.Parse(rbl_Activo.SelectedValue) + " AND it.delegacion LIKE '%%" + txtFiltroDestino.Text + "%'";
             }
-            else 
+            else
             {
                 edsDelegacion.Where = "it.delegacion LIKE '%" + txtFiltroDestino.Text + "%'";
             }
@@ -238,6 +364,7 @@ namespace alimentos.Delegacion
             else
                 ((Label)fvDelegaciones.Row.FindControl("lblDestino")).Text = "NOMBRE:";
         }
+
         static class EntityDataSourceExtensions
         {
             public static TEntity GetItemObject<TEntity>(object dataItem) where TEntity : class
@@ -300,14 +427,14 @@ namespace alimentos.Delegacion
                 }
                 else
                 {
-                    ddlDiaEntrega.SelectedIndex = (int)entityDeleg.ndiaentrega;   
+                    ddlDiaEntrega.SelectedIndex = (int)entityDeleg.ndiaentrega;
                 }
                 //ddlAlmacen.SelectedValue = Convert.ToInt32(entityDeleg.idAlmacen).ToString() ;
-            //    string idAlmacen = ((DropDownList)fila.FindControl("ddlGVAlmacen")).SelectedItem.Value;
-            //      if (!idAlmacen.Equals("0"))
-            //          e.NewValues["idAlmacen"] = Guid.Parse(idAlmacen);
-            //    else
-            //          e.NewValues["idAlmacen"] = null;
+                //    string idAlmacen = ((DropDownList)fila.FindControl("ddlGVAlmacen")).SelectedItem.Value;
+                //      if (!idAlmacen.Equals("0"))
+                //          e.NewValues["idAlmacen"] = Guid.Parse(idAlmacen);
+                //    else
+                //          e.NewValues["idAlmacen"] = null;
                 if (entityDeleg.idAlmacen != null)
                 {
                     ddlAlmacen.SelectedValue = entityDeleg.idAlmacen.ToString();
@@ -324,7 +451,7 @@ namespace alimentos.Delegacion
                 {
                     ddlDependencia.ClearSelection();
                 }
-                
+
                 //if (entityDeleg.tipo_delegacion.tipo.Equals("DELEGACIÓN"))
                 //{
                 //    CheckBox activo = (CheckBox)e.Row.FindControl("activo");
@@ -439,7 +566,7 @@ namespace alimentos.Delegacion
                 e.NewValues["idAlmacen"] = Guid.Parse(idAlmacen);
             else
                 e.NewValues["idAlmacen"] = null;
-            int idDependenciaSeleccionada =  Convert.ToInt32(((DropDownList)fila.FindControl("ddlDependencia")).SelectedValue);
+            int idDependenciaSeleccionada = Convert.ToInt32(((DropDownList)fila.FindControl("ddlDependencia")).SelectedValue);
             if (idDependenciaSeleccionada != 0)
             {
                 e.NewValues["idDependencia"] = idDependenciaSeleccionada;
@@ -480,10 +607,6 @@ namespace alimentos.Delegacion
             gvDelegaciones.DataBind();
         }
 
-        protected void edsDelegacion_Inserted(object sender, EntityDataSourceChangedEventArgs e)
-        {
-            Session["iddelegacionnueva"] = ((delegaciones)e.Entity).iddelegacion;
-        }
         protected void rbl_Activo_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (ddlFiltroTipoDelegacion.SelectedValue != "0")

@@ -9,6 +9,7 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.ComponentModel;
 using System.Data.Objects;
+using alimentos.Reportes;
 
 namespace alimentos
 {
@@ -242,6 +243,7 @@ namespace alimentos
                         }
                         else
                         {
+                            
                             //boton.Visible = (administrador.ListaEstatusSiguientes(idStatus, AdministrarPersonas.CargoCapturista).Count > 1);          //VALIDADA
                             //ACTUALIZACIÓN_23/06/14_VALIDACIONPROPIA: Solicitaron que las capturistas pudieran validad sus propias solicitudes
                             //boton.Visible = (administrador.ListaEstatusSiguientes(idStatus, AdministrarPersonas.CargoValidador).Count > 1);     //CAPTURADA Y VALIDADA
@@ -261,8 +263,17 @@ namespace alimentos
                 }
                 else if (User.IsInRole(AdministrarPersonas.CargoValidador) || User.IsInRole(AdministrarPersonas.CargoCapturistaDGPRS))
                 {
-                    boton.Visible = (administrador.ListaEstatusSiguientes(idStatus, AdministrarPersonas.CargoValidador, false, addorStatus.perteneceAAlgunAlmacen(solicitud.id)).Count > 1) && esDeSuOficina(solicitud);     //CAPTURADA Y VALIDADA
+                    //string rol = System.Web.Security.Roles.GetRolesForUser(User.Identity.Name).ToString();
+                    //boton.Visible = (administrador.ListaEstatusSiguientes(idStatus, AdministrarPersonas.CargoValidador, false, addorStatus.perteneceAAlgunAlmacen(solicitud.id)).Count > 1) && esDeSuOficina(solicitud);     //CAPTURADA Y VALIDADA
+                    boton.Visible = (administrador.ListaEstatusSiguientes(idStatus, AdministrarPersonas.CargoValidador, false, addorStatus.perteneceAAlgunAlmacen(solicitud.id)).Count > 1);
+                    //boton.Visible = true;     //CAPTURADA Y VALIDADA
                 }
+            }
+            //Nuevo por separación de las dependencias
+            boton = (ImageButton)fila.FindControl("imgBtnValidar");
+            if (boton != null)
+            {
+                boton.Visible = administrador.PuedeValidarse(idStatus);
             }
 
         }
@@ -369,6 +380,38 @@ namespace alimentos
                     else
                         Response.Redirect("~/OfAlimentos/Solicitud.aspx");
                 }
+            }
+            //Nueva accion por separacion de dependencias
+            else if (e.CommandName == "ValidarSolicitud")
+            {
+                alimentacionEntities ctx = new alimentacionEntities();
+                var i = e.CommandArgument;
+                int nrow;
+                if (int.TryParse(e.CommandArgument.ToString(), out nrow))
+                {
+                    int idSolicitud = (int)GVSolicitudes.DataKeys[nrow].Value;
+                    int idEstatusSol = (int)ctx.solicitud_articulos.Find(idSolicitud).status;
+                    if (idEstatusSol == (int)AdministrarEstatus.Estatus.Enviada_A_Provedor)
+                    {
+                        //Mandar a VISUALIZARLA
+                        Session["idSolicitud"] = idSolicitud;
+                        Session["TipoVisualizacion"] = VisualizarSolicitud.TipoVisualizacion.RevisionAbastecimientos;
+                        Response.Redirect("~/Reportes/VisualizarSolicitud.aspx");
+                    }
+                    else if (idEstatusSol == (int)AdministrarEstatus.Estatus.VoBo)
+                    {
+                        //Mandar a REVISARLA
+                        int idSol = (int)GVSolicitudes.DataKeys[nrow].Value;
+                        int idAcuerdo = ctx.solicitud_articulos.Where(s => s.id == idSol && s.idAcuerdo.HasValue).Select(s => s.idAcuerdo.Value).FirstOrDefault();
+                        Session["idSolicitud"] = idSol;
+                        Session["Accion_Solicitud"] = AdministrarSolicitud.AccionSolicitud.Revision;
+                        if (idAcuerdo == (int)AdministrarAcuerdos.Acuerdos.ACUERDO_2019_PLATILLOS)
+                            Response.Redirect("~/OfAbastecimientos/Externo/RevisarSolicitudesPlatillos.aspx");
+                        else
+                            Response.Redirect("~/OfAbastecimientos/Externo/RevisarSolicitud.aspx");
+                    }
+                }
+
             }
             //else if (e.CommandName == "RevisarSolicitud")
             //{

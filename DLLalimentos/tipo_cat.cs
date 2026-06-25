@@ -24,6 +24,8 @@ namespace DLLalimentos
         public int idtipocategoria { get; set; }
         public string tipocategoria { get; set; }
         public Nullable<System.DateTime> fechaRegistro { get; set; }
+        public Nullable<int> IdPartida { get; set; }
+        public Nullable<int> PartidaNumero { get; set; }
     
         public virtual ICollection<cat_licitacion> cat_licitacion { get; set; }
         public virtual ICollection<inventario> inventario { get; set; }

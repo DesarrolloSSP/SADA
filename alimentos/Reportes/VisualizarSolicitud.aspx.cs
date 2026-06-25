@@ -199,7 +199,9 @@ namespace alimentos.Reportes
         private void asignacionProveedores_inicizalizar(solicitud_articulos solicitud)
         {
             //int ID_ABARROTE = 1; int ID_CARNES = 2; int ID_DESECHABLES = 3; int ID_FRUTASYVERDURAS = 4;
-            lbl_AsigProv_NombreDestino.Text = solicitud.delegaciones.tipo_delegacion.tipo.ToUpper() + " | <b>" + solicitud.delegaciones.delegacion.ToUpper() + "</b> | FOLIO:<b>" + solicitud.folio + "</b>";
+            lbl_AsigProv_NombreDestino.Text = solicitud.delegaciones.tipo_delegacion.tipo.ToUpper() + " | <b>" + 
+                                                solicitud.delegaciones.delegacion.ToUpper() + "</b> | FOLIO:<b>" + solicitud.folio + "</b>";
+
             if (solicitud.solicitud_proveedores != null && solicitud.solicitud_proveedores.Count > 0)
             {
                 var listaArticulos = solicitud.solicitud_art_details.Where(art => art.cat_licitacion.idtipocategoria == (int)AdminConstantes.TipoCategoria.ID_ABARROTE).ToList();
@@ -287,7 +289,7 @@ namespace alimentos.Reportes
                 ddl_AsigProv_Proveedor4.SelectedValue = listaArticulos != null ? idProveedorMayoritario.ToString() : "0";
 
             }
-            else
+            else //Sin proveedores asignados
             {
                 var ListaArticulos = solicitud.solicitud_art_details.Where(arts => arts.cat_licitacion.idtipocategoria == (int)AdminConstantes.TipoCategoria.ID_ABARROTE).ToList();
                 lbl_AsigProv_Categoria1.Text = "<b>ABARROTES</b>";

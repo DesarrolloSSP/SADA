@@ -7,11 +7,13 @@
 // </generado automáticamente>
 //------------------------------------------------------------------------------
 
-namespace alimentos.Delegacion {
-    
-    
-    public partial class AdminCatDestinos {
-        
+namespace alimentos.Delegacion
+{
+
+
+    public partial class AdminCatDestinos
+    {
+
         /// <summary>
         /// Control updPanProg_AdminCatDestinos.
         /// </summary>
@@ -20,7 +22,7 @@ namespace alimentos.Delegacion {
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.UpdateProgress updPanProg_AdminCatDestinos;
-        
+
         /// <summary>
         /// Control updPanel_AdminCatDestinos.
         /// </summary>
@@ -29,7 +31,7 @@ namespace alimentos.Delegacion {
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.UpdatePanel updPanel_AdminCatDestinos;
-        
+
         /// <summary>
         /// Control mpe_msj.
         /// </summary>
@@ -38,7 +40,7 @@ namespace alimentos.Delegacion {
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::AjaxControlToolkit.ModalPopupExtender mpe_msj;
-        
+
         /// <summary>
         /// Control pnl_msj.
         /// </summary>
@@ -47,7 +49,7 @@ namespace alimentos.Delegacion {
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel pnl_msj;
-        
+
         /// <summary>
         /// Control lbl_msj.
         /// </summary>
@@ -56,7 +58,7 @@ namespace alimentos.Delegacion {
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lbl_msj;
-        
+
         /// <summary>
         /// Control btn_Ok.
         /// </summary>
@@ -65,7 +67,7 @@ namespace alimentos.Delegacion {
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btn_Ok;
-        
+
         /// <summary>
         /// Control btn_dummy.
         /// </summary>
@@ -74,7 +76,7 @@ namespace alimentos.Delegacion {
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btn_dummy;
-        
+
         /// <summary>
         /// Control eds_Almacen.
         /// </summary>
@@ -83,7 +85,7 @@ namespace alimentos.Delegacion {
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.EntityDataSource eds_Almacen;
-        
+
         /// <summary>
         /// Control edsDelegacion.
         /// </summary>
@@ -92,7 +94,7 @@ namespace alimentos.Delegacion {
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.EntityDataSource edsDelegacion;
-        
+
         /// <summary>
         /// Control edsPersonasFiltradoEnlace.
         /// </summary>
@@ -101,7 +103,7 @@ namespace alimentos.Delegacion {
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.EntityDataSource edsPersonasFiltradoEnlace;
-        
+
         /// <summary>
         /// Control edsPersonasFiltradoAdministradores.
         /// </summary>
@@ -110,7 +112,7 @@ namespace alimentos.Delegacion {
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.EntityDataSource edsPersonasFiltradoAdministradores;
-        
+
         /// <summary>
         /// Control edsPersonasFiltradoAutorizadores.
         /// </summary>
@@ -119,7 +121,7 @@ namespace alimentos.Delegacion {
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.EntityDataSource edsPersonasFiltradoAutorizadores;
-        
+
         /// <summary>
         /// Control edsPersonasFiltradoVoBo.
         /// </summary>
@@ -128,7 +130,7 @@ namespace alimentos.Delegacion {
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.EntityDataSource edsPersonasFiltradoVoBo;
-        
+
         /// <summary>
         /// Control edsPersonasFiltradoCapturista.
         /// </summary>
@@ -137,7 +139,7 @@ namespace alimentos.Delegacion {
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.EntityDataSource edsPersonasFiltradoCapturista;
-        
+
         /// <summary>
         /// Control edsTipoDelegacion.
         /// </summary>
@@ -146,7 +148,16 @@ namespace alimentos.Delegacion {
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.EntityDataSource edsTipoDelegacion;
-        
+
+        /// <summary>
+        /// Control edsCentroTrabajo.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.EntityDataSource edsCentroTrabajo;
+
         /// <summary>
         /// Control edsMunicipios.
         /// </summary>
@@ -155,7 +166,7 @@ namespace alimentos.Delegacion {
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.EntityDataSource edsMunicipios;
-        
+
         /// <summary>
         /// Control field_agregaNuevo.
         /// </summary>
@@ -164,7 +175,7 @@ namespace alimentos.Delegacion {
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl field_agregaNuevo;
-        
+
         /// <summary>
         /// Control fvDelegaciones.
         /// </summary>
@@ -173,7 +184,7 @@ namespace alimentos.Delegacion {
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.FormView fvDelegaciones;
-        
+
         /// <summary>
         /// Control valSumObservaciones.
         /// </summary>
@@ -182,7 +193,7 @@ namespace alimentos.Delegacion {
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.ValidationSummary valSumObservaciones;
-        
+
         /// <summary>
         /// Control lblFiltroTipoDestino.
         /// </summary>
@@ -191,7 +202,7 @@ namespace alimentos.Delegacion {
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblFiltroTipoDestino;
-        
+
         /// <summary>
         /// Control ddlFiltroTipoDelegacion.
         /// </summary>
@@ -200,7 +211,7 @@ namespace alimentos.Delegacion {
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddlFiltroTipoDelegacion;
-        
+
         /// <summary>
         /// Control lblFiltroDestino.
         /// </summary>
@@ -209,7 +220,7 @@ namespace alimentos.Delegacion {
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblFiltroDestino;
-        
+
         /// <summary>
         /// Control txtFiltroDestino.
         /// </summary>
@@ -218,7 +229,7 @@ namespace alimentos.Delegacion {
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtFiltroDestino;
-        
+
         /// <summary>
         /// Control rbl_Activo.
         /// </summary>
@@ -227,7 +238,7 @@ namespace alimentos.Delegacion {
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RadioButtonList rbl_Activo;
-        
+
         /// <summary>
         /// Control eds_Dependencia.
         /// </summary>
@@ -236,7 +247,7 @@ namespace alimentos.Delegacion {
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.EntityDataSource eds_Dependencia;
-        
+
         /// <summary>
         /// Control gvDelegaciones.
         /// </summary>

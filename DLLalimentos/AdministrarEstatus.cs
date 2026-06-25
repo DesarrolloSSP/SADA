@@ -21,11 +21,23 @@ namespace DLLalimentos
         ///</summary>
         public enum Estatus
         {
-            Borrador = 1, Capturada = 2, A_Corrección = 3, Validada = 4,
-            Enviada_A_Provedor = 5, A_Modificación = 6, Entregada_Incompleta = 7, Entregada = 8, Cancelada = 9, En_Abastecimientos = 10, Modificada = 11, Revisada = 12,
-            En_Almacen = 13, Revisada_Por_Almacen = 14
+            Borrador = 1, 
+            Capturada = 2, 
+            A_Corrección = 3, 
+            Validada = 4,
+            Enviada_A_Provedor = 5, 
+            A_Modificación = 6, 
+            Entregada_Incompleta = 7, 
+            Entregada = 8, 
+            Cancelada = 9, 
+            En_Abastecimientos = 10, 
+            Modificada = 11, 
+            Revisada = 12,
+            En_Almacen = 13, 
+            Revisada_Por_Almacen = 14,
+            Entrega_Parcial = 15,
+            VoBo = 16
         }
-        //, Entrega_Parcial = 15
         public void getColorDeEstatus(int idStatus, out int rojo, out int verde, out int azul)
         {
             switch (idStatus)
@@ -90,6 +102,10 @@ namespace DLLalimentos
 
                 //    rojo = 86; verde = 86; azul = 86;
                 //    break;
+                case 16:
+                    //Vo.Bo.                            //Azul ultramar
+                    rojo = 4; verde = 44; azul = 90;
+                    break;
                 default:                                //-Por default, el gris-
 
                     rojo = 128; verde = 128; azul = 128;
@@ -306,19 +322,20 @@ namespace DLLalimentos
                         //break;
                         //ACTUALIZACIÓN_23/10/14_VALIDACION_POR_REVISION: Solicitaron que se regresara a que las capturistas no pudieran validar sus propias solicitudes
                         if (CargoPersona == AdministrarPersonas.CargoValidador || CargoPersona == AdministrarPersonas.CargoCapturistaDGPRS)
-                            listaEstSiguientes = ctx.status.Where(s => s.id == 3 || s.id == 4 || s.id == 9).ToList();
+                            listaEstSiguientes = ctx.status.Where(s => s.id == 3 || s.id == 4 || s.id ==  16 || s.id == 9).ToList(); //a corrección, validada,Cancelada
                         if (CargoPersona == AdministrarPersonas.CargoCapturista)
-                            listaEstSiguientes = ctx.status.Where(s => s.id == 9).ToList();
+                            listaEstSiguientes = ctx.status.Where(s => s.id == 9).ToList(); //Cancelar
                         break;
 
                     case 3:         //A CORRECCIÓN
-                        listaEstSiguientes = ctx.status.Where(s => s.id == 9).ToList();
+                        listaEstSiguientes = ctx.status.Where(s => s.id == 9 || s.id == 12).ToList();
                         break;
                     case 4:         //VALIDADA
                         listaEstSiguientes = ctx.status.Where(s => s.id == 10 || s.id == 9).ToList();
                         break;
                     case 5:         //ENVIADA A PROVEEDOR
-                        //listaEstSiguientes = ctx.status.Where(s => s.id == 6 || s.id == 7 || s.id == 8 || s.id == 9).ToList();
+                        //Activada por pruebas de centros de trabajo 05/06/2025
+                        listaEstSiguientes = ctx.status.Where(s => s.id == 6 || s.id == 7 || s.id == 8 || s.id == 9).ToList();
                         break;
                     case 6:         //A MODIFICACIÓN
                         listaEstSiguientes = ctx.status.Where(s => s.id == 11 || s.id == 9).ToList();
@@ -345,12 +362,16 @@ namespace DLLalimentos
                         //break;
                         //ACTUALIZACIÓN_23/10/14_VALIDACION_POR_REVISION: Solicitaron que se regresara a que las capturistas no pudieran validar sus propias solicitudes
                         if (CargoPersona == AdministrarPersonas.CargoValidador || CargoPersona == AdministrarPersonas.CargoCapturistaDGPRS)
-                            listaEstSiguientes = ctx.status.Where(s => s.id == 3 || s.id == 4 || s.id == 9).ToList();
+                            listaEstSiguientes = ctx.status.Where(s => s.id == 3 || s.id == 4 || s.id == 5 || s.id == 9).ToList();
                         if (CargoPersona == AdministrarPersonas.CargoCapturista)
                             listaEstSiguientes = ctx.status.Where(s => s.id == 9).ToList();
                         break;
                     case 12:         //REVISADA
                         //listaEstSiguientes = ctx.status.Where(s => s.id == 5).ToList();
+                        listaEstSiguientes = ctx.status.Where(s => s.id == 9 || s.id == 5).ToList();
+                        break;
+                    case 16: //VoBo
+                        listaEstSiguientes = ctx.status.Where(f => f.id == 2 || f.id == 9).ToList();
                         break;
                     default:
                         break;
@@ -589,14 +610,28 @@ namespace DLLalimentos
                 case 11:        //MODIFICADA
                     puede = false;
                     break;
-                case 12:        //REVISADA
-                    puede = false;
+                case 12:        //REVISADA = FALSE, cambios por separación de dependencias
+                    puede = true;
                     break;
                 case 13:        //EN ALMACEN
                     puede = false;
                     break;
                 case 14:        //REVISADA POR ALMACEN
                     puede = false;
+                    break;
+                default:
+                    puede = false;
+                    break;
+            }
+            return puede;
+        }
+        public bool PuedeValidarse(int idStatus)
+        {
+            bool puede;
+            switch (idStatus)
+            {
+                case 16:
+                    puede = true;
                     break;
                 default:
                     puede = false;
@@ -688,7 +723,6 @@ namespace DLLalimentos
             }
             return puede;
         }
-
         public bool ConsideradaEnInformes(int idStatus)
         {
             bool puede;

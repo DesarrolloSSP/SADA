@@ -35,6 +35,8 @@ namespace DLLalimentos
         public Nullable<bool> registroActivo { get; set; }
         public string pClave { get; set; }
         public string pRFC { get; set; }
+        public string pBanco { get; set; }
+        public string pCuenta { get; set; }
     
         public virtual ICollection<cat_licitacion> cat_licitacion { get; set; }
         public virtual cat_personas cat_personas { get; set; }

@@ -168,22 +168,22 @@ namespace alimentos
         protected global::AjaxControlToolkit.ToolkitScriptManager ToolkitScriptManager1;
 
         /// <summary>
-        /// Control IDLogoSADA.
+        /// Control lnkLogo.
         /// </summary>
         /// <remarks>
         /// Campo generado automáticamente.
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlImage IDLogoSADA;
+        protected global::System.Web.UI.WebControls.LinkButton lnkLogo;
 
         /// <summary>
-        /// Control lblVersion.
+        /// Control IDLogoSSP.
         /// </summary>
         /// <remarks>
         /// Campo generado automáticamente.
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblVersion;
+        protected global::System.Web.UI.HtmlControls.HtmlImage IDLogoSSP;
 
         /// <summary>
         /// Control LoginView2.
@@ -202,15 +202,6 @@ namespace alimentos
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblRol;
-
-        /// <summary>
-        /// Control IDLogoSSP.
-        /// </summary>
-        /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
-        /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlImage IDLogoSSP;
 
         /// <summary>
         /// Control LoginView1.

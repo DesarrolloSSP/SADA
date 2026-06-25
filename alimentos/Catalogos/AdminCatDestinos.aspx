@@ -36,7 +36,7 @@
                 <tr>
                     <td style="align-content: center; align-items: center; align-self: center; text-align: center;">
                         <h1>Espere por favor...</h1>
-                        <asp:Image ID="imgCargando_4" runat="server" ImageUrl="~/Images/Procesamiento/cargando_4.gif" Width="150px"/>
+                        <asp:Image ID="imgCargando_4" runat="server" ImageUrl="~/Images/Procesamiento/cargando_4.gif" Width="150px" />
                     </td>
                 </tr>
             </table>
@@ -58,7 +58,6 @@
     </asp:UpdateProgress>
     <asp:UpdatePanel ID="updPanel_AdminCatDestinos" runat="server">
         <ContentTemplate>
-
             <ajaxToolkit:ModalPopupExtender ID="mpe_msj" runat="server" PopupControlID="pnl_msj" OkControlID="btn_Ok" TargetControlID="btn_dummy" BackgroundCssClass="modalBackground">
             </ajaxToolkit:ModalPopupExtender>
             <asp:Panel ID="pnl_msj" runat="server" CssClass="modalPopup" align="center" Style="display: none">
@@ -68,7 +67,7 @@
             </asp:Panel>
             <asp:Button ID="btn_dummy" runat="server" Style="display: none" />
             <asp:EntityDataSource ID="eds_Almacen" runat="server" ConnectionString="name=alimentacionEntities" DefaultContainerName="alimentacionEntities" EnableFlattening="False" EntitySetName="cat_almacen" EntityTypeFilter="cat_almacen"></asp:EntityDataSource>
-            <asp:EntityDataSource ID="edsDelegacion" OnInserted="edsDelegacion_Inserted" runat="server" ConnectionString="name=alimentacionEntities" 
+            <asp:EntityDataSource ID="edsDelegacion" OnInserted="edsDelegacion_Inserted" runat="server" ConnectionString="name=alimentacionEntities"
                 DefaultContainerName="alimentacionEntities" EnableFlattening="False" EnableInsert="True" EnableUpdate="True" EntitySetName="delegaciones" EnableDelete="True"
                 Include="localidad.municipio,tipo_delegacion,cat_almacen,cat_Dependencia, cat_Dependencia.cat_Organizacion, delegaciones_opciones ">
             </asp:EntityDataSource>
@@ -95,142 +94,172 @@
             <asp:EntityDataSource ID="edsTipoDelegacion" runat="server" ConnectionString="name=alimentacionEntities" DefaultContainerName="alimentacionEntities" EnableFlattening="False" EntitySetName="tipo_delegacion" EntityTypeFilter="tipo_delegacion" AutoGenerateWhereClause="True"
                 OrderBy="it.tipo">
             </asp:EntityDataSource>
+            <asp:EntityDataSource ID="edsCentroTrabajo" runat="server" ConnectionString="name=alimentacionEntities" DefaultContainerName="alimentacionEntities" EnableFlattening="false" EntitySetName="cat_CentroTrabajo" EntityTypeFilter="cat_CentroTrabajo" OrderBy="it.Nombre" Where="it.Activo == true">
+            </asp:EntityDataSource>
             <%--<asp:EntityDataSource ID="edsLocalidad" runat="server" ConnectionString="name=alimentacionEntities" DefaultContainerName="alimentacionEntities" EnableFlattening="False" EntitySetName="localidad" EntityTypeFilter="localidad">
                             </asp:EntityDataSource>--%>
             <asp:EntityDataSource ID="edsMunicipios" runat="server" ConnectionString="name=alimentacionEntities" DefaultContainerName="alimentacionEntities" EnableFlattening="False" EntitySetName="municipio"
                 OrderBy="it.nombre_mpio">
             </asp:EntityDataSource>
             <fieldset id="field_agregaNuevo" runat="server">
-                <legend>Registro de Nuevo Destino</legend>
-                <table>
-                    <tr>
-                        <td style="width: 70%;">
-                            <asp:FormView ID="fvDelegaciones" runat="server" DataKeyNames="iddelegacion" DataSourceID="edsDelegacion" DefaultMode="Insert" Width="900px"
-                                OnItemInserting="fvDelegaciones_ItemInserting"
-                                OnItemInserted="fvDelegaciones_ItemInserted">
-                                <InsertItemTemplate>
-                                    <table id="tbDatosCapturaDelegacion" style="width: 100%">
-                                        <tr>
-                                            <td style="width: 40%;">
-                                                <asp:Label ID="lblTipoDestino" runat="server" Text="TIPO DE DESTINO:"></asp:Label>
-                                                <asp:RequiredFieldValidator ID="rfvTipoDestino" runat="server" ControlToValidate="ddlTipoDelegacion" InitialValue="0" ErrorMessage="Tipo de Destino" ForeColor="Red" ValidationGroup="capturaDelegacion" Text="*" />
-                                                <asp:DropDownList ID="ddlTipoDelegacion" AppendDataBoundItems="true" AutoPostBack="true" runat="server" DataSourceID="edsTipoDelegacion" DataTextField="tipo" DataValueField="id" OnSelectedIndexChanged="ddlTipoDelegacion_SelectedIndexChanged">
-                                                    <asp:ListItem Text="-SELECCIONE-" Value="0"></asp:ListItem>
-                                                </asp:DropDownList>
-                                            </td>
-                                            <td style="width: 30%;">
-                                                <asp:Label ID="lblDestino" runat="server" Text="NOMBRE:"></asp:Label>
-                                                <asp:RequiredFieldValidator ID="rfvDestino" runat="server"
-                                                    ControlToValidate="tbDestino" EnableClientScript="True" Display="Dynamic" InitialValue=""
-                                                    ErrorMessage="Nombre" ForeColor="Red" ValidationGroup="capturaDelegacion" Text="*" />
-                                                <asp:TextBox ID="tbDestino" runat="server" Text='<%# Bind("delegacion") %>' />
-                                            </td>
-                                            <td style="width: 30%;">
-                                                <asp:Label ID="lblElementos" runat="server" Text="NÚMERO DE ELEMENTOS:"></asp:Label>
-                                                <asp:RequiredFieldValidator ID="rfvElementos" runat="server"
-                                                    ControlToValidate="tbElementos" EnableClientScript="True" Display="Dynamic" InitialValue=""
-                                                    ErrorMessage="Número de Elementos" ForeColor="Red" ValidationGroup="capturaDelegacion" Text="*" />
-                                                <asp:TextBox ID="tbElementos" runat="server" Text='<%# Bind("elementos") %>' />
-                                                <ajaxToolkit:FilteredTextBoxExtender ID="ftbe_elementosAgregar" runat="server" TargetControlID="tbElementos" FilterMode="ValidChars" ValidChars="1234567890"></ajaxToolkit:FilteredTextBoxExtender>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td>
-                                                <asp:Label ID="lblTelefono" runat="server" Text="TELÉFONO:"></asp:Label>
-                                                <asp:TextBox ID="tbTelefono" runat="server" Text='<%# Bind("telefono") %>' />
-                                            </td>
-                                            <td colspan="2">
-                                                <asp:Label ID="lblDireccion" runat="server" Text="DIRECCIÓN:"></asp:Label>
-                                                <asp:RequiredFieldValidator ID="rfvDireccion" runat="server"
-                                                    ControlToValidate="tbDireccion" EnableClientScript="True" Display="Dynamic" InitialValue=""
-                                                    ErrorMessage="Dirección" ForeColor="Red" ValidationGroup="capturaDelegacion" Text="*" />
-                                                <asp:TextBox ID="tbDireccion" runat="server" Text='<%# Bind("direccion") %>' />
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td>
-                                                <asp:Label ID="lblDiaEntrega" runat="server" Text="DÍA DE ENTREGA"></asp:Label>
-                                                <asp:DropDownList ID="ddlDiaEntrega" AppendDataBoundItems="true" runat="server">
-                                                    <asp:ListItem Text="-SELECCIONE-" Value="0"></asp:ListItem>
-                                                    <asp:ListItem Text="LUNES" Value="1"></asp:ListItem>
-                                                    <asp:ListItem Text="MARTES" Value="2"></asp:ListItem>
-                                                    <asp:ListItem Text="MIÉRCOLES" Value="3"></asp:ListItem>
-                                                    <asp:ListItem Text="JUEVES" Value="4"></asp:ListItem>
-                                                    <asp:ListItem Text="VIERNES" Value="5"></asp:ListItem>
-                                                    <asp:ListItem Text="SÁBADO" Value="6"></asp:ListItem>
-                                                    <asp:ListItem Text="DOMINGO" Value="7"></asp:ListItem>
-                                                </asp:DropDownList>
-                                                <%--<asp:RequiredFieldValidator ID="rfvDiaEntrega" runat="server" ControlToValidate="ddlDiaEntrega" InitialValue="0" ErrorMessage="<br><div align=center><b>DEBES SELECCIONAR DÍA DE ENTREGA</b></div>" ForeColor="Red" ValidationGroup="capturaDelegacion" />--%>
-                                            </td>
-                                            <td>
-                                                <asp:Label ID="lblMunicipio" runat="server" Text="MUNICIPIO:"></asp:Label>
-                                               <%-- <asp:RequiredFieldValidator ID="rfvMunicipio" runat="server" ControlToValidate="ddlMunicipio" InitialValue="0"
-                                                    ErrorMessage="Municipio" ForeColor="Red" ValidationGroup="capturaDelegacion" Text="*" />--%>
-                                                <asp:DropDownList ID="ddlMunicipio" runat="server" AppendDataBoundItems="true" DataSourceID="edsMunicipios" DataTextField="nombre_mpio" DataValueField="cve_mpio" AutoPostBack="true" OnSelectedIndexChanged="ddlMunicipio_SelectedIndexChanged">
-                                                    <asp:ListItem Text="-SELECCIONE-" Value="0"></asp:ListItem>
-                                                </asp:DropDownList>
-                                            </td>
-                                            <td>
-                                                <asp:Label ID="lblLocalidad" runat="server" Text="LOCALIDAD:" Enabled="False"></asp:Label>
-                                               <%-- <asp:RequiredFieldValidator ID="rfvLocalidad" runat="server" ControlToValidate="ddlLocalidad" InitialValue="0"
-                                                    ErrorMessage="Localidad" ForeColor="Red" ValidationGroup="capturaDelegacion" Text="*" />--%>
-                                                <asp:DropDownList ID="ddlLocalidad" runat="server" DataTextField="NOM_LOC" DataValueField="idlocalidad" AppendDataBoundItems="true">
-                                                    <asp:ListItem Text="-SELECCIONE-" Value="0"></asp:ListItem>
-                                                </asp:DropDownList>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td>
-                                                <asp:Label ID="lblResponsable" runat="server" Text="RESPONSABLE/ENLACE:"></asp:Label>
-                                                <asp:DropDownList ID="ddlResponsable" runat="server" AppendDataBoundItems="true" DataSourceID="edsPersonasFiltradoEnlace"
-                                                    DataTextField="NombrePersona" DataValueField="idpersona">
-                                                    <asp:ListItem Text="-SELECCIONE-" Value="0"></asp:ListItem>
-                                                </asp:DropDownList>
+                <%--<legend>NUEVO REGISTRO</legend>--%>
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <table style="width: 100%">
+                            <tr>
+                                <td style="width: 70%;">
+                                    <asp:FormView ID="fvDelegaciones" runat="server" DataKeyNames="iddelegacion" DataSourceID="edsDelegacion" DefaultMode="Insert" Width="900px"
+                                        OnItemInserting="fvDelegaciones_ItemInserting"
+                                        OnItemInserted="fvDelegaciones_ItemInserted">
+                                        <InsertItemTemplate>
+                                            <table id="tbDatosCapturaDelegacion" style="width: 100%">
+                                                <tr>
+                                                    <td style="width: 40%;">
+                                                        <asp:Label ID="lblTipoDestino" runat="server" Text="TIPO DE DESTINO:"></asp:Label>
+                                                        <asp:RequiredFieldValidator ID="rfvTipoDestino" runat="server" ControlToValidate="ddlTipoDelegacion" InitialValue="0" ErrorMessage="Tipo de Destino" ForeColor="Red" ValidationGroup="capturaDelegacion" Text="*" />
+                                                        <asp:DropDownList ID="ddlTipoDelegacion" AppendDataBoundItems="true" AutoPostBack="true" runat="server" DataSourceID="edsTipoDelegacion" DataTextField="tipo" DataValueField="id" OnSelectedIndexChanged="ddlTipoDelegacion_SelectedIndexChanged">
+                                                            <asp:ListItem Text="-SELECCIONE-" Value="0"></asp:ListItem>
+                                                        </asp:DropDownList>
+                                                    </td>
+                                                    <td style="width: 30%;">
+                                                        <asp:Label ID="lblDestino" runat="server" Text="NOMBRE:"></asp:Label>
+                                                        <asp:RequiredFieldValidator ID="rfvDestino" runat="server"
+                                                            ControlToValidate="tbDestino" EnableClientScript="True" Display="Dynamic" InitialValue=""
+                                                            ErrorMessage="Nombre" ForeColor="Red" ValidationGroup="capturaDelegacion" Text="*" />
+                                                        <asp:TextBox ID="tbDestino" runat="server" Text='<%# Bind("delegacion") %>' />
+                                                    </td>
+                                                    <td style="width: 30%;">
+                                                        <asp:Label ID="lblElementos" runat="server" Text="NÚMERO DE ELEMENTOS:"></asp:Label>
+                                                        <asp:RequiredFieldValidator ID="rfvElementos" runat="server"
+                                                            ControlToValidate="tbElementos" EnableClientScript="True" Display="Dynamic" InitialValue=""
+                                                            ErrorMessage="Número de Elementos" ForeColor="Red" ValidationGroup="capturaDelegacion" Text="*" />
+                                                        <asp:TextBox ID="tbElementos" runat="server" Text='<%# Bind("elementos") %>' />
+                                                        <ajaxToolkit:FilteredTextBoxExtender ID="ftbe_elementosAgregar" runat="server" TargetControlID="tbElementos" FilterMode="ValidChars" ValidChars="1234567890"></ajaxToolkit:FilteredTextBoxExtender>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <asp:Label ID="lblTelefono" runat="server" Text="TELÉFONO:"></asp:Label>
+                                                        <asp:TextBox ID="tbTelefono" runat="server" Text='<%# Bind("telefono") %>' />
+                                                    </td>
+                                                    <td>
+                                                        <asp:Label ID="lblDireccion" runat="server" Text="DIRECCIÓN:"></asp:Label>
+                                                        <asp:RequiredFieldValidator ID="rfvDireccion" runat="server"
+                                                            ControlToValidate="tbDireccion" EnableClientScript="True" Display="Dynamic" InitialValue=""
+                                                            ErrorMessage="Dirección" ForeColor="Red" ValidationGroup="capturaDelegacion" Text="*" />
+                                                        <asp:TextBox ID="tbDireccion" runat="server" Text='<%# Bind("direccion") %>' />
+                                                    </td>
+                                                    <td>
+                                                        <asp:Label ID="lblCentroTrabajo" runat="server" Text="CENTRO DE TRABAJO"></asp:Label>
+                                                        <asp:RequiredFieldValidator ID="rfvCentroTrabajo" runat="server" ControlToValidate="ddlCentroTrabajo" InitialValue="0" ErrorMessage="Centro de trabajo" ForeColor="Red" ValidationGroup="capturaDelegacion" Text="*" />
+                                                        <asp:DropDownList ID="ddlCentroTrabajo" AppendDataBoundItems="true" AutoPostBack="false" runat="server" DataSourceID="edsCentroTrabajo" DataTextField="Nombre" DataValueField="Id">
+                                                            <asp:ListItem Text="-SELECCIONE-" Value="0"></asp:ListItem>
+                                                        </asp:DropDownList>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <asp:Label ID="lblDiaEntrega" runat="server" Text="DÍA DE ENTREGA"></asp:Label>
+                                                        <asp:DropDownList ID="ddlDiaEntrega" AppendDataBoundItems="true" runat="server">
+                                                            <asp:ListItem Text="-SELECCIONE-" Value="0"></asp:ListItem>
+                                                            <asp:ListItem Text="LUNES" Value="1"></asp:ListItem>
+                                                            <asp:ListItem Text="MARTES" Value="2"></asp:ListItem>
+                                                            <asp:ListItem Text="MIÉRCOLES" Value="3"></asp:ListItem>
+                                                            <asp:ListItem Text="JUEVES" Value="4"></asp:ListItem>
+                                                            <asp:ListItem Text="VIERNES" Value="5"></asp:ListItem>
+                                                            <asp:ListItem Text="SÁBADO" Value="6"></asp:ListItem>
+                                                            <asp:ListItem Text="DOMINGO" Value="7"></asp:ListItem>
+                                                        </asp:DropDownList>
+                                                        <%--<asp:RequiredFieldValidator ID="rfvDiaEntrega" runat="server" ControlToValidate="ddlDiaEntrega" InitialValue="0" ErrorMessage="<br><div align=center><b>DEBES SELECCIONAR DÍA DE ENTREGA</b></div>" ForeColor="Red" ValidationGroup="capturaDelegacion" />--%>
+                                                    </td>
+                                                    <td>
+                                                        <asp:Label ID="lblMunicipio" runat="server" Text="MUNICIPIO:"></asp:Label>
+                                                        <%-- <asp:RequiredFieldValidator ID="rfvMunicipio" runat="server" ControlToValidate="ddlMunicipio" InitialValue="0"
+                    ErrorMessage="Municipio" ForeColor="Red" ValidationGroup="capturaDelegacion" Text="*" />--%>
+                                                        <asp:DropDownList ID="ddlMunicipio" runat="server" AppendDataBoundItems="true" DataSourceID="edsMunicipios" DataTextField="nombre_mpio" DataValueField="cve_mpio" AutoPostBack="true" OnSelectedIndexChanged="ddlMunicipio_SelectedIndexChanged">
+                                                            <asp:ListItem Text="-SELECCIONE-" Value="0"></asp:ListItem>
+                                                        </asp:DropDownList>
+                                                    </td>
+                                                    <td>
+                                                        <asp:Label ID="lblLocalidad" runat="server" Text="LOCALIDAD:" Enabled="False"></asp:Label>
+                                                        <%-- <asp:RequiredFieldValidator ID="rfvLocalidad" runat="server" ControlToValidate="ddlLocalidad" InitialValue="0"
+                    ErrorMessage="Localidad" ForeColor="Red" ValidationGroup="capturaDelegacion" Text="*" />--%>
+                                                        <asp:DropDownList ID="ddlLocalidad" runat="server" DataTextField="NOM_LOC" DataValueField="idlocalidad" AppendDataBoundItems="true">
+                                                            <asp:ListItem Text="-SELECCIONE-" Value="0"></asp:ListItem>
+                                                        </asp:DropDownList>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td colspan="3">
+                                                        <hr />
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <asp:Label ID="lblResponsable" runat="server" Text="RESPONSABLE/ENLACE:"></asp:Label>
+                                                        <asp:DropDownList ID="ddlResponsable" runat="server" AppendDataBoundItems="true" DataSourceID="edsPersonasFiltradoEnlace"
+                                                            DataTextField="NombrePersona" DataValueField="idpersona">
+                                                            <asp:ListItem Text="-SELECCIONE-" Value="0"></asp:ListItem>
+                                                        </asp:DropDownList>
 
-                                            </td>
-                                            <td>
-                                                <asp:Label ID="lblValidador" runat="server" Text="VALIDADOR:"></asp:Label>
-                                                <asp:DropDownList ID="ddlValidador" runat="server" AppendDataBoundItems="true" DataSourceID="edsPersonasFiltradoAdministradores"
-                                                    DataTextField="NombrePersona" DataValueField="idPersona">
-                                                    <asp:ListItem Text="-SELECCIONE-" Value="0"></asp:ListItem>
-                                                </asp:DropDownList>
-                                            </td>
-                                            <td>
-                                                <asp:Label ID="lblAutorizador" runat="server" Text="AUTORIZADOR:"></asp:Label>
-                                                <asp:DropDownList ID="ddlAutorizador" runat="server" AppendDataBoundItems="true" DataSourceID="edsPersonasFiltradoAutorizadores"
-                                                    DataTextField="NombrePersona" DataValueField="idPersona">
-                                                    <asp:ListItem Text="-SELECCIONE-" Value="0"></asp:ListItem>
-                                                </asp:DropDownList>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td>
-                                                <asp:Label ID="lblVoBo" runat="server" Text="Vo. Bo.:"></asp:Label>
-                                                <asp:DropDownList ID="ddlVoBo" runat="server" AppendDataBoundItems="true" DataSourceID="edsPersonasFiltradoVoBo"
-                                                    DataTextField="NombrePersona" DataValueField="idPersona">
-                                                    <asp:ListItem Text="-SELECCIONE-" Value="0"></asp:ListItem>
-                                                </asp:DropDownList>
-                                            </td>
-                                            <td>
-                                                <asp:Label ID="lblCapturista" runat="server" Text="CAPTURISTA:"></asp:Label>
-                                                <asp:DropDownList ID="ddlCapturista" runat="server" AppendDataBoundItems="true" DataSourceID="edsPersonasFiltradoCapturista" DataTextField="NombrePersona" DataValueField="idpersona">
-                                                    <asp:ListItem Text="-SELECCIONE-" Value="0"></asp:ListItem>
-                                                </asp:DropDownList></td>
-                                            <td>
-                                                <asp:Button ID="btnInsertar" runat="server" CausesValidation="True" CommandName="Insert" Text="Agregar" ValidationGroup="capturaDelegacion" />
-                                            </td>
-                                        </tr>
-                                    </table>
-                                </InsertItemTemplate>
-                            </asp:FormView>
-                        </td>
-                        <td style="width: 30%;">
-                            <asp:ValidationSummary ID="valSumObservaciones" runat="server" ValidationGroup="capturaDelegacion" DisplayMode="BulletList" 
-                                HeaderText="Los siguientes campos son requeridos:" ForeColor="DarkRed" BorderColor="DarkRed" BorderWidth="1" />
-                        </td>
-                    </tr>
-                </table>
+                                                    </td>
+                                                    <td>
+                                                        <asp:Label ID="lblValidador" runat="server" Text="VALIDADOR:"></asp:Label>
+                                                        <asp:DropDownList ID="ddlValidador" runat="server" AppendDataBoundItems="true" DataSourceID="edsPersonasFiltradoAdministradores"
+                                                            DataTextField="NombrePersona" DataValueField="idPersona">
+                                                            <asp:ListItem Text="-SELECCIONE-" Value="0"></asp:ListItem>
+                                                        </asp:DropDownList>
+                                                    </td>
+                                                    <td>
+                                                        <asp:Label ID="lblAutorizador" runat="server" Text="AUTORIZADOR:"></asp:Label>
+                                                        <asp:DropDownList ID="ddlAutorizador" runat="server" AppendDataBoundItems="true" DataSourceID="edsPersonasFiltradoAutorizadores"
+                                                            DataTextField="NombrePersona" DataValueField="idPersona">
+                                                            <asp:ListItem Text="-SELECCIONE-" Value="0"></asp:ListItem>
+                                                        </asp:DropDownList>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <asp:Label ID="lblVoBo" runat="server" Text="Vo. Bo.:"></asp:Label>
+                                                        <asp:DropDownList ID="ddlVoBo" runat="server" AppendDataBoundItems="true" DataSourceID="edsPersonasFiltradoVoBo"
+                                                            DataTextField="NombrePersona" DataValueField="idPersona">
+                                                            <asp:ListItem Text="-SELECCIONE-" Value="0"></asp:ListItem>
+                                                        </asp:DropDownList>
+                                                    </td>
+                                                    <td>
+                                                        <asp:Label ID="lblCapturista" runat="server" Text="CAPTURISTA:"></asp:Label>
+                                                        <asp:DropDownList ID="ddlCapturista" runat="server" AppendDataBoundItems="true" DataSourceID="edsPersonasFiltradoCapturista" DataTextField="NombrePersona" DataValueField="idpersona">
+                                                            <asp:ListItem Text="-SELECCIONE-" Value="0"></asp:ListItem>
+                                                        </asp:DropDownList>
+                                                    </td>
+                                                    <td>
+                                                        <div class="row justify-content-center">
+                                                            <asp:Button ID="btnInsertar" CssClass="btn btn-outline-danger" runat="server" CausesValidation="True" CommandName="Insert" Text="Guardar nuevo destino" ValidationGroup="capturaDelegacion" />
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                                <%--<tr class="mt-3">
+                                                            <td>
+                                                                
+                                                            </td>
+                                                        </tr>--%>
+                                            </table>
+                                        </InsertItemTemplate>
+                                    </asp:FormView>
+                                </td>
+                                <td>
+                                    <asp:ValidationSummary ID="valSumObservaciones" runat="server" ValidationGroup="capturaDelegacion" DisplayMode="BulletList"
+                                        HeaderText="Los siguientes campos son requeridos:" ForeColor="DarkRed" BorderColor="DarkRed" BorderWidth="1" />
+                                </td>
+                            </tr>
+                        </table>
+                        <%--<hr />--%>
+                    </div>
+                </div>
             </fieldset>
+            <br />
+            <hr />
+            <br />
             <fieldset>
                 <legend>Lista de Destinos</legend>
                 <table style="width: 100%;">
@@ -261,8 +290,9 @@
                     </tr>
                     <tr>
                         <td colspan="3">
-                            <asp:EntityDataSource runat="server" ID="eds_Dependencia" DefaultContainerName="alimentacionEntities" ConnectionString="name=alimentacionEntities" 
-                                                EnableFlattening="False" EntitySetName="cat_Dependencia" EntityTypeFilter="cat_Dependencia" OrderBy="it.descripcion"></asp:EntityDataSource>
+                            <asp:EntityDataSource runat="server" ID="eds_Dependencia" DefaultContainerName="alimentacionEntities" ConnectionString="name=alimentacionEntities"
+                                EnableFlattening="False" EntitySetName="cat_Dependencia" EntityTypeFilter="cat_Dependencia" OrderBy="it.descripcion">
+                            </asp:EntityDataSource>
                             <asp:GridView ID="gvDelegaciones" runat="server" DataSourceID="edsDelegacion" AutoGenerateColumns="False" DataKeyNames="iddelegacion" AllowPaging="True" PageSize="10"
                                 GridLines="None" RowStyle-CssClass="ClassRenglonResultados" BorderStyle="None" CssClass="ClassRenglon" AllowSorting="True"
                                 OnRowUpdating="gvDelegaciones_RowUpdating"
@@ -288,10 +318,10 @@
                                     <%--<asp:BoundField DataField="id_tipo_delegacion" HeaderText="TIPO DE DESTINO" SortExpression="id_tipo_delegacion"/>--%>
                                     <asp:TemplateField HeaderText="TIPO DE DESTINO" SortExpression="id_tipo_delegacion">
                                         <EditItemTemplate>
-                                          <%--  <%--ES MUCHO PODER!!!!--%>
+                                            <%--  <%--ES MUCHO PODER!!!!--%>
                                             <asp:DropDownList ID="ddlGVTipoDelegacion" runat="server" DataSourceID="edsTipoDelegacion" DataTextField="tipo" DataValueField="id"
                                                 SelectedValue='<%# Bind("id_tipo_delegacion") %>' AppendDataBoundItems="True">
-                                                    <asp:ListItem Value="0" Text="-SELECCIONE-"></asp:ListItem>
+                                                <asp:ListItem Value="0" Text="-SELECCIONE-"></asp:ListItem>
                                             </asp:DropDownList>
                                         </EditItemTemplate>
                                         <ItemTemplate>
@@ -439,7 +469,7 @@
                                         </ItemTemplate>
                                         <ItemStyle CssClass="ClassPunteado" />
                                     </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="AGUA Y TORTILLA"  ItemStyle-CssClass="ClassPunteado">
+                                    <asp:TemplateField HeaderText="AGUA Y TORTILLA" ItemStyle-CssClass="ClassPunteado">
                                         <ItemTemplate>
                                             <asp:CheckBox ID="chbxAguaTortilla" runat="server" Checked='<%# Eval("delegaciones_opciones") != null && Convert.ToBoolean(Eval("delegaciones_opciones.PedidosAguaYTortilla").ToString()) == true %>' Enabled="false" />
                                         </ItemTemplate>
