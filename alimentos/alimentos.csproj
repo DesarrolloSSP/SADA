@@ -195,7 +195,9 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="404.aspx" />
+    <Content Include="Error\401.aspx" />
+    <Content Include="Error\403.aspx" />
+    <Content Include="Error\404.aspx" />
     <Content Include="About.aspx" />
     <Content Include="Account\AcuerdosFechas.aspx" />
     <Content Include="Account\AdmonUsuarios.aspx" />
@@ -217,6 +219,8 @@
     <Content Include="Content\Login\interlace.css" />
     <Content Include="Content\Login\stylesheet.css" />
     <Content Include="entrada.aspx" />
+    <Content Include="Error\500.aspx" />
+    <Content Include="Content\CSS\Pages.css" />
     <Content Include="Images\buscar.png" />
     <Content Include="Images\Cabecera\CintilloSada.png" />
     <Content Include="Images\Cabecera\Cintillo_Mexico_Independiente_2.jpg" />
@@ -537,11 +541,25 @@
     <Content Include="Site.Mobile.Master" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="404.aspx.cs">
+    <Compile Include="Error\401.aspx.cs">
+      <DependentUpon>401.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Error\401.aspx.designer.cs">
+      <DependentUpon>401.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Error\403.aspx.cs">
+      <DependentUpon>403.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Error\403.aspx.designer.cs">
+      <DependentUpon>403.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Error\404.aspx.cs">
       <DependentUpon>404.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="404.aspx.designer.cs">
+    <Compile Include="Error\404.aspx.designer.cs">
       <DependentUpon>404.aspx</DependentUpon>
     </Compile>
     <Compile Include="Account\AcuerdosFechas.aspx.cs">
@@ -658,6 +676,13 @@
     </Compile>
     <Compile Include="entrada.aspx.designer.cs">
       <DependentUpon>entrada.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Error\500.aspx.cs">
+      <DependentUpon>500.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Error\500.aspx.designer.cs">
+      <DependentUpon>500.aspx</DependentUpon>
     </Compile>
     <Compile Include="OfAbastecimientos\Externo\RevisarSolicitudesPlatillos.aspx.cs">
       <DependentUpon>RevisarSolicitudesPlatillos.aspx</DependentUpon>

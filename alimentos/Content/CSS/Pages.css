@@ -1,0 +1,174 @@
+﻿/* ===========================================================
+   SADA
+   Páginas especiales (401,403,404,500)
+   =========================================================== */
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient( 135deg, #123A63 0%, #1F5C8E 55%, #2B83A8 100%);
+    color: #FFF;
+    overflow: hidden;
+}
+
+form {
+    width: 100%;
+    height: 100%;
+}
+
+/*============================================================*/
+
+.error-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    padding: 40px;
+    padding-bottom: 110px;
+    box-sizing: border-box;
+}
+
+    /*============================================================*/
+    /* Marca de agua */
+
+    .error-container::before {
+        content: "";
+        position: absolute;
+        width: 240px;
+        height: 240px;
+        background-image: url("../Images/SSP_Convivencia.png");
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: contain;
+        opacity: .045;
+        left: 50%;
+        top: 44%;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+    }
+
+/*============================================================*/
+
+.error-code {
+    margin: 0;
+    font-size: 175px;
+    font-weight: 800;
+    line-height: .90;
+    letter-spacing: 6px;
+    color: rgba(255,255,255,.10);
+}
+
+/*============================================================*/
+
+.error-title {
+    margin: -12px 0 0 0;
+    font-size: 46px;
+    font-weight: 600;
+    color: #FFFFFF;
+}
+
+/*============================================================*/
+
+.error-description {
+    margin-top: 30px;
+    max-width: 680px;
+    font-size: 20px;
+    line-height: 1.8;
+    color: rgba(255,255,255,.92);
+}
+
+/*============================================================*/
+
+.http-code {
+    margin-top: 18px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,.45);
+    text-transform: uppercase;
+}
+
+/*============================================================*/
+
+.error-button {
+    margin-top: 45px;
+    min-width: 250px;
+    height: 56px;
+    border: none;
+    border-radius: 40px;
+    background: #FFFFFF;
+    color: #123A63;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .20s ease;
+    box-shadow: 0 10px 30px rgba(0,0,0,.20);
+}
+
+    .error-button:hover {
+        background: #F4F4F4;
+        transform: translateY(-4px);
+        box-shadow: 0 16px 40px rgba(0,0,0,.28);
+    }
+
+    .error-button:active {
+        transform: scale(.98);
+    }
+
+/*============================================================*/
+
+.error-footer {
+    margin-top: 45px;
+    color: rgba(255,255,255,.68);
+    font-size: 13px;
+    line-height: 1.7;
+    letter-spacing: .3px;
+}
+
+/*============================================================*/
+
+@media (max-width:900px) {
+
+    .error-code {
+        font-size: 120px;
+    }
+
+    .error-title {
+        font-size: 36px;
+    }
+
+    .error-description {
+        max-width: 90%;
+        font-size: 18px;
+    }
+}
+
+@media (max-width:600px) {
+
+    .error-code {
+        font-size: 90px;
+    }
+
+    .error-title {
+        font-size: 28px;
+    }
+
+    .error-description {
+        font-size: 16px;
+    }
+
+    .error-button {
+        width: 100%;
+        max-width: 260px;
+    }
+}
