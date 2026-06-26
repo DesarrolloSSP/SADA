@@ -11,7 +11,7 @@ namespace alimentos
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-
+            throw new HttpException(403, "Acceso denegado");
         }
     }
 }

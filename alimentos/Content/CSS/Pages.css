@@ -1,5 +1,6 @@
 ﻿/* ===========================================================
    SADA
+   Pages.css
    Páginas especiales (401,403,404,500)
    =========================================================== */
 
@@ -12,11 +13,32 @@ body {
 }
 
 body {
-    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient( 135deg, #123A63 0%, #1F5C8E 55%, #2B83A8 100%);
+    font-family: "Segoe UI",Tahoma,Geneva,Verdana,sans-serif;
     color: #FFF;
     overflow: hidden;
 }
+
+    /*============================================================*/
+    /* Fondos                                                     */
+    /*============================================================*/
+
+    body.error-401 {
+        background: linear-gradient( 135deg, #A57A1F 0%, #C9972D 50%, #E0B246 100%);
+    }
+
+    body.error-403 {
+        background: linear-gradient( 135deg, #455A64 0%, #607D8B 55%, #78909C 100%);
+    }
+
+    body.error-404 {
+        background: linear-gradient( 135deg, #123A63 0%, #1F5C8E 55%, #2B83A8 100%);
+    }
+
+    body.error-500 {
+        background: linear-gradient( 135deg, #6F2020 0%, #8F3131 50%, #B54A4A 100%);
+    }
+
+/*============================================================*/
 
 form {
     width: 100%;
@@ -33,28 +55,24 @@ form {
     justify-content: center;
     align-items: center;
     text-align: center;
-    position: relative;
     padding: 40px;
-    padding-bottom: 110px;
     box-sizing: border-box;
+    position: relative;
 }
 
     /*============================================================*/
-    /* Marca de agua */
 
     .error-container::before {
         content: "";
         position: absolute;
-        width: 240px;
-        height: 240px;
-        background-image: url("../Images/SSP_Convivencia.png");
-        background-repeat: no-repeat;
-        background-position: center;
+        width: 230px;
+        height: 230px;
+        background: url("../Images/SSP_Convivencia.png") no-repeat center center;
         background-size: contain;
-        opacity: .045;
+        opacity: .05;
         left: 50%;
-        top: 44%;
-        transform: translate(-50%, -50%);
+        top: 42%;
+        transform: translate(-50%,-50%);
         pointer-events: none;
     }
 
@@ -62,28 +80,27 @@ form {
 
 .error-code {
     margin: 0;
-    font-size: 175px;
+    font-size: 170px;
     font-weight: 800;
-    line-height: .90;
-    letter-spacing: 6px;
+    line-height: .9;
     color: rgba(255,255,255,.10);
+    letter-spacing: 6px;
 }
 
 /*============================================================*/
 
 .error-title {
-    margin: -12px 0 0 0;
-    font-size: 46px;
+    margin-top: -15px;
+    font-size: 44px;
     font-weight: 600;
-    color: #FFFFFF;
 }
 
 /*============================================================*/
 
 .error-description {
     margin-top: 30px;
-    max-width: 680px;
-    font-size: 20px;
+    max-width: 700px;
+    font-size: 19px;
     line-height: 1.8;
     color: rgba(255,255,255,.92);
 }
@@ -91,34 +108,32 @@ form {
 /*============================================================*/
 
 .http-code {
-    margin-top: 18px;
-    font-size: 13px;
-    letter-spacing: 2px;
-    color: rgba(255,255,255,.45);
-    text-transform: uppercase;
+    margin-top: 22px;
+    font-size: 12px;
+    letter-spacing: 3px;
+    opacity: .50;
 }
 
 /*============================================================*/
 
 .error-button {
-    margin-top: 45px;
+    margin-top: 42px;
     min-width: 250px;
     height: 56px;
     border: none;
-    border-radius: 40px;
-    background: #FFFFFF;
+    border-radius: 35px;
+    background: #FFF;
     color: #123A63;
     font-size: 17px;
     font-weight: 600;
     cursor: pointer;
-    transition: all .20s ease;
-    box-shadow: 0 10px 30px rgba(0,0,0,.20);
+    transition: .20s;
+    box-shadow: 0 12px 30px rgba(0,0,0,.20);
 }
 
     .error-button:hover {
-        background: #F4F4F4;
-        transform: translateY(-4px);
-        box-shadow: 0 16px 40px rgba(0,0,0,.28);
+        transform: translateY(-3px);
+        background: #F7F7F7;
     }
 
     .error-button:active {
@@ -128,32 +143,31 @@ form {
 /*============================================================*/
 
 .error-footer {
-    margin-top: 45px;
-    color: rgba(255,255,255,.68);
+    margin-top: 40px;
     font-size: 13px;
-    line-height: 1.7;
-    letter-spacing: .3px;
+    color: rgba(255,255,255,.70);
+    line-height: 1.6;
 }
 
 /*============================================================*/
 
-@media (max-width:900px) {
+@media(max-width:900px) {
 
     .error-code {
         font-size: 120px;
     }
 
     .error-title {
-        font-size: 36px;
+        font-size: 34px;
     }
 
     .error-description {
         max-width: 90%;
-        font-size: 18px;
+        font-size: 17px;
     }
 }
 
-@media (max-width:600px) {
+@media(max-width:600px) {
 
     .error-code {
         font-size: 90px;

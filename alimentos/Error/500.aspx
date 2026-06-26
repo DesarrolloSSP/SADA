@@ -11,30 +11,44 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>500 - Error interno del servidor</title>
+    <title>500 - Error interno</title>
 
     <link href="../Content/CSS/Basico.css" rel="stylesheet" />
     <link href="../Content/CSS/Pages.css" rel="stylesheet" />
 
 </head>
 
-<body>
+<body class="error-500">
 
 <form id="form1" runat="server">
 
-<div class="error-container">
+<main class="error-container">
 
-    <h1 class="error-code">500</h1>
+    <h1 class="error-code">
+
+        500
+
+    </h1>
 
     <h2 class="error-title">
+
         Ocurrió un error inesperado
+
     </h2>
 
     <p class="error-description">
-        Se produjo un problema mientras procesábamos tu solicitud.<br />
-        Inténtalo nuevamente en unos minutos. Si el problema persiste,
-        comunícate con el administrador del sistema.
+
+        Se produjo un error interno mientras procesábamos tu solicitud.
+        Inténtelo nuevamente en unos minutos.
+        Si el problema persiste, comuníquese con el administrador del sistema.
+
     </p>
+
+    <span class="http-code">
+
+        HTTP 500
+
+    </span>
 
     <asp:Button
         ID="btnInicio"
@@ -43,14 +57,17 @@
         Text="Regresar al inicio"
         OnClick="btnInicio_Click" />
 
-    <div class="error-footer">
+    <footer class="error-footer">
+
+        <strong>SADA</strong><br />
 
         Sistema de Abastecimiento de Alimentos<br />
+
         Secretaría de Seguridad Pública
 
-    </div>
+    </footer>
 
-</div>
+</main>
 
 </form>
 

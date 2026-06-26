@@ -18,21 +18,32 @@
 
 </head>
 
-<body>
+<body class="error-401">
 
 <form id="form1" runat="server">
 
-<div class="error-container">
+<main class="error-container">
 
-    <h1 class="error-code">401</h1>
+    <h1 class="error-code">
+        401
+    </h1>
 
     <h2 class="error-title">
         Acceso no autorizado
     </h2>
 
     <p class="error-description">
-        Debe iniciar sesión para acceder a este recurso.
+
+        Su sesión no es válida o ha expirado.
+        Inicia sesión nuevamente para continuar.
+
     </p>
+
+    <span class="http-code">
+
+        HTTP 401
+
+    </span>
 
     <asp:Button
         ID="btnInicio"
@@ -41,14 +52,17 @@
         Text="Iniciar sesión"
         OnClick="btnInicio_Click" />
 
-    <div class="error-footer">
+    <footer class="error-footer">
+
+        <strong>SADA</strong><br />
 
         Sistema de Abastecimiento de Alimentos<br />
+
         Secretaría de Seguridad Pública
 
-    </div>
+    </footer>
 
-</div>
+</main>
 
 </form>
 

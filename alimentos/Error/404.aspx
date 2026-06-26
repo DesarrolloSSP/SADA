@@ -18,7 +18,7 @@
 
 </head>
 
-<body>
+<body class="error-404">
 
 <form id="form1" runat="server">
 

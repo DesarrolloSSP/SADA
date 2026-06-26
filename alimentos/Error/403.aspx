@@ -18,37 +18,55 @@
 
 </head>
 
-<body>
+<body class="error-403">
 
 <form id="form1" runat="server">
 
-<div class="error-container">
+<main class="error-container">
 
-    <h1 class="error-code">403</h1>
+    <h1 class="error-code">
+
+        403
+
+    </h1>
 
     <h2 class="error-title">
+
         Acceso denegado
+
     </h2>
 
     <p class="error-description">
-        Su usuario no cuenta con los permisos necesarios para acceder a esta sección.
+
+        No cuenta con los permisos necesarios para acceder a este recurso. 
+        Si considera que se trata de un error, comuníquese con el administrador del sistema.
+
     </p>
+
+    <span class="http-code">
+
+        HTTP 403
+
+    </span>
 
     <asp:Button
         ID="btnInicio"
         runat="server"
         CssClass="error-button"
-        Text="Ir al inicio"
+        Text="Regresar al inicio"
         OnClick="btnInicio_Click" />
 
-    <div class="error-footer">
+    <footer class="error-footer">
+
+        <strong>SADA</strong><br />
 
         Sistema de Abastecimiento de Alimentos<br />
+
         Secretaría de Seguridad Pública
 
-    </div>
+    </footer>
 
-</div>
+</main>
 
 </form>
 
